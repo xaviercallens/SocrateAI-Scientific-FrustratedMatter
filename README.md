@@ -1,24 +1,97 @@
-# SocrateAI-Scientific-FrustratedMatter
+# Frustrated Matter
 
-Volet physique du programme « optimisation frustrée ». Carnet de recherche ouvert, en cours, **non relu par des pairs**.
+**From certified lattice theorems to soft-matter physics.**
+Physics side of the *frustrated optimality* research programme of SocrateAI Lab.
 
-Le dépôt mathématique est [SocrateAI-Scientific-FrustratedOptimality](https://github.com/xaviercallens/SocrateAI-Scientific-FrustratedOptimality)
-(DOI de la version utilisée ici : [10.5281/zenodo.25251979](https://doi.org/10.5281/zenodo.25251979), v3.5.0).
+> Status: open research notebook, work in progress, **not peer reviewed**. Every claim carries a proof tier
+> (see below). Nothing here is a claim about a real material yet.
 
-## L'idée en trois lignes
-Aux grandes échelles, l'énergie d'un réseau soumis à un potentiel gaussien à deux échelles devient un problème de géométrie :
-écarter à la fois les voisins du réseau et ceux de son dual. Le meilleur compromis est le réseau m.c.c. (tétragonal centré,
-c/a = 2^{1/4}), entre FCC et BCC. Ce dépôt part des **théorèmes démontrés** et des **conjectures restantes**, puis
-remonte vers la physique : matière molle, transitions de structure, principes de dualité.
+[Version française plus bas](#en-français)
 
-## Méthode, dans cet ordre
-1. **Mathématiques d'abord** : [FOUNDATIONS.md](FOUNDATIONS.md) liste ce qui est démontré (avec son niveau de preuve) et ce
-   qui reste ouvert. Aucune affirmation physique ne s'appuie sur un énoncé sans y renvoyer.
-2. **Le pont** : [docs/DICTIONARY.md](docs/DICTIONARY.md) traduit tout potentiel répulsif à deux gaussiennes dans la famille
-   mathématique (a, u) à une densité précise.
-3. **La physique** : [PROGRAMME.md](PROGRAMME.md) liste les pistes P0-P7, chacune avec son hypothèse, les théorèmes qu'elle
-   utilise, son test, sa mesure et son critère d'arrêt.
+## The idea
 
-## Règles
-Voir [AGENTS.md](AGENTS.md) : préinscription avant tout calcul, producteur différent du vérificateur, niveaux de preuve
-explicites, aucune revendication de nouveauté sans revue de littérature.
+Consider particles that repel through two Gaussians: a narrow, strong core and a wide, weak corona. At large width
+ratios, the energy of a crystal lattice becomes a geometry problem. The lattice must keep its own nearest neighbours
+apart, and also those of its dual lattice. FCC wins the first objective and BCC the second. The best compromise is a
+body-centred tetragonal lattice between them, the **m.c.c.** lattice (axial ratio c/a = 2^{1/4}).
+
+The companion mathematics repository proves this with computer-assisted certificates, for lattices at zero
+temperature. This repository asks what it means for physics.
+
+## Start here
+
+| file | content |
+|---|---|
+| [FOUNDATIONS.md](FOUNDATIONS.md) | what is proved (theorems T1-T9, with proof tiers and sources), numerical facts, and the open conjectures |
+| [docs/DICTIONARY.md](docs/DICTIONARY.md) | the bridge: any repulsive two-Gaussian potential, at one specific density, belongs to the mathematical family |
+| [PROGRAMME.md](PROGRAMME.md) | the physics tracks P0-P7, each with its hypothesis, the theorems it uses, its test and its kill criterion |
+| [AGENTS.md](AGENTS.md) | working rules: preregistration, independent verification, proof tiers |
+| [docs/LITERATURE.md](docs/LITERATURE.md) | literature pointers |
+
+## Main results imported from the mathematics
+
+All results below are among lattices of density one at zero temperature, and each was checked by an independent
+verifier. Proof tiers are given in FOUNDATIONS.md.
+
+- **The ground state above the scale threshold.** For the self-dual two-scale Gaussian, m.c.c. is the unique lattice
+  ground state for every scale parameter a ≥ 10.793. The transition happens at a_c = 10.7445…, below which FCC/BCC win.
+- **The max-min theorem.** Among all lattices, m.c.c. maximises min(N(L), N(L\*)), the smaller of the minimal norms of
+  the lattice and of its dual. The maximum is a strict cone.
+- **The Pareto front.** The best trade-offs between the two objectives are exactly the body-centred tetragonal lattices
+  of the Bain arc, from BCC to FCC.
+- **The transitions.** Along the Bain path, every transition of the path ground state is first order, and there is no
+  tricritical point.
+
+## The bridge to real potentials
+
+A potential A1·exp(−r²/s1²) + A2·exp(−r²/s2²), with s2 > s1, at density ρ\* = (π s1 s2)^(−3/2), maps exactly onto the
+mathematical family, with scale parameter a = s2/s1. Status: hand derivation, checked numerically to 3·10⁻¹⁵ by
+[tools/check_dictionary.py](tools/check_dictionary.py); independent verification pending.
+
+**Prediction.** Take a narrow, strong core plus a corona at least 10.8 times wider, with the matching amplitude ratio.
+Its lattice ground state at that density is m.c.c., neither FCC nor BCC.
+
+## What is open
+
+- Non-lattice competitors: periodic configurations with several particles per cell. This is the first prerequisite.
+- Finite temperature.
+- The window just above the threshold.
+- The phase diagram away from the self-dual line.
+- Which real soft-matter systems fall in this regime: microgels, star polymers, coated colloids, Rydberg-dressed atoms.
+
+## Proof tiers
+
+| tier | meaning |
+|---|---|
+| [A] | Lean 4 |
+| [B] | certified in ball or interval arithmetic |
+| [B\*] | certified in float64 outward-rounded intervals |
+| [C] | proved by hand |
+| [L] | cited from the literature |
+| [X] | floating point |
+| [S] | finite-temperature simulation |
+
+## Related
+
+- Mathematics: [SocrateAI-Scientific-FrustratedOptimality](https://github.com/xaviercallens/SocrateAI-Scientific-FrustratedOptimality),
+  v3.5.0, DOI [10.5281/zenodo.25251979](https://doi.org/10.5281/zenodo.25251979).
+- Corrections and discussion: GitHub issues are welcome.
+
+License: MIT.
+
+---
+
+## En français
+
+**Des théorèmes certifiés sur les réseaux à la physique de la matière molle.** Volet physique du programme
+« optimisation frustrée » de SocrateAI Lab. Carnet de recherche ouvert, en cours, **non relu par des pairs**.
+
+Prenons des particules qui se repoussent par deux gaussiennes : un cœur étroit et fort, plus une couronne large et faible.
+Quand la couronne est beaucoup plus large que le cœur, l'énergie d'un cristal devient un problème de géométrie :
+écarter à la fois les voisins du réseau et ceux de son dual. Le meilleur compromis n'est ni FCC ni BCC, mais un réseau
+tétragonal centré intermédiaire, le réseau **m.c.c.**. Le dépôt mathématique le démontre pour les réseaux à température
+nulle, avec des preuves assistées par ordinateur. Ici, on remonte vers la physique : d'abord rendre le pont rigoureux,
+puis tester les configurations qui ne sont pas des réseaux, puis la température, et enfin chercher des systèmes réels.
+
+Par où commencer : [FOUNDATIONS.md](FOUNDATIONS.md) (ce qui est démontré), [docs/DICTIONARY.md](docs/DICTIONARY.md)
+(le pont), [PROGRAMME.md](PROGRAMME.md) (les pistes), [AGENTS.md](AGENTS.md) (les règles).

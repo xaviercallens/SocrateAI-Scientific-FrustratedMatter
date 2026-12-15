@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Research notebook, not peer reviewed. If you use it, please cite it as below."
+title: "Frustrated Matter: from certified lattice theorems to soft-matter physics"
+authors:
+  - family-names: Callens
+    given-names: Xavier
+    affiliation: SocrateAI Lab
+version: 0.1.0
+date-released: 2026-12-15
+license: MIT
+repository-code: "https://github.com/xaviercallens/SocrateAI-Scientific-FrustratedMatter"
