@@ -1,0 +1,7 @@
+scratch/
+__pycache__/
+*.npy
+*.bin
+*.npz
+*.pdf
+!paper/*.pdf
