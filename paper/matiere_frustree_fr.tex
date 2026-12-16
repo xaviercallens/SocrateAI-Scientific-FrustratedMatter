@@ -85,8 +85,8 @@ physique, comment le réfuter, où cela pourrait servir et que faire après.
 \tier{L} & cité de la littérature, non redémontré\\
 \tier{X} & calcul en virgule flottante ; un indice, pas une preuve\\ \bottomrule
 \end{tabularx}\end{center}
-Un énoncé hérite du niveau le plus faible de sa chaîne. Sauf pour les nombres de la section~\ref{sec:phys}, où c'est signalé, chaque étude a été préenregistrée (hypothèse, métrique,
-critère d'arrêt), puis contrôlée par une session vérificatrice indépendante qui a relancé les calculs décisifs, ajouté
+Un énoncé hérite du niveau le plus faible de sa chaîne. Chaque étude a été préenregistrée (hypothèse, métrique,
+critère d'arrêt), sauf celle des nombres de la section~\ref{sec:phys}, qui ne l'a pas été et n'a été vérifiée qu'après la rédaction de cette section. Chacune a été contrôlée par une session vérificatrice indépendante qui a relancé les calculs décisifs, ajouté
 ses propres contrôles et introduit volontairement des erreurs pour vérifier que les tests savent échouer. Tous les
 verdicts sont « accepté avec remarques » ; les énoncés ci-dessous reprennent la formulation restreinte demandée par les
 vérificateurs. Producteur et vérificateur sont tous deux des agents IA (voir la déclaration finale). Aucune preuve
@@ -270,10 +270,11 @@ ouverte. Nous n'avons trouvé aucun exemple publié de cette comparaison, ce qui
 
 \section{Conséquences physiques et tests}\label{sec:phys}
 Cette section demande ce que signifieraient les résultats pour un système qui aurait vraiment l'interaction \eqref{eq:v},
-et comment on pourrait les réfuter. Elle décrit un modèle, pas un matériau. Ses nombres nouveaux sont de niveau \tier{X} ; ils
-viennent de \path{tools/bct_diffraction.py} et \path{tools/energy_scale.py}, n'ont pas été préenregistrés et n'ont pas suivi
-la procédure de vérification des autres études. Une session rapporteuse les a recalculés avec son propre programme
-(\path{paper/referee_check_2026-12-17.py}) et a trouvé les mêmes valeurs ; cela reste de la virgule flottante.
+et comment on pourrait les réfuter. Elle décrit un modèle, pas un matériau. Ses nombres nouveaux sont de niveau \tier{X} et
+viennent surtout de \path{tools/bct_diffraction.py} et \path{tools/energy_scale.py}. Ils n'ont \emph{pas} été préenregistrés. Ils ont été
+vérifiés après coup par une session d'IA distincte, avec son propre programme en arithmétique de boules et des erreurs introduites
+exprès (\path{experiments/P6_physical_implications}) ; elle a corrigé trois derniers chiffres et accepté le reste avec des remarques. Les
+niveaux restent à \tier{X}.
 
 \subsection{Ce que le modèle prédit}
 \begin{itemize}
@@ -306,7 +307,7 @@ $1{,}082$ et $1{,}287$. Dans la famille TC, les deux premiers anneaux donnent le
 $hkl$ & $m$ & $q/q_1$ & $q\rho^{-1/3}$ & $hkl$ & $m$ & $q/q_1$ & $q\rho^{-1/3}$ & $hkl$ & $m$ & $q/q_1$ & $q\rho^{-1/3}$\\ \midrule
 110 & 12 & 1 & 7,053 & 101 & 8 & 1 & 6,903 & 111 & 8 & 1 & 6,856\\
 200 & 6 & 1,414 & 9,974 & 110 & 4 & 1,082 & 7,472 & 200 & 6 & 1,155 & 7,916\\
-211 & 24 & 1,732 & 12,215 & 002 & 2 & 1,287 & 8,886 & 220 & 12 & 1,633 & 11,195\\
+211 & 24 & 1,732 & 12,216 & 002 & 2 & 1,287 & 8,886 & 220 & 12 & 1,633 & 11,195\\
 220 & 12 & 2 & 14,105 & 200 & 4 & 1,531 & 10,567 & 311 & 24 & 1,915 & 13,128\\
 310 & 24 & 2,236 & 15,770 & 112 & 8 & 1,682 & 11,610 & 222 & 8 & 2 & 13,711\\
 222 & 8 & 2,449 & 17,275 & 211 & 16 & 1,828 & 12,622 & 400 & 6 & 2,309 & 15,833\\ \bottomrule
@@ -346,12 +347,12 @@ $w(\mathrm{\mcc})\approx8\,e^{-\pi a(1+\sqrt2)/2}A_1$ : chaque unité de $a$ co�
 \begin{tabular}{@{}rrrrrrrr@{}}\toprule
 $s_2/s_1$ & $A_2/A_1$ & $\rho^{-1/3}/s_1$ & $\rho^{-1/3}/s_2$ & fenêtre $\rho/\rho^*$ & en distance & $w(\mathrm{\mcc})/A_1$ & gain$/A_1$\\ \midrule
 11 & 0,0274 & 5,88 & 0,534 & 0,9997--1,0003 & $0{,}02$~\% & $6{,}1\times10^{-18}$ & $4{,}0\times10^{-20}$\\
-16 & 0,0156 & 7,09 & 0,443 & 0,9925--1,0076 & $0{,}5$~\% & $3{,}6\times10^{-26}$ & $7{,}2\times10^{-27}$\\
+16 & 0,0156 & 7,09 & 0,443 & 0,9924--1,0076 & $0{,}5$~\% & $3{,}6\times10^{-26}$ & $7{,}2\times10^{-27}$\\
 24 & 0,0085 & 8,68 & 0,362 & 0,9846--1,0157 & $1{,}0$~\% & $2{,}4\times10^{-39}$ & $1{,}8\times10^{-39}$\\
 40 & 0,0040 & 11,21 & 0,280 & 0,9766--1,0240 & $1{,}6$~\% & $1{,}1\times10^{-65}$ & $3{,}2\times10^{-65}$\\ \bottomrule
 \end{tabular}
 \caption{Échelles à $u=1$ \tier{X}. « Fenêtre » : densités où le meilleur réseau est TC, d'après les frontières de la
-figure~\ref{fig:pd} ; « en distance » : sa largeur en distance moyenne. « Gain » : $w(\mathrm{CC})-w(\mathrm{\mcc})$ par particule à $\rho^*$, où CFC et CC ont la même
+figure~\ref{fig:pd}, recalculées sur le chemin de Bain ; « en distance » : sa largeur en distance moyenne. « Gain » : $w(\mathrm{CC})-w(\mathrm{\mcc})$ par particule à $\rho^*$, où CFC et CC ont la même
 énergie.}\label{tab:scale}
 \end{table}
 
@@ -366,7 +367,7 @@ que l'on demande un grand rapport : les voisins sont alors à plus de six largeu
 
 L'ordre inversé CC $\to$ CFC subsiste aux petits rapports, où les énergies sont plus grandes : à $s_2/s_1=3$ et $u=1$ ($A_2/A_1=0{,}19$), le plus bas des
 deux réseaux est CC à $0{,}9\rho^*$ et CFC à $1{,}1\rho^*$, chaque fois de $1{,}5\times10^{-5}A_1$ par particule ; au rapport $6$,
-l'écart est d'environ $1{,}5\times10^{-9}A_1$ \tier{X, réseaux, $T=0$}. L'empilement hexagonal compact, qui n'est pas un réseau, est au-dessus du plus bas
+les écarts sont d'environ $1{,}6\times10^{-9}A_1$ et $1{,}5\times10^{-9}A_1$ \tier{X, réseaux, $T=0$}. L'empilement hexagonal compact, qui n'est pas un réseau, est au-dessus du plus bas
 des deux dans ces cas, mais de seulement $4\times10^{-6}A_1$ au rapport $3$ et à $1{,}1\rho^*$ \tier{X} ; d'autres structures n'ont pas
 été essayées. Si une partie de cet article peut être testée, c'est celle-là. À titre
 de comparaison, le modèle à une gaussienne fond au plus haut à $0{,}0087$ en unités de son amplitude, à $\rho s^3\approx0{,}24$
@@ -453,7 +454,7 @@ nos résultats sont en dimension trois.
 Elles sont classées par ce qu'elles permettraient de trancher pour leur coût. Chacune a un premier pas, un critère de succès et un critère
 d'arrêt.
 \begin{enumerate}
-\item \textbf{Existe-t-il une énergie utilisable ?} \emph{Premier pas :} certifier le tableau~\ref{tab:scale} en arithmétique de boules, puis
+\item \textbf{Existe-t-il une énergie utilisable ?} \emph{Premier pas :} à partir des énergies du tableau~\ref{tab:scale}, déjà recalculées en arithmétique de boules,
 maximiser l'écart entre le meilleur réseau TC et le meilleur réseau cubique sur $\rho$ et $A_2/A_1$, pour des rapports de $11$ à $40$ ; passer ensuite
 à d'autres potentiels complètement monotones à deux échelles. \emph{Succès :} un meilleur réseau TC avec un gain supérieur à $10^{-4}A_1$.
 \emph{Arrêt :} si toutes les familles restent sous $10^{-8}A_1$, conclure que la phase tétragonale n'a qu'un intérêt mathématique ;
@@ -525,6 +526,7 @@ du modèle n'est pas forcément observable.
 phases est numérique.
 \item La règle d'amplitude et les densités considérées sont particulières. Aucune interaction réelle n'a été ajustée
 sur \eqref{eq:v} ; rien n'est affirmé sur les microgels, micelles, polymères en étoile, colloïdes ou métaux.
+\item Les nombres de la section~\ref{sec:phys} viennent d'une étude qui n'a pas été préenregistrée ; elle a été vérifiée après coup, par une session d'IA.
 \item Les preuves à la main ne sont pas formalisées. Les théorèmes importés portent les remarques de leurs
 vérificateurs ; par exemple, le certificat de localisation derrière le théorème~\ref{thm:pareto} n'a été redémontré par
 son vérificateur que sur un échantillon de $4$~\%.
@@ -543,7 +545,7 @@ Le programme de recherche a été mené par des agents IA (Claude, d'Anthropic, 
 l'auteur : préenregistrements, code, preuves, calculs, vérifications, recherche bibliographique, figure et texte de cet
 article. La première version du texte a ensuite été relue par une session d'agent IA supplémentaire, dans le rôle de
 rapporteur ; le résumé a été réécrit et les sections~\ref{sec:phys} à~\ref{sec:dir} ont été ajoutées après cette relecture, puis relues,
-recalculées et corrigées par une seconde session rapporteuse, elle aussi un agent IA. Les
+recalculées et corrigées par une seconde session rapporteuse, elle aussi un agent IA. Les nombres de la section~\ref{sec:phys} ont ensuite été vérifiés, et trois derniers chiffres corrigés, par une autre session d'IA. Les
 « vérificateurs indépendants » sont des sessions d'IA distinctes, qui peuvent partager des angles morts
 avec les producteurs. Ce ne sont pas des rapporteurs humains. Les niveaux attendent une relecture humaine. Des erreurs
 sont possibles et les corrections sont bienvenues.
@@ -551,9 +553,10 @@ sont possibles et les corrections sont bienvenues.
 \section*{Données et code}
 Code, préenregistrements, journaux, résultats et rapports de vérification :
 \url{https://github.com/xaviercallens/SocrateAI-Scientific-FrustratedMatter}
-(dossiers \path{experiments/P0_bridge}, \path{P1_phase_diagram}, \path{P2_nonlattice}, \path{P5_duality}).
+(dossiers \path{experiments/P0_bridge}, \path{P1_phase_diagram}, \path{P2_nonlattice}, \path{P5_duality}, \path{P6_physical_implications} ; ce dernier n'a pas de préenregistrement).
 Théorèmes importés : \cite{FO}. Tableaux~\ref{tab:bragg} et~\ref{tab:scale} : \path{tools/bct_diffraction.py} et
-\path{tools/energy_scale.py}, recalculés dans \path{paper/referee_check_2026-12-17.py}. La figure~\ref{fig:pd} est tracée par \path{paper/fig_phase_diagram.py} à partir de
+\path{tools/energy_scale.py}, recalculés dans \path{paper/referee_check_2026-12-17.py} et vérifiés dans
+\path{experiments/P6_physical_implications/verify}. La figure~\ref{fig:pd} est tracée par \path{paper/fig_phase_diagram.py} à partir de
 \path{experiments/P1_phase_diagram/runs/boundaries.csv}.
 
 \begin{thebibliography}{99}\small

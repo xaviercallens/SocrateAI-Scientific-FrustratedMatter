@@ -79,9 +79,9 @@ physically, how it could be refuted, where it could be used and what to do next.
 \tier{L} & cited from the literature, not re-proved\\
 \tier{X} & floating-point computation; evidence, not proof\\ \bottomrule
 \end{tabularx}\end{center}
-A statement inherits the weakest tier of its chain. Except for the numbers of Section~\ref{sec:phys}, where this is said,
-each study was preregistered (hypothesis, metric, kill criterion),
-then checked by an independent verifier session which re-ran the decisive computations, added checks of its own and
+A statement inherits the weakest tier of its chain. Each study was preregistered (hypothesis, metric, kill criterion),
+except the one behind the numbers of Section~\ref{sec:phys}, which was not and was verified only after that section was written. Each was
+checked by an independent verifier session which re-ran the decisive computations, added checks of its own and
 planted deliberate faults to see that the checks can fail. All verdicts were ``accept with notes''; the statements
 below use the verifiers' narrowed wording. Producer and verifier are both AI agents (see the disclosure at the end).
 No formal (Lean) proof is claimed here.
@@ -257,10 +257,11 @@ published example of this comparison, which is not a proof of novelty.
 
 \section{Physical implications and tests}\label{sec:phys}
 This section asks what the results would mean for a system that really had the interaction \eqref{eq:v}, and how they
-could be proved wrong. It describes a model, not a material. Its new numbers are \tier{X}; they come from
-\path{tools/bct_diffraction.py} and \path{tools/energy_scale.py}, were not preregistered and did not go
-through the verification procedure of the other studies. A referee session recomputed them with its own code
-(\path{paper/referee_check_2026-12-17.py}), with the same values; this is still floating point.
+could be proved wrong. It describes a model, not a material. Its new numbers are \tier{X} and come mainly from
+\path{tools/bct_diffraction.py} and \path{tools/energy_scale.py}. They were \emph{not} preregistered. They were verified afterwards by a
+separate AI session, with its own code in ball arithmetic and with planted faults
+(\path{experiments/P6_physical_implications}); it corrected three last digits and accepted the rest with notes. The tiers are left at
+\tier{X}.
 
 \subsection{What the model predicts}
 \begin{itemize}
@@ -293,7 +294,7 @@ give the axial ratio: if $r=q_{110}/q_{101}$, then
 $hkl$ & $m$ & $q/q_1$ & $q\rho^{-1/3}$ & $hkl$ & $m$ & $q/q_1$ & $q\rho^{-1/3}$ & $hkl$ & $m$ & $q/q_1$ & $q\rho^{-1/3}$\\ \midrule
 110 & 12 & 1 & 7.053 & 101 & 8 & 1 & 6.903 & 111 & 8 & 1 & 6.856\\
 200 & 6 & 1.414 & 9.974 & 110 & 4 & 1.082 & 7.472 & 200 & 6 & 1.155 & 7.916\\
-211 & 24 & 1.732 & 12.215 & 002 & 2 & 1.287 & 8.886 & 220 & 12 & 1.633 & 11.195\\
+211 & 24 & 1.732 & 12.216 & 002 & 2 & 1.287 & 8.886 & 220 & 12 & 1.633 & 11.195\\
 220 & 12 & 2 & 14.105 & 200 & 4 & 1.531 & 10.567 & 311 & 24 & 1.915 & 13.128\\
 310 & 24 & 2.236 & 15.770 & 112 & 8 & 1.682 & 11.610 & 222 & 8 & 2 & 13.711\\
 222 & 8 & 2.449 & 17.275 & 211 & 16 & 1.828 & 12.622 & 400 & 6 & 2.309 & 15.833\\ \bottomrule
@@ -331,11 +332,11 @@ $w(\mathrm{\mcc})\approx8\,e^{-\pi a(1+\sqrt2)/2}A_1$: each unit of $a$ costs a 
 \begin{tabular}{@{}rrrrrrrr@{}}\toprule
 $s_2/s_1$ & $A_2/A_1$ & $\rho^{-1/3}/s_1$ & $\rho^{-1/3}/s_2$ & $\rho/\rho^*$ window & width in spacing & $w(\mathrm{\mcc})/A_1$ & gain$/A_1$\\ \midrule
 11 & 0.0274 & 5.88 & 0.534 & 0.9997--1.0003 & $0.02\%$ & $6.1\times10^{-18}$ & $4.0\times10^{-20}$\\
-16 & 0.0156 & 7.09 & 0.443 & 0.9925--1.0076 & $0.5\%$ & $3.6\times10^{-26}$ & $7.2\times10^{-27}$\\
+16 & 0.0156 & 7.09 & 0.443 & 0.9924--1.0076 & $0.5\%$ & $3.6\times10^{-26}$ & $7.2\times10^{-27}$\\
 24 & 0.0085 & 8.68 & 0.362 & 0.9846--1.0157 & $1.0\%$ & $2.4\times10^{-39}$ & $1.8\times10^{-39}$\\
 40 & 0.0040 & 11.21 & 0.280 & 0.9766--1.0240 & $1.6\%$ & $1.1\times10^{-65}$ & $3.2\times10^{-65}$\\ \bottomrule
 \end{tabular}
-\caption{Scales at $u=1$ \tier{X}. ``Window'': densities with a BCT minimiser, from the boundaries of Figure~\ref{fig:pd}.
+\caption{Scales at $u=1$ \tier{X}. ``Window'': densities with a BCT minimiser, from the boundaries of Figure~\ref{fig:pd}, recomputed on the Bain path.
 ``Gain'': $w(\mathrm{BCC})-w(\mathrm{\mcc})$ per particle at $\rho^*$, where FCC and BCC have the same energy.}\label{tab:scale}
 \end{table}
 
@@ -349,8 +350,8 @@ self-dual point, and other effects (interfaces, polydispersity, many-body forces
 smallness comes from asking for a wide ratio: neighbours sit more than six core widths apart.
 
 The reversed order BCC $\to$ FCC survives at small ratios, where energies are larger: at $s_2/s_1=3$, $u=1$ ($A_2/A_1=0.19$), the lower of
-FCC and BCC is BCC at $0.9\rho^*$ and FCC at $1.1\rho^*$, by $1.5\times10^{-5}A_1$ per particle each time; at ratio $6$ the difference is about
-$1.5\times10^{-9}A_1$ \tier{X, lattices, $T=0$}. Hexagonal close packing, which is not a lattice, lies above the lower of the two in
+FCC and BCC is BCC at $0.9\rho^*$ and FCC at $1.1\rho^*$, by $1.5\times10^{-5}A_1$ per particle each time; at ratio $6$ the differences are about
+$1.6\times10^{-9}A_1$ and $1.5\times10^{-9}A_1$ \tier{X, lattices, $T=0$}. Hexagonal close packing, which is not a lattice, lies above the lower of the two in
 these cases, but at ratio $3$ and $1.1\rho^*$ only by $4\times10^{-6}A_1$ \tier{X}; other structures were not tried. If any part of
 this article can be tested, it is this one. For comparison, the one-Gaussian model has
 a highest melting temperature of $0.0087$ in units of its amplitude, at $\rho s^3\approx0.24$
@@ -427,7 +428,7 @@ must be good at the same time. Lattice quantisers remain an active subject \cite
 \section{Further directions}\label{sec:dir}
 Ranked by what they would decide for the cost. Each has a first step, a success criterion and a stopping criterion.
 \begin{enumerate}
-\item \textbf{Is there a usable energy?} \emph{First step:} certify Table~\ref{tab:scale} in ball arithmetic, then maximise the
+\item \textbf{Is there a usable energy?} \emph{First step:} starting from the energies of Table~\ref{tab:scale}, already recomputed in ball arithmetic, maximise the
 gap between the best BCT lattice and the best cubic one over $\rho$ and $A_2/A_1$ for ratios $11$ to $40$; then other
 completely monotone two-scale potentials. \emph{Success:} a BCT lattice ground state with a gain above $10^{-4}A_1$.
 \emph{Stop:} if every family stays below $10^{-8}A_1$, conclude that the tetragonal phase is of mathematical interest only; in
@@ -497,6 +498,7 @@ about the model need not be observable.
 diagram is numerical.
 \item The amplitude rule and the densities considered are special. No real interaction has been fitted to
 \eqref{eq:v}; no claim is made about microgels, micelles, star polymers, colloids or metals.
+\item The numbers of Section~\ref{sec:phys} come from a study that was not preregistered; it was verified after the fact, by an AI session.
 \item The hand proofs are not formalised. The imported theorems carry the verifiers' notes; for example the
 localisation certificate behind Theorem~\ref{thm:pareto} was re-proved by its verifier on a $4\%$ sample only.
 \item The literature search was done by an AI agent and not repeated by a second one (a referee session checked the
@@ -512,16 +514,17 @@ The research programme was carried out by AI agents (Claude, Anthropic, run thro
 the author: preregistrations, code, proofs, computations, verification, literature search, figure and the text of this
 article. The first version of the text was then checked by one more AI agent session acting as referee; the abstract was
 rewritten and Sections~\ref{sec:phys} to~\ref{sec:dir} were added after that check, then read, recomputed and corrected by a second
-referee session, also an AI agent. The ``independent verifiers'' are
+referee session, also an AI agent. The numbers of Section~\ref{sec:phys} were then verified, and three last digits corrected, by a further AI session. The ``independent verifiers'' are
 separate AI sessions, which may share blind spots with the producers. They
 are not human referees. The tiers await human review. Errors are possible and corrections are welcome.
 
 \section*{Data and code}
 Code, preregistrations, logs, results and verification reports:
 \url{https://github.com/xaviercallens/SocrateAI-Scientific-FrustratedMatter}
-(\texttt{experiments/P0\_bridge}, \texttt{P1\_phase\_diagram}, \texttt{P2\_nonlattice}, \texttt{P5\_duality}).
+(\texttt{experiments/P0\_bridge}, \texttt{P1\_phase\_diagram}, \texttt{P2\_nonlattice}, \texttt{P5\_duality}, \texttt{P6\_physical\_implications}; the last one has no preregistration).
 Imported theorems: \cite{FO}. Tables~\ref{tab:bragg} and~\ref{tab:scale}: \path{tools/bct_diffraction.py} and
-\path{tools/energy_scale.py}, recomputed in \path{paper/referee_check_2026-12-17.py}. Figure~\ref{fig:pd} is drawn by \texttt{paper/fig\_phase\_diagram.py} from
+\path{tools/energy_scale.py}, recomputed in \path{paper/referee_check_2026-12-17.py} and verified in
+\path{experiments/P6_physical_implications/verify}. Figure~\ref{fig:pd} is drawn by \texttt{paper/fig\_phase\_diagram.py} from
 \texttt{experiments/P1\_phase\_diagram/runs/boundaries.csv}.
 
 \begin{thebibliography}{99}\small

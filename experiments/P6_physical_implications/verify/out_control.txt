@@ -1,0 +1,110 @@
+PASS tables identical in English and French | 6 and 4 rows
+PASS Poisson: theta_L*(1/t) = t^(3/2) theta_L(t), BCC, t = 1.3 | 
+PASS Poisson: theta_L*(1/t) = t^(3/2) theta_L(t), FCC, t = 1.3 | 
+PASS Poisson: theta_L*(1/t) = t^(3/2) theta_L(t), mcc, t = 1.3 | 
+PASS direct sum of v(r) = constant + w, a = 11, rho/rho* = 1 | e = 0.48629493888282893236
+PASS direct sum of v(r) = constant + w, a = 16, rho/rho* = 1 | e = 0.49218750000000000000
+PASS direct sum of v(r) = constant + w, a = 3, rho/rho* = 1.1 | e = 0.45390010936311069919
+PASS theta of m.c.c. against plain enumeration | theta_mcc(1) = 1.231925337063
+PASS theta of hcp against plain enumeration | theta_hcp(1) = 1.231551737445
+PASS Table 2 BCC ring 1 | (110) m 12, 1.00000, 7.052637
+PASS Table 2 BCC ring 2 | (200) m 6, 1.41421, 9.973935
+PASS Table 2 BCC ring 3 | (211) m 24, 1.73205, 12.21553
+PASS Table 2 BCC ring 4 | (220) m 12, 2.00000, 14.10527
+PASS Table 2 BCC ring 5 | (310) m 24, 2.23607, 15.77018
+PASS Table 2 BCC ring 6 | (222) m 8, 2.44949, 17.27536
+PASS Table 2 mcc ring 1 | (101) m 8, 1.00000, 6.903236
+PASS Table 2 mcc ring 2 | (110) m 4, 1.08239, 7.472009
+PASS Table 2 mcc ring 3 | (002) m 2, 1.28719, 8.885766
+PASS Table 2 mcc ring 4 | (200) m 4, 1.53073, 10.56702
+PASS Table 2 mcc ring 5 | (112) m 8, 1.68179, 11.60981
+PASS Table 2 mcc ring 6 | (211) m 16, 1.82843, 12.62206
+PASS Table 2 FCC ring 1 | (111) m 8, 1.00000, 6.855732
+PASS Table 2 FCC ring 2 | (200) m 6, 1.15470, 7.916317
+PASS Table 2 FCC ring 3 | (220) m 12, 1.63299, 11.19536
+PASS Table 2 FCC ring 4 | (311) m 24, 1.91485, 13.12773
+PASS Table 2 FCC ring 5 | (222) m 8, 2.00000, 13.71146
+PASS Table 2 FCC ring 6 | (400) m 6, 2.30940, 15.83263
+PASS c/a = r / sqrt(2 - r^2), and the first two rings are the ones used | also: rings 1 and 2 are 101 (8) and 110 (4) at c/a = 1.05, 2^(1/4), 1.3
+PASS BCC/FCC mixture rings; none near 7.47 or 8.89 | mixture rings [6.856, 7.053, 7.916, 9.974, 11.195, 12.216]; nearest to 7.47 or 8.89 is 5.6% away
+PASS mean spacing (nm), s1 = 10, s2 = 160 | printed 70.9, computed 70.898154
+PASS density per cubic micrometre | printed 2.8E+3, computed 2806.0488
+PASS m.c.c. ring 1 (1/nm) | printed 0.097, computed 0.097368344
+PASS m.c.c. ring 2 (1/nm) | printed 0.105, computed 0.10539074
+PASS m.c.c. ring 3 (1/nm) | printed 0.125, computed 0.12533141
+PASS rho* s1^3 at ratio 3 | printed 0.035, computed 0.034561558
+PASS rho* s2^3 at ratio 3 | printed 0.93, computed 0.93316206
+PASS A2/A1 at ratio 3 | printed 0.19, computed 0.19245009
+PASS A2/A1 at a_c (per cent) | printed 2.8, computed 2.8393615
+PASS outer transition densities: (pi s^2)^(-3/2) / rho* = (s1/s2)^(3/2) for s = s2, inverse for s = s1 | 
+PASS Table 3 a = 11: A2/A1 | printed 0.0274, computed 0.027410122
+PASS Table 3 a = 11: spacing/s1 | printed 5.88, computed 5.8785644
+PASS Table 3 a = 11: spacing/s2 | printed 0.534, computed 0.53441494
+PASS Table 3 a = 11: window recomputed (inside points certified BCT below BCC and FCC; outside X) | own Bain-path edges 0.9996589, 1.0003412; difference in log10 from csv -2.1e-06, +2.1e-06
+PASS Table 3 a = 11: edges of boundaries.csv within its step (1e-5 in log10) of the recomputed ones | 0.999664 to 1.000336
+PASS Table 3 a = 11: width in spacing (%) | printed 0.02, computed 0.022411828
+PASS Table 3 a = 11: w(mcc) | printed 6.1e-18, computed 6.1211320e-18
+PASS Table 3 a = 11: gain w(BCC) - w(mcc) | printed 4.0e-20, computed 3.9960800e-20
+PASS a = 11: w(FCC) = w(BCC) at rho* | 
+PASS Table 3 a = 16: A2/A1 | printed 0.0156, computed 0.015625000
+PASS Table 3 a = 16: spacing/s1 | printed 7.09, computed 7.0898154
+PASS Table 3 a = 16: spacing/s2 | printed 0.443, computed 0.44311346
+PASS Table 3 a = 16: window recomputed (inside points certified BCT below BCC and FCC; outside X) | own Bain-path edges 0.9924426, 1.0076149; difference in log10 from csv -3.6e-06, +3.6e-06
+PASS Table 3 a = 16: edges of boundaries.csv within its step (1e-5 in log10) of the recomputed ones | 0.992451 to 1.007607
+PASS Table 3 a = 16: width in spacing (%) | printed 0.5, computed 0.50518771
+PASS Table 3 a = 16: w(mcc) | printed 3.6e-26, computed 3.5639315e-26
+PASS Table 3 a = 16: gain w(BCC) - w(mcc) | printed 7.2e-27, computed 7.1955420e-27
+PASS a = 16: w(FCC) = w(BCC) at rho* | 
+PASS Table 3 a = 24: A2/A1 | printed 0.0085, computed 0.0085051727
+PASS Table 3 a = 24: spacing/s1 | printed 8.68, computed 8.6832151
+PASS Table 3 a = 24: spacing/s2 | printed 0.362, computed 0.36180063
+PASS Table 3 a = 24: window recomputed (inside points certified BCT below BCC and FCC; outside X) | own Bain-path edges 0.9845817, 1.0156598; difference in log10 from csv -2.6e-07, +2.6e-07
+PASS Table 3 a = 24: edges of boundaries.csv within its step (1e-5 in log10) of the recomputed ones | 0.984582 to 1.015659
+PASS Table 3 a = 24: width in spacing (%) | printed 1.0, computed 1.0358609
+PASS Table 3 a = 24: w(mcc) | printed 2.4e-39, computed 2.3786977e-39
+PASS Table 3 a = 24: gain w(BCC) - w(mcc) | printed 1.8e-39, computed 1.7987204e-39
+PASS a = 24: w(FCC) = w(BCC) at rho* | 
+PASS Table 3 a = 40: A2/A1 | printed 0.0040, computed 0.0039528471
+PASS Table 3 a = 40: spacing/s1 | printed 11.21, computed 11.209982
+PASS Table 3 a = 40: spacing/s2 | printed 0.280, computed 0.28024956
+PASS Table 3 a = 40: window recomputed (inside points certified BCT below BCC and FCC; outside X) | own Bain-path edges 0.9765728, 1.0239892; difference in log10 from csv +7.6e-06, -7.6e-06
+PASS Table 3 a = 40: edges of boundaries.csv within its step (1e-5 in log10) of the recomputed ones | 0.976556 to 1.024007
+PASS Table 3 a = 40: width in spacing (%) | printed 1.6, computed 1.5815854
+PASS Table 3 a = 40: w(mcc) | printed 1.1e-65, computed 1.0596734e-65
+PASS Table 3 a = 40: gain w(BCC) - w(mcc) | printed 3.2e-65, computed 3.1844974e-65
+PASS a = 40: w(FCC) = w(BCC) at rho* | 
+PASS BCT window at ratio 16, width in density (%) | printed 1.5, computed 1.5155760
+PASS BCT window at ratio 16, width in nm | printed 0.36, computed 0.35816876
+PASS w(mcc) / (8 exp(-pi a (1+sqrt2)/2)) is near 1 for a >= 11 | 
+PASS factor per unit of a | printed 44, computed 44.355548
+PASS nearest neighbours of m.c.c. beyond 6 core widths for a >= a_c | 6.3832
+PASS ratio 16: at 0.992445 rho* a BCT lattice is certified below BCC and FCC, so the lower edge is not 0.9925 | c/a = 1.0766
+PASS strip present on every sampled row | 41 rows at each of 11, 16, 24, 40
+PASS a stronger corona moves the strip to higher density | both edges increase with u
+PASS amplitude tolerance at rho*, ratio 16: factor 1.8 | csv interpolation 0.5486 to 1.8229; own computation 0.5490 to 1.8215
+PASS amplitude tolerance at rho*, ratio 11: 2 per cent | csv interpolation 0.9822 to 1.0181; own computation 0.9820 to 1.0184
+PASS largest gain 4.0e-20 near 11.0 | grid step 0.01: 4.00292e-20 at 11.020
+PASS largest gain: certified bound over the whole range, and beyond | gain < 4.05e-20 on [10.7445, 12.75], 7816 boxes; gain < w(BCC) <= 2.179e-20 beyond 12.5
+PASS w(BCC) at 12.5 | printed 2.2e-20, computed 2.1793620e-20
+PASS w(BCC) < w(mcc) at a = 10 (below a_c) | -4.590e-18
+PASS sign change of the gain at a_c = 10.7445... | between 10.7445 and 10.7446
+PASS gain in kelvin for A1 = 1 eV | printed 5e-16, computed 4.6372583e-16
+PASS gain for A1 = 1e4 kB T, in kB T | printed 4e-16, computed 3.9960800e-16
+PASS temperature where 1e-3 kB of entropy outweighs the gain (K, A1 = 1 eV) | printed 5e-13, computed 4.6372583e-13
+PASS ratio 3: BCC lower at 0.9 rho*, FCC lower at 1.1 rho* | w(FCC) - w(BCC) = 1.503e-5, -1.495e-5
+PASS ratio 6: BCC lower at 0.9 rho*, FCC lower at 1.1 rho* | w(FCC) - w(BCC) = 1.561e-9, -1.489e-9
+PASS ratio 10: BCC lower at 0.9 rho*, FCC lower at 1.1 rho* | w(FCC) - w(BCC) = 2.074e-15, -1.821e-15
+PASS ratio 3, 0.9 rho*: |w(FCC) - w(BCC)| | printed 1.5e-5, computed 1.5028945e-5
+PASS ratio 3, 1.1 rho*: |w(FCC) - w(BCC)| | printed 1.5e-5, computed 1.4953835e-5
+PASS ratio 6, 0.9 rho*: |w(FCC) - w(BCC)| | printed 1.6e-9, computed 1.5610774e-9
+PASS ratio 6, 1.1 rho*: |w(FCC) - w(BCC)| | printed 1.5e-9, computed 1.4889447e-9
+PASS hcp above the lower of FCC, BCC: ratio 3, 0.9 rho* | hcp - lower = 2.428e-5 (ideal c/a); 2.3685e-05 at best c/a = ideal x 1.012
+PASS hcp above the lower of FCC, BCC: ratio 3, 1.1 rho* | hcp - lower = 4.453e-6 (ideal c/a); 4.2787e-06 at best c/a = ideal x 1.007
+PASS hcp above the lower of FCC, BCC: ratio 6, 0.9 rho* | hcp - lower = 5.193e-9 (ideal c/a); 4.3289e-09 at best c/a = ideal x 1.033
+PASS hcp above the lower of FCC, BCC: ratio 6, 1.1 rho* | hcp - lower = 3.555e-10 (ideal c/a); 3.1763e-10 at best c/a = ideal x 1.014
+PASS protocol step 3, ratio 16: BCC at 0.97, BCT near m.c.c. at 1, FCC at 1.03 (Bain path) | c/a at rho*: 1.1892071
+PASS ratio 16: c/a increases with density inside the strip and stays away from 1 and sqrt2 at the edges | c/a = 1.0782, 1.1235, 1.1573, 1.1892, 1.2219, 1.2583, 1.3098
+PASS re-entrant sequence on the Bain path, ratio 3 (X) | FCC->BCC at 0.19245; BCC->FCC at 1; FCC->BCC at 5.1962; expected outer 0.19245, 5.1962
+PASS re-entrant sequence on the Bain path, ratio 16 (X) | FCC->BCC at 0.015625; BCC->BCT at 0.99245; BCT->FCC at 1.0076; FCC->BCC at 64; expected outer 0.015625, 64
+PASS direct summation in double precision cannot resolve the gain at ratio 11 | BCC - mcc in double precision: -1.1e-16 and -1.1e-16 (two orders); true +4.0e-20
+0 failed
