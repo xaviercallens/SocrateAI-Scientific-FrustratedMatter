@@ -1,0 +1,1 @@
+{"part": "B-shell (verifier re-run)", "r": [0.25, 0.275], "certified": true, "boxes": 89976, "min_muT": "[1.54588e-26 +/- 4.27e-32]", "N": "[1.712e-72 +/- 2.42e-76]", "reason": "done", "failing": [], "sec": 251.3}

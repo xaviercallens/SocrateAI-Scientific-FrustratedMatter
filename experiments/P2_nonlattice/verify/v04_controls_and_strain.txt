@@ -1,0 +1,27 @@
+== control 1: narrow-part sign flip (Phi_n -> -Phi_n), region B inner
+{"lattice": "mcc", "a": 16.0, "rho": 0.15, "rB": 0.275, "dr": 0.025, "narrow_sign": -1, "nuL": "[1.207106781 +/- 1.87e-10]", "nuX": "[1.207106781 +/- 1.87e-10]", "nL": 26, "nX": 26}
+{"part": "B-inner", "r": [0, 0.15], "certified": false, "schur": false, "boxes": 11, "min_psi": null, "K_in": "[8.390e-14 +/- 3.40e-18]", "reason": "failing boxes", "failing": [[[[0.375, 0.5], [0.1875, 0.25]], "[-7.7221e-22 +/- 1.06e-27]", "[-1.5576e-43 +/- 4.72e-48]"], [[[0.375, 0.5], [0.125, 0.1875]], "[-7.6040e-22 +/- 2.00e-27]", "[7.0522e-44 +/- 2.86e-49]"], [[[0.375, 0.5], [0.0625, 0.125]], "
+{"verdict": "NOT CERTIFIED (region B inner)"}
+[exit 0]
+== control 2: inner ball radius too large (rho = 0.3, float Psi_min < 0)
+{"lattice": "mcc", "a": 16.0, "rho": 0.3, "rB": 0.3, "dr": 0.025, "narrow_sign": 1, "nuL": "[1.207106781 +/- 1.87e-10]", "nuX": "[1.207106781 +/- 1.87e-10]", "nL": 26, "nX": 26}
+{"part": "B-inner", "r": [0, 0.3], "certified": false, "schur": false, "boxes": 2403, "min_psi": "[9.55881e-29 +/- 4.62e-36]", "K_in": "[1.316e-6 +/- 2.58e-10]", "reason": "failing boxes", "failing": [[[[0.46875, 0.5], [0.1875, 0.25]], "[9.4545e-22 +/- 2.44e-27]", "[-7.2568e-45 +/- 2.36e-50]"], [[[0.4375, 0.46875], [0.21875, 0.25]], "[8.9191e-22 +/- 1.41e-27]", "[-5.8491e-45 +/- 3.57e-50]"], [[[0.
+{"verdict": "NOT CERTIFIED (region B inner)"}
+[exit 0]
+== control 3a: simple cubic, region A (cap 150 s)
+{"lattice": "sc", "a": 16.0, "rho": 0.15, "rB": 0.275, "dr": 0.025, "narrow_sign": 1, "nuL": "1.000000000", "nuX": "1.000000000", "nL": 26, "nX": 26}
+{"part": "A", "eps_global": "[2.13461e-19 +/- 5.00e-25]", "eps0": "[1.16780e-20 +/- 1.08e-26]", "boxes": 83, "certified_boxes_A": 0, "boxes_in_rB_balls": 0, "undecided": 21, "volume_fraction_A": 0.0, "volume_fraction_B": 0.0, "covered": 0.0, "min_log10_margin_A": null, "undecided_examples": [[[0.499969482421875, 0.5], [0.999969482421875, 1.0], [0.999969482421875, 1.0]], [[0.499969482421875, 0.5], 
+{"verdict": "NOT CERTIFIED", "sec": 0.1}
+[exit 0]
+== control 3b: simple cubic, region B (cap 150 s)
+{"lattice": "sc", "a": 16.0, "rho": 0.15, "rB": 0.275, "dr": 0.025, "narrow_sign": 1, "nuL": "1.000000000", "nuX": "1.000000000", "nL": 26, "nX": 26}
+{"part": "B-inner", "r": [0, 0.15], "certified": false, "schur": false, "boxes": 564, "min_psi": "[2.86319e-24 +/- 4.66e-30]", "K_in": "[3.259e-10 +/- 1.57e-14]", "reason": "failing boxes", "failing": [[[[0.4375, 0.5], [0.1875, 0.25]], "[-5.7672e-20 +/- 3.78e-25]", "[-2.4861e-36 +/- 1.24e-41]"], [[[0.4375, 0.5], [0.125, 0.1875]], "[3.4461e-20 +/- 1.80e-25]", "[-1.8779e-36 +/- 3.78e-41]"], [[[0.437
+{"verdict": "NOT CERTIFIED (region B inner)"}
+[exit 0]
+== strain Hessian, finite-difference check, cluster constants
+{"part": "strain", "a": 16.0, "minors_over_scale_pow": ["[9538.38 +/- 2.43e-3]", "[4.10789e+6 +/- 2.95]", "[3.91826e+10 +/- 3.40e+4]", "[1.09315e+15 +/- 4.38e+9]", "[3.04979e+19 +/- 3.98e+13]"], "positive_definite": true, "any_negative": false, "diag_over_scale": ["[9538.38 +/- 2.43e-3]", "[430.670 +/- 1.34e-5]", "[9538.38 +/- 2.43e-3]", "[27899.0 +/- 0.0492]", "[27899.0 +/- 0.0492]"], "gradient_c
+{"part": "strain-fd-check", "E2": {"second_difference": "[3.8371380e-24 +/- 2.62e-32]", "two_Q": "[3.8371380e-24 +/- 2.62e-32]"}, "E1+E3+E5": {"second_difference": "[4.1853919e-22 +/- 8.08e-31]", "two_Q": "[4.1853919e-22 +/- 8.08e-31]"}}
+{"part": "cluster", "a": 16.0, "m_mcc": "[7.12786297123e-26 +/- 4.09e-38]", "theta_L_minus_1": "[3.56393148561e-26 +/- 2.96e-38]", "theta_dual_minus_1": "[3.56393148561e-26 +/- 2.96e-38]", "delta_c": "[1.15194758154 +/- 1.80e-12]", "delta_pair": {"1": "[1.1657373 +/- 6.56e-9]", "2": "[1.1519476 +/- 1.85e-8]", "3": "[1.1438811 +/- 9.52e-9]", "4": "[1.1381579 +/- 4.35e-8]", "5": "[1.1337186 +/- 4.34
+{"part": "cluster", "a": 24.0, "m_mcc": "[4.75739538607e-39 +/- 1.45e-51]", "theta_L_minus_1": "[2.37869769304e-39 +/- 4.28e-51]", "theta_dual_minus_1": "[2.37869769304e-39 +/- 4.28e-51]", "delta_c": "[1.17033418006 +/- 4.91e-12]", "delta_pair": {"1": "[1.1795273 +/- 3.01e-8]", "2": "[1.1703342 +/- 2.00e-8]", "3": "[1.1649565 +/- 3.21e-8]", "4": "[1.1611410 +/- 3.01e-8]", "5": "[1.1581815 +/- 3.22
+{"part": "cluster", "a": 40.0, "m_mcc": "[2.11934680825e-65 +/- 8.60e-78]", "theta_L_minus_1": "[1.05967340412e-65 +/- 4.58e-77]", "theta_dual_minus_1": "[1.05967340412e-65 +/- 4.58e-77]", "delta_c": "[1.18504322117 +/- 1.27e-12]", "delta_pair": {"1": "[1.1905591 +/- 1.12e-8]", "2": "[1.1850432 +/- 2.12e-8]", "3": "[1.1818166 +/- 3.24e-8]", "4": "[1.1795273 +/- 3.12e-8]", "5": "[1.1777516 +/- 1.13
+[exit 0]

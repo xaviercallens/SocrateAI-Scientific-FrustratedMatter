@@ -1,0 +1,1 @@
+{"mode": "cell", "n": 110, "seed": 11, "result": {"points": 110, "negD": 0, "min_lamD_over_scale": 3819.590934369265, "regionA_viol": 0, "regionA_fault_eps0_flagged": 0, "min_ratio_lamD_over_boundA": 1.000000097436633, "boundA_positive_points": 110, "min_dist_to_dual": 0.07703940747935203, "max_dist_to_dual": 0.7071067811865476, "sec": 336.6}, "total_sec": 342.9}
