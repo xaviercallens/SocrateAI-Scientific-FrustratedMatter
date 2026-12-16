@@ -1,0 +1,16 @@
+BCT(tau=7/5)     N=1.2061 N*=1.2081 a=7.016 u=4.8169 K=29  (i) 4.2e-52  (ii) 3.6e-59  (iii) 8.6e-53  controls nonzero: [True, True, True]  E=8.688130e+00  t=13s
+BCT(tau=2)       N=1.2599 N*=1.1906 a=4.594 u=1.0506 K=21  (i) 1.3e-51  (ii) 2.5e-59  (iii) 7.4e-53  controls nonzero: [True, True, True]  E=1.814081e+00  t=18s
+BCT(tau=1)       N=1.1906 N*=1.2599 a=5.750 u=1.3318 K=29  (i) 1.2e-51  (ii) 2.6e-59  (iii) 2.4e-52  controls nonzero: [True, True, True]  E=2.972215e+00  t=31s
+rand0            N=0.9106 N*=0.7583 a=7.375 u=3.8516 K=25  (i) 8.2e-53  (ii) 2.1e-57  (iii) 1.7e-50  controls nonzero: [True, True, True]  E=3.716456e+00  t=39s
+rand1            N=0.4072 N*=0.6441 a=4.031 u=0.9681 K=39  (i) 2.0e-51  (ii) 7.8e-57  (iii) 9.7e-51  controls nonzero: [True, True, True]  E=1.560735e+00  t=72s
+rand2            N=0.7701 N*=0.7531 a=6.844 u=2.0954 K=21  (i) 1.8e-54  (ii) 2.0e-57  (iii) 2.1e-51  controls nonzero: [True, True, True]  E=4.853193e+00  t=78s
+rand3            N=0.9086 N*=1.0251 a=7.031 u=1.7376 K=46  (i) 6.9e-51  (ii) 1.1e-56  (iii) 6.7e-50  controls nonzero: [True, True, True]  E=4.342181e+00  t=131s
+rand4            N=0.4217 N*=0.4186 a=6.312 u=0.0261 K=40  (i) 6.8e-48  (ii) 1.1e-56  (iii) 9.1e-49  controls nonzero: [True, True, True]  E=5.918636e-02  t=169s
+rand5            N=0.6017 N*=0.5790 a=6.656 u=6.2584 K=83  (i) 1.1e-49  (ii) 5.4e-56  (iii) 6.6e-50  controls nonzero: [True, True, True]  E=6.538750e+00  t=489s
+rand6            N=0.9065 N*=0.8641 a=4.406 u=2.3333 K=36  (i) 8.6e-51  (ii) 4.3e-57  (iii) 8.6e-52  controls nonzero: [True, True, True]  E=3.576868e+00  t=516s
+rand7            N=0.5161 N*=0.4360 a=7.406 u=0.1953 K=36  (i) 3.9e-51  (ii) 7.3e-57  (iii) 1.2e-49  controls nonzero: [True, True, True]  E=3.741900e-01  t=542s
+rand8            N=0.5039 N*=0.3958 a=3.656 u=1.5036 K=35  (i) 3.2e-51  (ii) 5.7e-57  (iii) 1.6e-50  controls nonzero: [True, True, True]  E=1.409712e+00  t=566s
+rand9            N=0.8866 N*=0.9010 a=5.234 u=0.8251 K=20  (i) 8.6e-52  (ii) 1.2e-57  (iii) 4.0e-50  controls nonzero: [True, True, True]  E=1.500574e+00  t=571s
+SUMMARY lattices=13 worst certified relative difference (upper bound)=6.83e-48 identities not containing 0 (would be a failure)=0 controls that failed to be nonzero=0/39
+VERDICT PASS
+571.30 s 379360 KB
