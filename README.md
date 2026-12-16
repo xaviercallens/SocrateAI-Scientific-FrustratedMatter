@@ -1,5 +1,7 @@
 # Frustrated Matter
 
+Article (EN, FR): [10.5281/zenodo.25293463](https://doi.org/10.5281/zenodo.25293463), preprint, not peer reviewed.
+
 **From certified lattice theorems to soft-matter physics.**
 Physics side of the *frustrated optimality* research programme of SocrateAI Lab.
 
