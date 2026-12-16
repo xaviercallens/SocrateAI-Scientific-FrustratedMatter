@@ -1,0 +1,4 @@
+{"lattice": "mcc", "a": 16.0, "rho": 0.15, "rB": 0.275, "dr": 0.025, "narrow_sign": 1, "nuL": "[1.207106781 +/- 1.87e-10]", "nuX": "[1.207106781 +/- 1.87e-10]", "nL": 26, "nX": 26}
+{"resumed": "/home/xavkal/xdev/SocrateAI-Scientific-FrustratedMatter/experiments/P2_nonlattice/scratch/regionA_mcc_a16.0_rB0.275.pkl", "stack": 9, "boxes": 24810}
+{"part": "A", "eps_global": "[8.86409e-24 +/- 3.45e-30]", "eps0": "[7.03481e-25 +/- 2.84e-31]", "boxes": 129511, "certified_boxes_A": 62447, "boxes_in_rB_balls": 2309, "undecided": 0, "volume_fraction_A": 0.9253039360046387, "volume_fraction_B": 0.07469606399536133, "covered": 1.0, "min_log10_margin_A": 5.870429587318528e-05, "undecided_examples": [], "certified": true, "sec": 131.7}
+{"verdict": "parts certified: A", "sec": 131.7}

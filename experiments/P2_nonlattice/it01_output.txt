@@ -1,0 +1,9 @@
+min |l|^2 1.2071067811865475 min |xi|^2 1.2071067811865475
+r0=0.05: min Psi (units e^-piaN) = 47785 at (0.812, 1.571, 0.0); bound violations vs exact = 0; min exact w^TRw/r0^2 sampled = 66020.9
+r0=0.1: min Psi (units e^-piaN) = 31279.5 at (0.812, 1.571, 0.0); bound violations vs exact = 0; min exact w^TRw/r0^2 sampled = 162568
+r0=0.15: min Psi (units e^-piaN) = 14365.7 at (0.812, 1.571, 0.0); bound violations vs exact = 0; min exact w^TRw/r0^2 sampled = 193313
+r0=0.2: min Psi (units e^-piaN) = 2866.03 at (2.33, 3.142, 0.0); bound violations vs exact = 0; min exact w^TRw/r0^2 sampled = 254097
+r0=0.25: min Psi (units e^-piaN) = -2940.28 at (2.33, 3.142, 0.0); bound violations vs exact = 0; min exact w^TRw/r0^2 sampled = 485096
+r0=0.3: min Psi (units e^-piaN) = -8860.14 at (1.545, 0.785, 1.571); bound violations vs exact = 0; min exact w^TRw/r0^2 sampled = 1.13415e+06
+eps / e^{-pi a N} = 1989.7637138589123
+region A: grid points 15617 ; failing 388 ; largest failing distance 0.236225144282313 ; min log10 margin at distance >= 0.15: -1.686262725731132 ; >= 0.2: -0.26230452053019515

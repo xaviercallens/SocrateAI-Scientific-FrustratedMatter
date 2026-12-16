@@ -1,0 +1,22 @@
+shell [0.1, 0.12]: min LB (units e^-piaN) = 784.1
+shell [0.12, 0.14]: min LB (units e^-piaN) = 1288.4
+shell [0.14, 0.16]: min LB (units e^-piaN) = 2383.6
+shell [0.16, 0.18]: min LB (units e^-piaN) = 4061
+shell [0.18, 0.2]: min LB (units e^-piaN) = 6691.8
+shell [0.2, 0.22]: min LB (units e^-piaN) = 9163.4
+shell [0.22, 0.24]: min LB (units e^-piaN) = 12969
+shell [0.24, 0.26]: min LB (units e^-piaN) = 18301
+shell [0.26, 0.28]: min LB (units e^-piaN) = 27882
+shell [0.28, 0.3]: min LB (units e^-piaN) = 40456
+shell [0.3, 0.32]: min LB (units e^-piaN) = 65490
+shell [0.1, 0.15]: min LB (units e^-piaN) = 595.19
+shell [0.15, 0.2]: min LB (units e^-piaN) = 2349.1
+shell [0.2, 0.25]: min LB (units e^-piaN) = 7177.8
+shell [0.25, 0.3]: min LB (units e^-piaN) = 15915
+region A, distance >= 0.2: min log10 margin = -0.761 over 8720 grid points
+region A, distance >= 0.22: min log10 margin = -0.287 over 8542 grid points
+region A, distance >= 0.24: min log10 margin = 0.172 over 8341 grid points
+region A, distance >= 0.25: min log10 margin = 0.172 over 8244 grid points
+region A, distance >= 0.26: min log10 margin = 0.172 over 8100 grid points
+region A, distance >= 0.28: min log10 margin = 0.608 over 7821 grid points
+region A, distance >= 0.3: min log10 margin = 0.766 over 7521 grid points

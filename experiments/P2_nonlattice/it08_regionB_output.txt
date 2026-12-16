@@ -1,0 +1,7 @@
+{"lattice": "mcc", "a": 16.0, "rho": 0.15, "rB": 0.3, "dr": 0.025, "narrow_sign": 1, "nuL": "[1.207106781 +/- 1.87e-10]", "nuX": "[1.207106781 +/- 1.87e-10]", "nL": 26, "nX": 26}
+{"part": "B-inner", "r": [0, 0.15], "certified": true, "schur": true, "boxes": 1130, "min_psi": "[4.47908e-25 +/- 4.03e-31]", "K_in": "[8.390e-14 +/- 3.40e-18]", "reason": "done", "failing": [], "sec": 11.8}
+{"part": "B-shell", "r": [0.15, 0.175], "certified": true, "boxes": 5350, "min_muT": "[7.03815e-27 +/- 3.63e-33]", "N": "[1.712e-72 +/- 2.42e-76]", "reason": "done", "failing": [], "sec": 26.3}
+{"part": "B-shell", "r": [0.175, 0.19999999999999998], "certified": true, "boxes": 9200, "min_muT": "[1.40595e-27 +/- 2.32e-33]", "N": "[1.712e-72 +/- 2.42e-76]", "reason": "done", "failing": [], "sec": 51.2}
+{"part": "B-shell", "r": [0.19999999999999998, 0.22499999999999998], "certified": true, "boxes": 17322, "min_muT": "[5.57132e-27 +/- 3.51e-33]", "N": "[1.712e-72 +/- 2.42e-76]", "reason": "done", "failing": [], "sec": 97.0}
+{"part": "B-shell", "r": [0.22499999999999998, 0.24999999999999997], "certified": true, "boxes": 37218, "min_muT": "[2.97606e-26 +/- 1.69e-32]", "N": "[1.712e-72 +/- 2.42e-76]", "reason": "done", "failing": [], "sec": 198.3}
+{"part": "B-shell", "r": [0.24999999999999997, 0.27499999999999997], "certified": true, "boxes": 89976, "min_muT": "[1.54588e-26 +/- 4.27e-32]", "N": "[1.712e-72 +/- 2.42e-76]", "reason": "done", "failing": [], "sec": 433.2}

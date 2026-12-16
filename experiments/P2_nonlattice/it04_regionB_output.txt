@@ -1,0 +1,2 @@
+{"lattice": "mcc", "a": 16.0, "rho": 0.1, "rB": 0.3, "dr": 0.05, "narrow_sign": 1, "nuL": "[1.207106781 +/- 1.87e-10]", "nuX": "[1.207106781 +/- 1.87e-10]", "nL": 26, "nX": 26}
+{"part": "B-inner", "r": [0, 0.1], "certified": true, "schur": true, "boxes": 904, "min_psi": "[8.27803e-26 +/- 4.07e-32]", "K_in": "[3.352e-16 +/- 3.60e-20]", "reason": "done", "failing": [], "sec": 9.6}
