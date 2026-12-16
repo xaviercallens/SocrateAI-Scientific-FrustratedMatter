@@ -9,3 +9,6 @@
 - Cluster crystals / GEM-n: Likos, Mladek et al.; Lang-Likos-Watzlawek-Lowen cond-mat/0007229 [listing only].
 - m.c.c. as isodual lattice: Conway-Sloane, Adv. Math. Commun. 1 (2007) 257, math/0701080 [read in FO].
 Not yet searched: martensitic Landau theory, microgel and star-polymer effective potentials, Rydberg-dressed crystals.
+- (P2, 2026-12-16) Q+/Q± clustering criterion: Likos, Lang, Watzlawek, Lowen, PRE 63 (2001) 031206 [pointer from memory,
+  NOT read, not found in the alphaXiv index; not used in any proof]. Zero-temperature sufficient criterion for cluster
+  phases: arXiv:2010.04631 [title/abstract only]. P2-cluster (experiments/P2_nonlattice) is a self-contained [C] argument.
