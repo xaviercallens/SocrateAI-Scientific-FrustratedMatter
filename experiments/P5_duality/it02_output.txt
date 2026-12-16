@@ -1,0 +1,14 @@
+D(a_c_lo) = [-2.9890514597278661128e-59 +/- 2.51e-79]  negative: True
+D(a_c_hi) = [3.4200403508605264369e-59 +/- 4.71e-79]  positive: True
+on J: D' in [8.0e-19 +/- 2.07e-21] ; beta^2 max <= [3.9429772e-31 +/- 2.87e-40] ; b^2 <= [3.9429759e-31 +/- 4.07e-39]
+far_ok on J: True True  convex_ok: True
+a_plus (mcc-tangent form) = a_c_hi + [1.231900000e-13 +/- 3e-27] ; lower bound of the margin at it: [1.43784e-36 +/- 2.23e-42]  > 0: True
+   direct: eta = [1.17884e-34 +/- 3.73e-40]  eta_FB = [1.17884e-34 +/- 3.73e-40]
+a_plusFB (FCC/BCC form) = a_c_hi + [1.231900000e-13 +/- 3e-27] ; lower bound of the margin at it: [1.47128e-36 +/- 2.01e-42]  > 0: True
+   direct: eta = [1.17884e-34 +/- 3.73e-40]  eta_FB = [1.17884e-34 +/- 3.73e-40]
+chord parameter s = [3.13964998553513e-16 +/- 3.51e-31]  (FCC at 1 - s, BCC at 1 + s, weights 1/2)
+chord gap at a_c_hi: [-9.8574020e-32 +/- 3.17e-40]
+a_minus = a_c_hi + [6.159500000e-14 +/- 3e-27]  chord gap there: [-4.9228019e-32 +/- 5.76e-41]
+chord cover of [a_c_lo, a_minus]: 64/64 boxes certified negative; largest upper bound [-4.92280e-32 +/- 1.91e-38]
+bracket of the FCC/BCC-coexistence threshold: (a_minus, a_plusFB), width [6.15950e-14 +/- 3e-23] ; a_plusFB - a_c <= [1.23190e-13 +/- 3e-23]
+time 0.4 s

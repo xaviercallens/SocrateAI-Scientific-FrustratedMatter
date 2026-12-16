@@ -1,0 +1,9 @@
+c1 MUST-FAIL cover of [10.5, 10.74] (below a_c): certified boxes 0, open 217, evals 400 -> certified=False
+c2 MUST-FAIL at a = a_c_hi + 1e-14: D > 0 (lattice-only test passes: True) but eta = [-9.0563e-32 +/- 2.46e-37] -> certified=False; chord gap = [-9.0563e-32 +/- 3.45e-37] (< 0: True)
+c3 MUST-FAIL a = 16 with mcc replaced by FCC: eta = [-2.3564e-48 +/- 1.50e-53] -> certified=False
+c4 MUST-FAIL a = 16 with delta = 1e-14: far_ok = False, far_ok_FB = False
+c5 MUST-FAIL tail lemma at A1 = 12: h = [-0.573241 +/- 4.61e-7] -> certified=False
+c6 MUST-FAIL convex_ok(0.5) = False
+CONSISTENCY a = 16: chord gap [1.43910839365e-26 +/- 4.92e-38] >= eta_FB [1.43910839365e-26 +/- 4.92e-38] : True
+CONSISTENCY a = 24: chord gap [3.59744072821e-39 +/- 2.14e-51] >= eta_FB [3.59744072821e-39 +/- 2.14e-51] : True
+CONSISTENCY a = 11: chord gap [7.99216005985e-20 +/- 3.07e-32] >= eta_FB [7.99216005985e-20 +/- 3.07e-32] : True

@@ -1,0 +1,3 @@
+cover of [a_c_hi + 2e-6, 20.000]: 153 boxes certified, 0 undecided, 305 evaluations; smallest box 7.061e-05, largest 1.446e-01
+tail lemma at A1 = 20.000 : R_m = [8.000008925 +/- 4.09e-10]  K = [20.90206765 +/- 1.91e-9]  h(A1) = [2.346096634 +/- 1.77e-10]  > 0: True ; A1 > 2/(pi N_B): True ; far_ok: True True ; convex: True
+time 1.8 s

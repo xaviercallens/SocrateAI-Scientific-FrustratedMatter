@@ -1,0 +1,9 @@
+J1 : D' in [8.01136476e-19 +/- 4.16e-28]  beta^2max <= [3.942960813e-31 +/- 3.31e-41]  far_ok: True True  convex: True
+J2 : D' in [8.0e-19 +/- 2.07e-21]  beta^2max <= [3.942977197e-31 +/- 1.37e-41]  far_ok: True True  convex: True
+mcc-tangent : a_plus = a_c_hi + [1.2304285463710399100e-13 +/- 3e-37] ; margin lower bounds [9.8574e-41 +/- 1.20e-46] [6.1464e-32 +/- 3.82e-37]  both > 0: True
+FCC/BCC : a_plus = a_c_hi + [1.2304285463709985800e-13 +/- 3e-37] ; margin lower bounds [9.8574e-41 +/- 1.20e-46] [6.1464e-32 +/- 4.15e-37]  both > 0: True
+chord s = [3.13964998553513351e-16 +/- 1.69e-34] ; g' on [a_c_lo, a_minus] in [8.0113648e-19 +/- 3.74e-27]  > 0: True
+a_minus = a_c_hi + [1.2304273000000000000e-13 +/- 3e-37] ; g(a_minus) = [-1.1672338e-39 +/- 4.06e-47]  < 0: True
+BRACKET: the FCC/BCC-coexistence threshold a_TS (E_mcc(1) = env_FB(1)) satisfies a_c_hi + [1.23042730000e-13 +/- 3e-29] < a_TS < a_c_hi + [1.23042854637e-13 +/- 9.99e-26] ; relative width [1.013e-6 +/- 4.32e-11]
+a_plus (mcc-tangent form, used for the curve statement) = a_c_hi + [1.2304285463710399100e-13 +/- 3e-37]
+time 0.0 s
