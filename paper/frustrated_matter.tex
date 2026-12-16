@@ -1,0 +1,320 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem,tabularx,longtable,array,graphicx}
+\usepackage{xurl}
+\emergencystretch=3em
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\tier}[1]{\textsf{[#1]}}
+\newcommand{\fa}{f_a}
+\newcommand{\mcc}{m.c.c.}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\title{\textbf{Frustrated matter}\\[0.3em]
+\large Zero-temperature lattice ground states of particles repelling through two Gaussians}
+\author{Xavier Callens\\ \small SocrateAI Lab}
+\date{16 December 2026 --- preprint, not peer reviewed}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Particles repel through two Gaussians, a narrow strong core and a wide weak corona. At a particular
+density the problem becomes self-dual: the energy of a crystal lattice is the sum of one Gaussian lattice sum on the
+lattice and one on its dual lattice. The two terms prefer different crystals, face-centred cubic (FCC) and
+body-centred cubic (BCC): the system is frustrated. We report what we can and cannot say about the outcome, for
+\emph{lattices} (one particle per cell) at \emph{zero temperature} unless stated otherwise. For width ratios above
+$a_c=10.7445\ldots$ the lattice ground state at that density is a body-centred tetragonal lattice with
+$c/a=2^{1/4}$, known in mathematics as the m.c.c.\ lattice. As the density increases, the ground state passes from BCC
+to FCC through intermediate tetragonal lattices: proved in the limit of infinite width ratio, and seen
+numerically as a strip for width ratios $11$ to $40$. At width ratio $16$ the m.c.c.\ lattice is mechanically stable
+for every wave vector. For width ratios above $a_c$, except a window of size about $10^{-13}$ just above $a_c$, it
+also lies below FCC, BCC and every FCC/BCC coexistence at that density. Whether it is the ground state among
+\emph{all} configurations is open. Every claim carries a proof tier. The tiers are proposals: verification was done
+by separate AI agent sessions, not by human referees. Nothing here is a claim about a real material.
+\end{abstract}
+
+\noindent\fbox{\parbox{0.97\linewidth}{\small\textbf{Scope, before anything else.}
+(1) Lattices only, except where Section~\ref{sec:beyond} says precisely what is compared with what.
+(2) Temperature $T=0$: no statement about melting, free energies or stability at $T>0$.
+(3) Not peer reviewed; tiers are proposed. (4) No claim about any real material.
+(5) The ground state among all configurations is unknown (open conjecture, called C8 in the project files).
+(6) We do not claim a counterexample to the Torquato--Stillinger conjecture.}}
+
+\section{Introduction}
+Soft particles such as polymer coils, star polymers, micelles or microgels can overlap, and their effective repulsion
+is often modelled by a bounded potential. The simplest one is the Gaussian core model, a single Gaussian
+$e^{-r^2/s^2}$. Its zero-temperature behaviour is simple to state: FCC at low density, BCC at high density, with a very
+narrow coexistence in between \cite{CKS09}. There is a reason for the pair FCC/BCC: the two lattices are dual
+(reciprocal) to each other, and the Fourier transform of a Gaussian is a Gaussian. A crowded Gaussian system behaves
+like a dilute one seen in reciprocal space.
+
+Now take \emph{two} repulsive Gaussians, a narrow strong core of width $s_1$ and a wide weak corona of width $s_2$:
+\begin{equation}\label{eq:v}
+v(r)=A_1e^{-r^2/s_1^2}+A_2e^{-r^2/s_2^2},\qquad A_1,A_2>0,\quad a:=s_2/s_1>1 .
+\end{equation}
+At a density where the typical spacing lies between $s_1$ and $s_2$, the core acts as in a dilute system and asks for
+FCC: keep nearest neighbours far apart. The corona acts as in a dense system and asks for BCC: keep nearest neighbours
+of the \emph{reciprocal} lattice far apart. No lattice does both as well as FCC does the first and BCC the second. This
+is frustration in the usual sense: two local preferences that cannot be satisfied together.
+
+The mathematics used here was developed in a companion repository \cite{FO}. This article states what it implies for
+the potential \eqref{eq:v}, and adds a density analysis, a numerical phase diagram, a stability analysis and a
+comparison with two-phase coexistence.
+
+\section{Method and proof tiers}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lL@{}}\toprule
+\tier{B} & computer-assisted proof with certified arithmetic (Arb balls, or exact rationals)\\
+\tier{B*} & certified with outward-rounded \texttt{float64} intervals\\
+\tier{C} & proof by hand (not formalised)\\
+\tier{L} & cited from the literature, not re-proved\\
+\tier{X} & floating-point computation; evidence, not proof\\ \bottomrule
+\end{tabularx}\end{center}
+A statement inherits the weakest tier of its chain. Each study was preregistered (hypothesis, metric, kill criterion),
+then checked by an independent verifier session which re-ran the decisive computations, added checks of its own and
+planted deliberate faults to see that the checks can fail. All verdicts were ``accept with notes''; the statements
+below use the verifiers' narrowed wording. Producer and verifier are both AI agents (see the disclosure at the end).
+No formal (Lean) proof is claimed here.
+
+\section{The dictionary}
+Let $L\subset\R^3$ be a lattice of covolume one, $L^*$ its dual, $\theta_L(t)=\sum_{y\in L}e^{-\pi t|y|^2}$ and
+$N(L)$ the minimal squared length of a nonzero vector. At number density $\rho$, the lattice energy
+(twice the energy per particle) of $\rho^{-1/3}L$ is, by the Poisson summation formula,
+\begin{equation}\label{eq:dict}
+E(\rho,L)=A_1\bigl[(\theta_L(\alpha)-1)+u_{\rm eff}\,(\theta_{L^*}(q)-1)\bigr]+A_2\,(q^{3/2}-1),
+\end{equation}
+\[
+\alpha=\frac{\rho^{-2/3}}{\pi s_1^2},\qquad q=\pi s_2^2\rho^{2/3},\qquad u_{\rm eff}=\frac{A_2}{A_1}q^{3/2}.
+\]
+The last term does not depend on $L$. The two scales coincide, $\alpha=q=a$, exactly at
+\[
+\rho^*=(\pi s_1s_2)^{-3/2},\qquad\text{where also}\quad u:=u_{\rm eff}=\frac{A_2}{A_1}a^{3/2}.
+\]
+Then $E=A_1\sum_{y\ne0}f_{a,u}(|y|^2)$ with $f_{a,u}(r^2)=e^{-\pi ar^2}+u\,a^{-3/2}e^{-\pi r^2/a}$. We write
+$\fa:=f_{a,1}$ for the self-dual case $u=1$, that is $A_2/A_1=(s_1/s_2)^{3/2}$. In general
+$q/\alpha=(\rho/\rho^*)^{4/3}=:\lambda$. Tier \tier{C}, checked \tier{B} at sample points.
+
+This is not new: the self-similar two-Gaussian potential with this amplitude rule and its duality relations appear in
+\cite{TZS11} (which does not compute its ground states), after the general duality theorem of \cite{TS08}. Our letters
+$(a,u)$ are only notation.
+
+\section{The self-dual point: which lattice wins}
+The relevant family is body-centred tetragonal (BCT): a BCC cell stretched along one axis, with axial ratio $c/a$ (not
+to be confused with the width ratio $a$). The values $c/a=1$ and $\sqrt2$ give BCC and FCC; the stretch joining them is
+the Bain path. The \mcc\ lattice is the member $c/a=2^{1/4}$; it is equivalent to its own dual. In units of covolume
+one, $N(\mathrm{FCC})=2^{1/3}\approx1.260$, $N(\mathrm{BCC})=(27/16)^{1/3}\approx1.191$ and
+$N(\mathrm{\mcc})=(1+\sqrt2)/2\approx1.207$.
+
+The following results are imported from \cite{FO}, where each was accepted by an independent verifier.
+\begin{theorem}[max--min, \tier{B}]\label{thm:maxmin}
+For every lattice of covolume one in $\R^3$, $\min(N(L),N(L^*))\le(1+\sqrt2)/2$, with equality only for the \mcc\
+lattice.
+\end{theorem}
+The problem of maximising $\min(N(L),N(L^*))$ is formulated in \cite{Hohn}, and \mcc\ is the classical densest
+\emph{isodual} lattice \cite{CS07,CS94}. We give a computer-assisted proof that this isodual optimum of Conway and
+Sloane remains optimal without the isoduality assumption; we did not find this statement in the literature we could
+access, and it may be folklore.
+
+\begin{theorem}[Pareto front, \tier{B}+\tier{C}, with Gauss \tier{L}]\label{thm:pareto}
+The lattices for which neither $N(L)$ nor $N(L^*)$ can be increased without decreasing the other are exactly the BCT
+lattices of the Bain path from BCC to FCC.
+\end{theorem}
+The family is classical \cite{CSch}; we did not find this two-objective property in our search.
+
+\begin{theorem}[ground state, \tier{C}+\tier{B}, one part \tier{B*}]\label{thm:gs}
+For every $a>a_c=10.7445\ldots$, and by duality every $a<1/a_c$, the \mcc\ lattice is the unique lattice ground state
+of $\fa$. The part of the proof covering $(a_c,10.79296875]$ is \tier{B*}. Nothing is stated at $a=a_c$. For
+$1/a_c<a<a_c$ the statement is false: FCC or BCC has strictly lower energy than \mcc\ \tier{B}.
+\end{theorem}
+In words: a narrow core plus a corona more than about $10.75$ times wider, with $A_2/A_1=(s_1/s_2)^{3/2}<0.029$, has
+at density $\rho^*$ neither FCC nor BCC as lattice ground state. We did not find this statement in the sources searched.
+A 2026 preprint on Gaussian mixtures leaves open precisely the case where the mixture straddles the FCC/BCC transition
+\cite{LW26}. On the Bain path, duality acts as an exact Ising-like symmetry, and every transition of the path ground
+state is first order for $a\ge1$ (no tricritical point) \tier{C}+\tier{B} \cite{FO}.
+
+\section{Away from the self-dual density}
+\subsection{The limit of large width ratio}
+Let $\lambda>0$ and $s:=\lim\log(u)/(\pi a)$. For large $a$, the energy
+$W=(\theta_L(a)-1)+u(\theta_{L^*}(\lambda a)-1)$ is governed by the shortest vectors.
+
+\begin{theorem}[\tier{C}; lattices only]\label{thm:trop}
+Let $a\ge1$, $\lambda a\ge1$, $u>0$ and $m_a(L)=\min\bigl(N(L),\lambda N(L^*)-\log u/(\pi a)\bigr)$. Then
+$e^{-\pi am_a}<W\le e^{C(L)}e^{-\pi am_a}$ with
+$C(L)=\log\bigl(2\max(\theta_L(1),\theta_{L^*}(1))-2\bigr)+\pi\max(N(L),N(L^*))$.
+\end{theorem}
+Maximising $\min(N(L),\lambda N(L^*)-s)$ over lattices has, for every $\lambda>0$ and real $s$, exactly one solution,
+and it lies on the Bain path (\tier{C}, using Theorem~\ref{thm:pareto} and the uniqueness part of Gauss's theorem that
+FCC maximises $N$ \tier{L}). Near-minimisers of $W$ converge to it as $a\to\infty$ (\tier{C}, Mahler compactness
+\tier{L}). Low-density limits that reduce to packing problems are known \cite{CK08,BP18}; we did not find this
+two-scale weighted version.
+
+\textbf{Consequence for the two Gaussians} (a limit statement). Take $A_2/A_1=c_0(s_1/s_2)^{3/2}$ with $c_0>0$ fixed.
+As $s_2/s_1\to\infty$ at fixed $\rho/\rho^*$, the lattice ground state tends to
+\begin{itemize}[nosep]
+\item BCC for $\rho\le(27/32)^{1/4}\rho^*=0.9584\,\rho^*$,
+\item FCC for $\rho\ge(32/27)^{1/4}\rho^*=1.0434\,\rho^*$,
+\item in between, a BCT lattice whose axial ratio moves continuously from BCC to FCC.
+\end{itemize}
+So with \emph{increasing} density the structure goes \textbf{BCC $\to$ FCC}, the opposite order to the single Gaussian.
+The continuity is a property of the limit; it is not a statement about any finite $s_2/s_1$. (Heuristically, at higher
+density the wide corona becomes an almost uniform background and the narrow core behaves as a dilute system.)
+
+\subsection{A numerical phase diagram at finite width ratio}
+We minimised the lattice energy numerically (many random starts) in the window
+$|\log_{10}(\rho/\rho^*)|\le0.2$, $|\log_{10}u|\le2$, for $s_2/s_1=3,6,10,11,16,24,40$, on a grid of $81$ densities and
+$41$ amplitudes with bisection of the boundaries. The statements of this subsection are \tier{X} unless marked.
+The diagram is exactly point-symmetric about $(\rho^*,u=1)$, with FCC and BCC exchanged \tier{C}.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{fig_phase_diagram_en.pdf}
+\caption{Lattice ground state at $T=0$ (\tier{X}: floating point). Dot: self-dual point $(\rho^*,u=1)$. Dashed: edges of
+the strip in the limit $s_2/s_1\to\infty$. Boundaries are computed on $41$ values of $u$ and joined by straight lines;
+nothing is checked between these rows. The strip at $s_2/s_1=11$ is drawn with a minimum line width.}\label{fig:pd}
+\end{figure}
+
+\begin{itemize}
+\item For $s_2/s_1=11,16,24,40$ there is one strip of intermediate BCT lattices between BCC and FCC, through the
+self-dual point, on each of the $41$ sampled rows (Figure~\ref{fig:pd}). At both edges $c/a$ jumps: the transitions
+are first order among lattices at $T=0$. The area of the strip in the window is $0.0012$, $0.026$, $0.054$ and
+$0.082$ decades$^2$. Its relative density width at $u=1$ is about $0.067\%$, $1.5\%$, $3.2\%$ and $4.9\%$; it
+approaches the limit strip only slowly.
+\item A stronger corona moves the strip to higher density.
+\item For $s_2/s_1=3,6,10$: no intermediate BCT at any of the $3321$ grid points, and none across the BCC/FCC line to
+$4\times10^{-5}$ in $\log_{10}\rho$ on the $41$ rows (the verifier's independent check used $81$ rows). Islands narrower
+than the grid step away from that line are not excluded.
+\item \tier{B} At five points, a BCT lattice with rational $(c/a)^2$ has strictly lower energy than FCC, BCC, \mcc\ and
+two neighbouring lattices of the Bain path (Table~\ref{tab:pts}). This does \emph{not} certify that it is the best
+lattice there.
+\end{itemize}
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$s_2/s_1$ & $\rho/\rho^*$ & $u$ & $A_2/A_1$ & $c/a$ of the certified BCT \\ \midrule
+16 & 1.03 & 10 & 0.156 & 1.1924 \\
+16 & 1 & 1.2 & 0.0188 & 1.1597 \\
+40 & 0.98 & 0.1 & $3.95\times10^{-4}$ & 1.1339 \\
+24 & 1.01 & 1 & $8.51\times10^{-3}$ & 1.2779 \\
+11 & 1.0002 & 1 & 0.0274 & 1.1991 \\ \bottomrule
+\end{tabular}
+\caption{The five certified points \tier{B}.}\label{tab:pts}
+\end{table}
+
+Tetragonal and orthorhombic structures from soft radial repulsion are well known, for Hertzian spheres, core-softened,
+star-polymer and microgel models \cite{PSM09,PCF09,WLL99,GLKL04}, and a BCT phase for Lennard-Jones lattices
+\cite{LW26b}. Our narrower point is that a completely monotone potential made of two Gaussians shows such a strip among
+lattices; we did not find that case in our search.
+
+\section{Beyond lattices}\label{sec:beyond}
+\subsection{Mechanical stability and cluster configurations}
+All statements here are at $\rho=\rho^*$, $u=1$, $T=0$.
+\begin{itemize}
+\item At $a=16$ the dynamical matrix of the \mcc\ lattice is positive definite for every wave vector outside the dual
+lattice, including the acoustic limit \tier{B}+\tier{C}, and the Hessian with respect to volume-preserving strains is
+positive definite \tier{B}. Hence \mcc\ is a strict local minimum, modulo translations and rotations, against periodic
+perturbations of every supercell \tier{C}+\tier{B}. The size of the neighbourhood is not claimed to be uniform in the
+supercell; non-periodic perturbations are not covered.
+\item Cluster configurations in which every particle has a neighbour at squared distance below $\delta_c(a)$ (lengths
+measured in units of $\rho^{-1/3}$) have energy above \mcc\ \tier{C}+\tier{B}, with $\delta_c=1.152,\,1.170,\,1.185$
+at $a=16,24,40$. This is an energy comparison at one density, not a statement about cluster phases at $T>0$.
+\end{itemize}
+Phonon methods are standard; we did not find a published analysis of this lattice for this potential.
+
+\subsection{Comparison with two-phase coexistence}
+At fixed mean density a system may split into domains of different densities. Torquato and Stillinger conjectured
+that completely monotone potentials such as $\fa$ share the ground states of the Gaussian core model: in dimension
+three, FCC at low density, BCC at high density, and coexistence in between \cite{TS08}. The Maxwell (common tangent)
+construction with duality is theirs; here interface energy is neglected.
+\begin{itemize}
+\item \tier{C}+\tier{B} Let $a_+=a_c+1.2305\times10^{-13}$. For every $a\ge a_+$ and every $a\le1/a_+$, at density
+$\rho^*$, the \mcc\ lattice has strictly lower energy than FCC, than BCC and than every FCC/BCC coexistence of the same
+mean density. The whole interval $(1/a_+,a_+)$ is not covered; it contains $(1/a_c,a_c)$, where FCC or BCC lies below
+\mcc{}
+\item \tier{B} In a window of width about $1.2\times10^{-13}$ above $a_c$, an idealised FCC/BCC mixture is lower than
+\mcc{} The conclusion that \mcc\ is therefore not the ground state among all configurations there needs the mixture to
+be realised as an actual configuration, for which we have only a sketch (\tier{C}), and uses Theorem~\ref{thm:gs}.
+The effect has no physical size.
+\item \tier{B} Four non-lattice periodic configurations, the best ones found by an earlier numerical search at
+$a=16,24,40$, lie above \mcc\ and above FCC/BCC at density $\rho^*$. The search itself is \tier{X} and weak for five or
+more particles per cell.
+\end{itemize}
+\textbf{We do not claim a counterexample to the conjecture.} The first item says that the states the conjecture names
+are not the lowest at that density; it does not say what the ground state is. That question is open. We found no
+published example of this comparison, which is not a proof of novelty.
+
+\section{Table of claims}
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.54\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.21\linewidth}@{}}
+\toprule Claim ($T=0$) & Tier (proposed) & In the literature \\ \midrule \endhead
+Dictionary \eqref{eq:dict}, two Gaussians $\leftrightarrow$ $(a,u)$ & C; B at samples & known \cite{TZS11,TS08}\\
+Max--min, Theorem \ref{thm:maxmin} & B & partly known \cite{CS07,Hohn}\\
+Pareto front = Bain path & B+C, L & not found\\
+\mcc\ unique lattice ground state for $a>a_c$ & C+B, one part B* & not found\\
+Two-sided bound, weighted max--min, convergence & C, on B and L & partly known \cite{CK08,BP18}\\
+BCC $\to$ FCC through BCT as $s_2/s_1\to\infty$ & C, on B and L & partly known\\
+Point symmetry of the phase diagram & C & duality \cite{TS08}\\
+BCT strip and areas, $s_2/s_1\ge11$; none found for $\le10$ & X & partly known \cite{PSM09,PCF09}\\
+BCT below FCC, BCC, \mcc\ at five points & B & --\\
+All-wave-vector phonon stability, strain stability, $a=16$ & B+C & not found\\
+Cluster configurations lie above \mcc & C+B & --\\
+\mcc\ below FCC, BCC, all FCC/BCC coexistence, $a\ge a_+$ & C+B & method known \cite{TS08}; comparison not found\\
+Coexistence below \mcc\ just above $a_c$ & B (mixture); C sketch (consequence) & --\\
+Ground state among all configurations & \textbf{open} & --\\ \bottomrule
+\end{longtable}
+\noindent ``Not found'' means not found by the searches made; it does not mean new. ``--'': no verdict given. All claims
+except the last five concern lattices only.\par}
+
+\section{Limitations}
+\begin{itemize}
+\item One particle per cell, except for the local and finite comparisons of Section~\ref{sec:beyond}. A lower
+non-lattice or non-periodic state is not excluded.
+\item $T=0$ only. Local stability at $T=0$ is necessary, not sufficient, for a crystal at $T>0$.
+\item The theorems are for $u=1$ or for the limit $s_2/s_1\to\infty$. At finite width ratio and $u\ne1$ the phase
+diagram is numerical.
+\item The amplitude rule and the densities considered are special. No real interaction has been fitted to
+\eqref{eq:v}; no claim is made about microgels, micelles, star polymers, colloids or metals.
+\item The hand proofs are not formalised. The imported theorems carry the verifiers' notes; for example the
+localisation certificate behind Theorem~\ref{thm:pareto} was re-proved by its verifier on a $4\%$ sample only.
+\item The literature search was done by an AI agent and not checked by a second one. MathSciNet and Google Scholar were
+not used, no forward-citation search was made, and \cite{CS94}, the Berg\'e--Martinet work on dual-extreme lattices
+\cite{BM89} and Martinet's book were not accessed. Before any priority claim these should be checked by a person.
+\end{itemize}
+
+\section*{AI-assistance disclosure}
+The research programme was carried out by AI agents (Claude, Anthropic, run through Claude Code) under the direction of
+the author: preregistrations, code, proofs, computations, verification, literature search, figure and the text of this
+article. The ``independent verifiers'' are separate AI sessions, which may share blind spots with the producers. They
+are not human referees. The tiers await human review. Errors are possible and corrections are welcome.
+
+\section*{Data and code}
+Code, preregistrations, logs, results and verification reports:
+\url{https://github.com/xaviercallens/SocrateAI-Scientific-FrustratedMatter}
+(\texttt{experiments/P0\_bridge}, \texttt{P1\_phase\_diagram}, \texttt{P2\_nonlattice}, \texttt{P5\_duality}).
+Imported theorems: \cite{FO}. Figure~\ref{fig:pd} is drawn by \texttt{paper/fig\_phase\_diagram.py} from
+\texttt{experiments/P1\_phase\_diagram/runs/boundaries.csv}.
+
+\begin{thebibliography}{99}\small
+\bibitem{FO} X.~Callens, \emph{SocrateAI-Scientific-FrustratedOptimality}, v3.5.0, Zenodo,
+doi:10.5281/zenodo.25251979 (all versions: 10.5281/zenodo.25205382). Not peer reviewed.
+\bibitem{TS08} S.~Torquato, F.~H.~Stillinger, New duality relations for classical ground states, Phys.\ Rev.\ Lett.\
+100 (2008) 020602, arXiv:0710.5315.
+\bibitem{TZS11} S.~Torquato, C.~E.~Zachary, F.~H.~Stillinger, Duality relations for the classical ground states of
+soft-matter systems, Soft Matter (2011), arXiv:1009.1601.
+\bibitem{CKS09} H.~Cohn, A.~Kumar, A.~Sch\"urmann, Phys.\ Rev.\ E 80 (2009) 061116, arXiv:0911.2169.
+\bibitem{CK08} H.~Cohn, A.~Kumar, Counterintuitive ground states in soft-core models, arXiv:0811.1236.
+\bibitem{BP18} L.~B\'etermin, M.~Petrache, arXiv:1607.08716.
+\bibitem{CS94} J.~H.~Conway, N.~J.~A.~Sloane, On lattices equivalent to their duals, J.\ Number Theory 48 (1994)
+373--382 (not accessed; cited after \cite{CS07,CSch}).
+\bibitem{CS07} J.~H.~Conway, N.~J.~A.~Sloane, Adv.\ Math.\ Commun.\ 1 (2007) 257, arXiv:math/0701080.
+\bibitem{CSch} Cooper, Schwerdtfeger, arXiv:2501.05746.
+\bibitem{Hohn} G.~H\"ohn, The conformal packing problem, arXiv:1909.05745.
+\bibitem{BM89} A.-M.~Berg\'e, J.~Martinet, J.\ Number Theory 32 (1989) 14--42 (not accessed).
+\bibitem{LW26} S.~Luo, J.~Wei, On Sarnak--Str\"ombergsson conjecture, arXiv:2609.17356 (2026, preprint).
+\bibitem{LW26b} S.~Luo, J.~Wei, arXiv:2611.19696 (2026, preprint; abstract and parts read).
+\bibitem{PSM09} Prestipino, Saija, Malescio, arXiv:0905.1224.
+\bibitem{PCF09} P\`amies, Cacciuto, Frenkel, arXiv:0811.2227.
+\bibitem{WLL99} M.~Watzlawek, C.~N.~Likos, H.~L\"owen, Phys.\ Rev.\ Lett.\ 82 (1999) 5289, arXiv:cond-mat/9905206.
+\bibitem{GLKL04} Gottwald, Likos, Kahl, L\"owen, Phys.\ Rev.\ Lett.\ 92 (2004) 068301 (abstract read).
+\end{thebibliography}
+\end{document}

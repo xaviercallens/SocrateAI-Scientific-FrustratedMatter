@@ -1,0 +1,335 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem,tabularx,longtable,array,graphicx}
+\usepackage[french]{babel}
+\usepackage{xurl}
+\emergencystretch=3em
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Théorème}[section]
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\tier}[1]{\textsf{[#1]}}
+\newcommand{\fa}{f_a}
+\newcommand{\mcc}{m.c.c.}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\title{\textbf{Matière frustrée}\\[0.3em]
+\large États fondamentaux à température nulle, parmi les réseaux, de particules\\ se repoussant par deux gaussiennes}
+\author{Xavier Callens\\ \small SocrateAI Lab}
+\date{16 décembre 2026 --- prépublication, non relue par des pairs}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Des particules se repoussent par deux gaussiennes : un cœur étroit et fort, une couronne large et faible. À
+une densité particulière le problème devient autodual : l'énergie d'un réseau cristallin est la somme d'une somme
+gaussienne sur le réseau et d'une autre sur son réseau dual. Les deux termes préfèrent des cristaux différents,
+cubique à faces centrées (CFC) et cubique centré (CC) : le système est frustré. Nous disons ce que l'on peut et ne
+peut pas affirmer sur le résultat, pour des \emph{réseaux} (une particule par maille) à \emph{température nulle}, sauf
+mention contraire. Pour un rapport des largeurs supérieur à $a_c=10{,}7445\ldots$, le réseau de plus basse énergie à
+cette densité est un réseau tétragonal centré de rapport $c/a=2^{1/4}$, appelé réseau m.c.c.\ en mathématiques. Quand
+la densité augmente, l'état fondamental passe de CC à CFC par des réseaux tétragonaux intermédiaires : c'est démontré
+à la limite d'un rapport des largeurs infini, et observé numériquement sous forme d'une bande pour les rapports $11$ à
+$40$. Au rapport $16$, le réseau m.c.c.\ est mécaniquement stable pour tout vecteur d'onde. Pour un rapport supérieur
+à $a_c$, sauf dans une fenêtre de taille environ $10^{-13}$ juste au-dessus de $a_c$, il est aussi plus bas en énergie
+que CFC, CC et toute coexistence CFC/CC à cette densité. On ignore s'il est l'état fondamental parmi \emph{toutes} les
+configurations. Chaque affirmation porte un niveau de preuve. Ces niveaux sont des propositions : la vérification a
+été faite par des sessions d'agents IA distinctes, pas par des rapporteurs humains. Rien ici ne porte sur un matériau
+réel.
+\end{abstract}
+
+\noindent\fbox{\parbox{0.97\linewidth}{\small\textbf{Portée, avant tout.}
+(1) Des réseaux seulement, sauf là où la section~\ref{sec:beyond} dit précisément ce qui est comparé à quoi.
+(2) Température $T=0$ : aucune affirmation sur la fusion, les énergies libres ou la stabilité à $T>0$.
+(3) Non relu par des pairs ; les niveaux sont proposés. (4) Aucune affirmation sur un matériau réel.
+(5) L'état fondamental parmi toutes les configurations est inconnu (conjecture ouverte, notée C8 dans les fichiers du
+projet). (6) Nous n'annonçons pas de contre-exemple à la conjecture de Torquato et Stillinger.}}
+
+\section{Introduction}
+Des particules molles (pelotes de polymères, polymères en étoile, micelles, microgels) peuvent s'interpénétrer, et
+leur répulsion effective est souvent modélisée par un potentiel borné. Le plus simple est le modèle du cœur gaussien,
+une seule gaussienne $e^{-r^2/s^2}$. Son comportement à température nulle se dit simplement : CFC à basse densité, CC à
+haute densité, avec une coexistence très étroite entre les deux \cite{CKS09}. La paire CFC/CC n'est pas un hasard : ces
+deux réseaux sont duaux (réciproques) l'un de l'autre, et la transformée de Fourier d'une gaussienne est une
+gaussienne. Un système gaussien dense se comporte comme un système dilué vu dans l'espace réciproque.
+
+Prenons maintenant \emph{deux} gaussiennes répulsives, un cœur étroit et fort de largeur $s_1$ et une couronne large et
+faible de largeur $s_2$ :
+\begin{equation}\label{eq:v}
+v(r)=A_1e^{-r^2/s_1^2}+A_2e^{-r^2/s_2^2},\qquad A_1,A_2>0,\quad a:=s_2/s_1>1 .
+\end{equation}
+À une densité où la distance typique est comprise entre $s_1$ et $s_2$, le cœur agit comme dans un système dilué et
+demande CFC : tenir les plus proches voisins éloignés. La couronne agit comme dans un système dense et demande CC :
+tenir éloignés les plus proches voisins du réseau \emph{réciproque}. Aucun réseau ne fait les deux aussi bien que CFC
+fait le premier et CC le second. C'est la frustration au sens habituel : deux préférences locales impossibles à
+satisfaire ensemble.
+
+Les mathématiques utilisées ont été développées dans un dépôt compagnon \cite{FO}. Cet article dit ce qu'elles
+impliquent pour le potentiel \eqref{eq:v}, et ajoute une étude en densité, un diagramme de phases numérique, une étude
+de stabilité et une comparaison avec la coexistence de deux phases.
+
+\section{Méthode et niveaux de preuve}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lL@{}}\toprule
+\tier{B} & preuve assistée par ordinateur en arithmétique certifiée (boules Arb, ou rationnels exacts)\\
+\tier{B*} & certifié par intervalles \texttt{float64} à arrondi extérieur\\
+\tier{C} & preuve à la main (non formalisée)\\
+\tier{L} & cité de la littérature, non redémontré\\
+\tier{X} & calcul en virgule flottante ; un indice, pas une preuve\\ \bottomrule
+\end{tabularx}\end{center}
+Un énoncé hérite du niveau le plus faible de sa chaîne. Chaque étude a été préenregistrée (hypothèse, métrique,
+critère d'arrêt), puis contrôlée par une session vérificatrice indépendante qui a relancé les calculs décisifs, ajouté
+ses propres contrôles et introduit volontairement des erreurs pour vérifier que les tests savent échouer. Tous les
+verdicts sont « accepté avec remarques » ; les énoncés ci-dessous reprennent la formulation restreinte demandée par les
+vérificateurs. Producteur et vérificateur sont tous deux des agents IA (voir la déclaration finale). Aucune preuve
+formelle (Lean) n'est revendiquée ici.
+
+\section{Le dictionnaire}
+Soit $L\subset\R^3$ un réseau de covolume un, $L^*$ son dual, $\theta_L(t)=\sum_{y\in L}e^{-\pi t|y|^2}$ et $N(L)$ le
+carré de la longueur du plus court vecteur non nul. À la densité $\rho$, l'énergie de réseau (deux fois l'énergie par
+particule) de $\rho^{-1/3}L$ s'écrit, par la formule sommatoire de Poisson,
+\begin{equation}\label{eq:dict}
+E(\rho,L)=A_1\bigl[(\theta_L(\alpha)-1)+u_{\rm eff}\,(\theta_{L^*}(q)-1)\bigr]+A_2\,(q^{3/2}-1),
+\end{equation}
+\[
+\alpha=\frac{\rho^{-2/3}}{\pi s_1^2},\qquad q=\pi s_2^2\rho^{2/3},\qquad u_{\rm eff}=\frac{A_2}{A_1}q^{3/2}.
+\]
+Le dernier terme ne dépend pas de $L$. Les deux échelles coïncident, $\alpha=q=a$, exactement à
+\[
+\rho^*=(\pi s_1s_2)^{-3/2},\qquad\text{où de plus}\quad u:=u_{\rm eff}=\frac{A_2}{A_1}a^{3/2}.
+\]
+On a alors $E=A_1\sum_{y\ne0}f_{a,u}(|y|^2)$ avec $f_{a,u}(r^2)=e^{-\pi ar^2}+u\,a^{-3/2}e^{-\pi r^2/a}$. On note
+$\fa:=f_{a,1}$ le cas autodual $u=1$, c'est-à-dire $A_2/A_1=(s_1/s_2)^{3/2}$. En général
+$q/\alpha=(\rho/\rho^*)^{4/3}=:\lambda$. Niveau \tier{C}, contrôlé \tier{B} en des points échantillons.
+
+Ce n'est pas nouveau : le potentiel autosimilaire à deux gaussiennes avec cette règle d'amplitude, et ses relations de
+dualité, figurent dans \cite{TZS11} (qui ne calcule pas ses états fondamentaux), à la suite du théorème général de
+dualité \cite{TS08}. Les lettres $(a,u)$ ne sont qu'une notation.
+
+\section{Au point autodual : quel réseau gagne}
+La famille utile est celle des réseaux tétragonaux centrés (TC) : une maille CC étirée selon un axe, de rapport axial
+$c/a$ (à ne pas confondre avec le rapport des largeurs $a$). Les valeurs $c/a=1$ et $\sqrt2$ donnent CC et CFC ;
+l'étirement qui les relie est le chemin de Bain. Le réseau m.c.c.\ est celui pour lequel $c/a=2^{1/4}$ ; il est
+équivalent à son propre dual. À covolume un, $N(\mathrm{CFC})=2^{1/3}\approx1{,}260$,
+$N(\mathrm{CC})=(27/16)^{1/3}\approx1{,}191$ et $N(\mathrm{\mcc})=(1+\sqrt2)/2\approx1{,}207$.
+
+Les résultats suivants sont importés de \cite{FO}, où chacun a été accepté par un vérificateur indépendant.
+\begin{theorem}[max--min, \tier{B}]\label{thm:maxmin}
+Pour tout réseau de covolume un de $\R^3$, $\min(N(L),N(L^*))\le(1+\sqrt2)/2$, avec égalité seulement pour le réseau
+\mcc
+\end{theorem}
+Le problème de maximiser $\min(N(L),N(L^*))$ est posé dans \cite{Hohn}, et le m.c.c.\ est le réseau \emph{isodual} le
+plus dense, résultat classique \cite{CS07,CS94}. Nous donnons une preuve assistée par ordinateur que cet optimum isodual
+de Conway et Sloane reste optimal sans l'hypothèse d'isodualité ; nous n'avons pas trouvé cet énoncé dans la
+littérature accessible, et il relève peut-être du folklore.
+
+\begin{theorem}[front de Pareto, \tier{B}+\tier{C}, avec Gauss \tier{L}]\label{thm:pareto}
+Les réseaux pour lesquels on ne peut augmenter ni $N(L)$ ni $N(L^*)$ sans diminuer l'autre sont exactement les réseaux
+TC du chemin de Bain, de CC à CFC.
+\end{theorem}
+La famille est classique \cite{CSch} ; nous n'avons pas trouvé cette propriété à deux objectifs dans nos recherches.
+
+\begin{theorem}[état fondamental, \tier{C}+\tier{B}, une partie \tier{B*}]\label{thm:gs}
+Pour tout $a>a_c=10{,}7445\ldots$, et par dualité pour tout $a<1/a_c$, le réseau m.c.c.\ est l'unique réseau de plus
+basse énergie pour $\fa$. La partie de la preuve couvrant $(a_c\,;10{,}79296875]$ est de niveau \tier{B*}. Rien n'est
+affirmé en $a=a_c$. Pour $1/a_c<a<a_c$, l'énoncé est faux : CFC ou CC a une énergie strictement plus basse que le
+m.c.c.\ \tier{B}.
+\end{theorem}
+En clair : un cœur étroit et une couronne plus d'environ $10{,}75$ fois plus large, avec
+$A_2/A_1=(s_1/s_2)^{3/2}<0{,}029$, n'ont à la densité $\rho^*$ ni CFC ni CC comme meilleur réseau. Nous n'avons pas
+trouvé cet énoncé dans les sources consultées. Une prépublication de 2026 sur les mélanges de gaussiennes laisse
+précisément ouvert le cas où le mélange chevauche la transition CFC/CC \cite{LW26}. Le long du chemin de Bain, la
+dualité agit comme une symétrie exacte de type Ising, et toute transition de l'état fondamental du chemin est du premier
+ordre pour $a\ge1$ (pas de point tricritique) \tier{C}+\tier{B} \cite{FO}.
+
+\section{Hors de la densité autoduale}
+\subsection{La limite d'un grand rapport des largeurs}
+Soit $\lambda>0$ et $s:=\lim\log(u)/(\pi a)$. Pour $a$ grand, l'énergie
+$W=(\theta_L(a)-1)+u(\theta_{L^*}(\lambda a)-1)$ est gouvernée par les plus courts vecteurs.
+
+\begin{theorem}[\tier{C} ; réseaux seulement]\label{thm:trop}
+Soient $a\ge1$, $\lambda a\ge1$, $u>0$ et $m_a(L)=\min\bigl(N(L),\lambda N(L^*)-\log u/(\pi a)\bigr)$. Alors
+\[e^{-\pi am_a}<W\le e^{C(L)}e^{-\pi am_a},\qquad
+C(L)=\log\bigl(2\max(\theta_L(1),\theta_{L^*}(1))-2\bigr)+\pi\max(N(L),N(L^*)).\]
+\end{theorem}
+Maximiser $\min(N(L),\lambda N(L^*)-s)$ sur les réseaux admet, pour tout $\lambda>0$ et tout réel $s$, exactement une
+solution, située sur le chemin de Bain (\tier{C}, à l'aide du théorème~\ref{thm:pareto} et de l'unicité dans le
+théorème de Gauss : CFC maximise $N$ \tier{L}). Les quasi-minimiseurs de $W$ convergent vers elle quand $a\to\infty$
+(\tier{C}, compacité de Mahler \tier{L}). On connaît des limites à basse densité qui se ramènent à des problèmes
+d'empilement \cite{CK08,BP18} ; nous n'avons pas trouvé cette version pondérée à deux échelles.
+
+\textbf{Conséquence pour les deux gaussiennes} (un énoncé de limite). Prenons $A_2/A_1=c_0(s_1/s_2)^{3/2}$ avec $c_0>0$
+fixé. Quand $s_2/s_1\to\infty$ à $\rho/\rho^*$ fixé, le meilleur réseau tend vers
+\begin{itemize}
+\item CC pour $\rho\le(27/32)^{1/4}\rho^*=0{,}9584\,\rho^*$,
+\item CFC pour $\rho\ge(32/27)^{1/4}\rho^*=1{,}0434\,\rho^*$,
+\item entre les deux, un réseau TC dont le rapport axial varie continûment de CC à CFC.
+\end{itemize}
+Donc, quand la densité \emph{augmente}, la structure va de \textbf{CC vers CFC}, à l'inverse de la gaussienne seule. La
+continuité est une propriété de la limite ; elle ne dit rien d'un rapport $s_2/s_1$ fini. (De façon heuristique, à
+haute densité la couronne devient un fond presque uniforme et le cœur étroit se comporte comme un système dilué.)
+
+\subsection{Un diagramme de phases numérique à rapport fini}
+Nous avons minimisé numériquement l'énergie de réseau (nombreux départs aléatoires) dans la fenêtre
+$|\log_{10}(\rho/\rho^*)|\le0{,}2$, $|\log_{10}u|\le2$, pour $s_2/s_1=3,6,10,11,16,24,40$, sur une grille de $81$
+densités et $41$ amplitudes avec dichotomie des frontières. Les énoncés de cette sous-section sont de niveau \tier{X}
+sauf mention. Le diagramme est exactement symétrique par rapport au point $(\rho^*,u=1)$, CFC et CC étant échangés
+\tier{C}.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{fig_phase_diagram_fr.pdf}
+\caption{Meilleur réseau à $T=0$ (\tier{X} : virgule flottante). BCC, BCT, FCC désignent CC, TC, CFC. Point : point
+autodual $(\rho^*,u=1)$. Tirets : bords de la bande à la limite $s_2/s_1\to\infty$. Les frontières sont calculées pour
+$41$ valeurs de $u$ et reliées par des segments ; rien n'est vérifié entre ces lignes. La bande à $s_2/s_1=11$ est
+tracée avec une épaisseur minimale.}\label{fig:pd}
+\end{figure}
+
+\begin{itemize}
+\item Pour $s_2/s_1=11,16,24,40$, une bande de réseaux TC intermédiaires sépare CC et CFC en passant par le point
+autodual, sur chacune des $41$ lignes échantillonnées (figure~\ref{fig:pd}). Aux deux bords, $c/a$ saute : les
+transitions sont du premier ordre parmi les réseaux à $T=0$. L'aire de la bande dans la fenêtre vaut $0{,}0012$,
+$0{,}026$, $0{,}054$ et $0{,}082$ décades$^2$. Sa largeur relative en densité à $u=1$ est d'environ $0{,}067$~\%,
+$1{,}5$~\%, $3{,}2$~\% et $4{,}9$~\% ; elle ne s'approche que lentement de la bande limite.
+\item Une couronne plus forte déplace la bande vers les plus hautes densités.
+\item Pour $s_2/s_1=3,6,10$ : aucun TC intermédiaire sur les $3321$ points de grille, ni à travers la ligne CC/CFC à
+$4\times10^{-5}$ près en $\log_{10}\rho$ sur les $41$ lignes ($81$ lignes dans le contrôle indépendant du
+vérificateur). Des îlots plus étroits que le pas de grille, loin de cette ligne, ne sont pas exclus.
+\item \tier{B} En cinq points, un réseau TC de $(c/a)^2$ rationnel a une énergie strictement plus basse que CFC, CC,
+m.c.c.\ et deux réseaux voisins du chemin de Bain (tableau~\ref{tab:pts}). Cela ne certifie \emph{pas} que c'est le
+meilleur réseau en ces points.
+\end{itemize}
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$s_2/s_1$ & $\rho/\rho^*$ & $u$ & $A_2/A_1$ & $c/a$ du TC certifié \\ \midrule
+16 & 1,03 & 10 & 0,156 & 1,1924 \\
+16 & 1 & 1,2 & 0,0188 & 1,1597 \\
+40 & 0,98 & 0,1 & $3{,}95\times10^{-4}$ & 1,1339 \\
+24 & 1,01 & 1 & $8{,}51\times10^{-3}$ & 1,2779 \\
+11 & 1,0002 & 1 & 0,0274 & 1,1991 \\ \bottomrule
+\end{tabular}
+\caption{Les cinq points certifiés \tier{B}.}\label{tab:pts}
+\end{table}
+
+Les structures tétragonales et orthorhombiques issues d'une répulsion radiale molle sont bien connues : sphères de
+Hertz, potentiels à cœur adouci, modèles de polymères en étoile et de microgels \cite{PSM09,PCF09,WLL99,GLKL04}, ainsi
+qu'une phase TC pour les réseaux de Lennard-Jones \cite{LW26b}. Notre point est plus étroit : un potentiel complètement
+monotone fait de deux gaussiennes présente une telle bande parmi les réseaux ; nous n'avons pas trouvé ce cas dans nos
+recherches.
+
+\section{Au-delà des réseaux}\label{sec:beyond}
+\subsection{Stabilité mécanique et configurations en amas}
+Tous les énoncés sont ici à $\rho=\rho^*$, $u=1$, $T=0$.
+\begin{itemize}
+\item À $a=16$, la matrice dynamique du réseau m.c.c.\ est définie positive pour tout vecteur d'onde hors du réseau
+dual, limite acoustique comprise \tier{B}+\tier{C}, et la hessienne pour les déformations à volume constant est définie
+positive \tier{B}. Le m.c.c.\ est donc un minimum local strict, aux translations et rotations près, contre les
+perturbations périodiques de toute supermaille \tier{C}+\tier{B}. La taille du voisinage n'est pas annoncée uniforme en
+la supermaille ; les perturbations non périodiques ne sont pas couvertes.
+\item Les configurations en amas où chaque particule a un voisin à une distance au carré inférieure à $\delta_c(a)$
+(longueurs en unités de $\rho^{-1/3}$) ont une énergie supérieure à celle du m.c.c.\ \tier{C}+\tier{B}, avec
+$\delta_c=1{,}152$, $1{,}170$, $1{,}185$ pour $a=16,24,40$. C'est une comparaison d'énergies à une densité, pas un
+énoncé sur les phases en amas à $T>0$.
+\end{itemize}
+Les méthodes de phonons sont standard ; nous n'avons pas trouvé d'analyse publiée de ce réseau pour ce potentiel.
+
+\subsection{Comparaison avec la coexistence de deux phases}
+À densité moyenne fixée, un système peut se séparer en domaines de densités différentes. Torquato et Stillinger ont
+conjecturé que les potentiels complètement monotones tels que $\fa$ partagent les états fondamentaux du modèle du cœur
+gaussien : en dimension trois, CFC à basse densité, CC à haute densité, et coexistence entre les deux \cite{TS08}. La
+construction de Maxwell (tangente commune) avec la dualité est la leur ; l'énergie d'interface est ici négligée.
+\begin{itemize}
+\item \tier{C}+\tier{B} Soit $a_+=a_c+1{,}2305\times10^{-13}$. Pour tout $a\ge a_+$ et tout $a\le1/a_+$, à la densité
+$\rho^*$, le réseau m.c.c.\ a une énergie strictement plus basse que CFC, que CC et que toute coexistence CFC/CC de
+même densité moyenne. Tout l'intervalle $(1/a_+,a_+)$ reste hors de cet énoncé ; il contient $(1/a_c,a_c)$, où CFC ou
+CC passe sous le m.c.c.
+\item \tier{B} Dans une fenêtre de largeur environ $1{,}2\times10^{-13}$ au-dessus de $a_c$, un mélange CFC/CC idéalisé
+est plus bas que le m.c.c. En conclure que le m.c.c.\ n'y est pas l'état fondamental parmi toutes les configurations
+suppose de réaliser ce mélange par une configuration effective, ce dont nous n'avons qu'une esquisse (\tier{C}), et
+utilise le théorème~\ref{thm:gs}. L'effet n'a aucune taille physique.
+\item \tier{B} Quatre configurations périodiques qui ne sont pas des réseaux, les meilleures trouvées par une recherche
+numérique antérieure à $a=16,24,40$, sont au-dessus du m.c.c.\ et au-dessus de CFC/CC à la densité $\rho^*$. La
+recherche elle-même est de niveau \tier{X}, et faible à partir de cinq particules par maille.
+\end{itemize}
+\textbf{Nous n'annonçons pas de contre-exemple à la conjecture.} Le premier point dit que les états désignés par la
+conjecture ne sont pas les plus bas à cette densité ; il ne dit pas quel est l'état fondamental. Cette question est
+ouverte. Nous n'avons trouvé aucun exemple publié de cette comparaison, ce qui n'est pas une preuve de nouveauté.
+
+\section{Tableau des affirmations}
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.54\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.21\linewidth}@{}}
+\toprule Affirmation ($T=0$) & Niveau (proposé) & Dans la littérature \\ \midrule \endhead
+Dictionnaire \eqref{eq:dict}, deux gaussiennes $\leftrightarrow$ $(a,u)$ & C ; B sur échantillon & connu \cite{TZS11,TS08}\\
+Max--min, théorème \ref{thm:maxmin} & B & en partie connu \cite{CS07,Hohn}\\
+Front de Pareto = chemin de Bain & B+C, L & non trouvé\\
+m.c.c.\ unique meilleur réseau pour $a>a_c$ & C+B, une partie B* & non trouvé\\
+Encadrement, max--min pondéré, convergence & C, sur B et L & en partie connu \cite{CK08,BP18}\\
+CC $\to$ CFC par TC quand $s_2/s_1\to\infty$ & C, sur B et L & en partie connu\\
+Symétrie centrale du diagramme de phases & C & dualité \cite{TS08}\\
+Bande TC et aires, $s_2/s_1\ge11$ ; rien trouvé pour $\le10$ & X & en partie connu \cite{PSM09,PCF09}\\
+TC sous CFC, CC, m.c.c.\ en cinq points & B & --\\
+Stabilité des phonons (tout vecteur d'onde) et des déformations, $a=16$ & B+C & non trouvé\\
+Les configurations en amas sont au-dessus du m.c.c. & C+B & --\\
+m.c.c.\ sous CFC, CC et toute coexistence CFC/CC, $a\ge a_+$ & C+B & méthode connue \cite{TS08} ; comparaison non trouvée\\
+Coexistence sous le m.c.c.\ juste au-dessus de $a_c$ & B (mélange) ; C esquisse (conséquence) & --\\
+État fondamental parmi toutes les configurations & \textbf{ouvert} & --\\ \bottomrule
+\end{longtable}
+\noindent « Non trouvé » signifie non trouvé par les recherches effectuées, et non pas nouveau. « -- » : pas de verdict
+rendu. Toutes les affirmations sauf les cinq dernières ne concernent que les réseaux.\par}
+
+\section{Limites}
+\begin{itemize}
+\item Une particule par maille, sauf pour les comparaisons locales et finies de la section~\ref{sec:beyond}. Un état
+plus bas, non réseau ou non périodique, n'est pas exclu.
+\item $T=0$ seulement. La stabilité locale à $T=0$ est nécessaire, pas suffisante, pour un cristal à $T>0$.
+\item Les théorèmes valent pour $u=1$ ou à la limite $s_2/s_1\to\infty$. À rapport fini et $u\ne1$, le diagramme de
+phases est numérique.
+\item La règle d'amplitude et les densités considérées sont particulières. Aucune interaction réelle n'a été ajustée
+sur \eqref{eq:v} ; rien n'est affirmé sur les microgels, micelles, polymères en étoile, colloïdes ou métaux.
+\item Les preuves à la main ne sont pas formalisées. Les théorèmes importés portent les remarques de leurs
+vérificateurs ; par exemple, le certificat de localisation derrière le théorème~\ref{thm:pareto} n'a été redémontré par
+son vérificateur que sur un échantillon de $4$~\%.
+\item La recherche bibliographique a été faite par un agent IA et n'a pas été contrôlée par un second. MathSciNet et
+Google Scholar n'ont pas été utilisés, aucune recherche des citations ultérieures n'a été faite, et \cite{CS94}, le
+travail de Bergé et Martinet sur les réseaux dual-extrêmes \cite{BM89} et le livre de Martinet n'ont pas été consultés.
+Avant toute revendication de priorité, une personne devrait les vérifier.
+\end{itemize}
+
+\section*{Déclaration d'assistance par IA}
+Le programme de recherche a été mené par des agents IA (Claude, d'Anthropic, via Claude Code) sous la direction de
+l'auteur : préenregistrements, code, preuves, calculs, vérifications, recherche bibliographique, figure et texte de cet
+article. Les « vérificateurs indépendants » sont des sessions d'IA distinctes, qui peuvent partager des angles morts
+avec les producteurs. Ce ne sont pas des rapporteurs humains. Les niveaux attendent une relecture humaine. Des erreurs
+sont possibles et les corrections sont bienvenues.
+
+\section*{Données et code}
+Code, préenregistrements, journaux, résultats et rapports de vérification :
+\url{https://github.com/xaviercallens/SocrateAI-Scientific-FrustratedMatter}
+(dossiers \path{experiments/P0_bridge}, \path{P1_phase_diagram}, \path{P2_nonlattice}, \path{P5_duality}).
+Théorèmes importés : \cite{FO}. La figure~\ref{fig:pd} est tracée par \path{paper/fig_phase_diagram.py} à partir de
+\path{experiments/P1_phase_diagram/runs/boundaries.csv}.
+
+\begin{thebibliography}{99}\small
+\bibitem{FO} X.~Callens, \emph{SocrateAI-Scientific-FrustratedOptimality}, v3.5.0, Zenodo,
+{\NoAutoSpacing doi:10.5281/zenodo.25251979} (toutes versions : 10.5281/zenodo.25205382). Non relu par des pairs.
+\bibitem{TS08} S.~Torquato, F.~H.~Stillinger, New duality relations for classical ground states, Phys.\ Rev.\ Lett.\
+100 (2008) 020602, {\NoAutoSpacing arXiv:0710.5315}.
+\bibitem{TZS11} S.~Torquato, C.~E.~Zachary, F.~H.~Stillinger, Duality relations for the classical ground states of
+soft-matter systems, Soft Matter (2011), {\NoAutoSpacing arXiv:1009.1601}.
+\bibitem{CKS09} H.~Cohn, A.~Kumar, A.~Sch\"urmann, Phys.\ Rev.\ E 80 (2009) 061116, {\NoAutoSpacing arXiv:0911.2169}.
+\bibitem{CK08} H.~Cohn, A.~Kumar, Counterintuitive ground states in soft-core models, {\NoAutoSpacing arXiv:0811.1236}.
+\bibitem{BP18} L.~Bétermin, M.~Petrache, {\NoAutoSpacing arXiv:1607.08716}.
+\bibitem{CS94} J.~H.~Conway, N.~J.~A.~Sloane, On lattices equivalent to their duals, J.\ Number Theory 48 (1994)
+373--382 (non consulté ; cité d'après \cite{CS07,CSch}).
+\bibitem{CS07} J.~H.~Conway, N.~J.~A.~Sloane, Adv.\ Math.\ Commun.\ 1 (2007) 257, {\NoAutoSpacing arXiv:math/0701080}.
+\bibitem{CSch} Cooper, Schwerdtfeger, {\NoAutoSpacing arXiv:2501.05746}.
+\bibitem{Hohn} G.~Höhn, The conformal packing problem, {\NoAutoSpacing arXiv:1909.05745}.
+\bibitem{BM89} A.-M.~Bergé, J.~Martinet, J.\ Number Theory 32 (1989) 14--42 (non consulté).
+\bibitem{LW26} S.~Luo, J.~Wei, On Sarnak--Strömbergsson conjecture, {\NoAutoSpacing arXiv:2609.17356} (2026, prépublication).
+\bibitem{LW26b} S.~Luo, J.~Wei, {\NoAutoSpacing arXiv:2611.19696} (2026, prépublication ; résumé et extraits lus).
+\bibitem{PSM09} Prestipino, Saija, Malescio, {\NoAutoSpacing arXiv:0905.1224}.
+\bibitem{PCF09} Pàmies, Cacciuto, Frenkel, {\NoAutoSpacing arXiv:0811.2227}.
+\bibitem{WLL99} M.~Watzlawek, C.~N.~Likos, H.~Löwen, Phys.\ Rev.\ Lett.\ 82 (1999) 5289, {\NoAutoSpacing arXiv:cond-mat/9905206}.
+\bibitem{GLKL04} Gottwald, Likos, Kahl, Löwen, Phys.\ Rev.\ Lett.\ 92 (2004) 068301 (résumé lu).
+\end{thebibliography}
+\end{document}
