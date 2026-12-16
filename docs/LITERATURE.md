@@ -12,3 +12,7 @@ Not yet searched: martensitic Landau theory, microgel and star-polymer effective
 - (P2, 2026-12-16) Q+/Q± clustering criterion: Likos, Lang, Watzlawek, Lowen, PRE 63 (2001) 031206 [pointer from memory,
   NOT read, not found in the alphaXiv index; not used in any proof]. Zero-temperature sufficient criterion for cluster
   phases: arXiv:2010.04631 [title/abstract only]. P2-cluster (experiments/P2_nonlattice) is a self-contained [C] argument.
+- (P5, 2026-12-16) Torquato-Stillinger, arXiv:0710.5315v3, re-read in full by the P5 session (alphaXiv full text): exact
+  statements quoted in experiments/P5_duality/RESULT.md section 1 (definition of U and ground state p. 2, admissible p. 2,
+  eqs. (3)-(6), Theorem 2 p. 4, note [16], Conjecture pp. 8-9). The paper has no numbered sections. No new search for
+  prior art on mixtures beyond the F12-H3 verifier's pointer arXiv:2609.17356 (Luo-Wei, section 9.3); no novelty claim.
