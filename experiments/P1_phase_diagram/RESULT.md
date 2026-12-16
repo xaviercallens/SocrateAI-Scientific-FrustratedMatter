@@ -21,9 +21,9 @@ docs/DICTIONARY.md (D1) was NOT edited (human gate).
 | id | statement | proposed tier |
 |---|---|---|
 | P1-D | Exact duality of the plane: (x, y) -> (-x, -y) maps the energy of L to a positive multiple of the energy of L* plus a constant, so the lattice phase diagram is point-symmetric about the self-dual point with FCC <-> BCC and BCT(c/a) <-> BCT(sqrt2/(c/a)) | [C] (section 3); checked [X] on 7 x 3321 grid points, 0 exceptions |
-| P1-S | For a in {11, 16, 24, 40}: in W the numerical global lattice minimiser is BCC on the low-density side, FCC on the high-density side, and an intermediate BCT (1 < c/a < sqrt2, on the Bain arc) in ONE strip through (0, 0) crossing the whole window in y (every row of the grid). The c/a of the BCT minimisers never reaches 1 or sqrt2 at the strip edges (jumps to BCC/FCC), so both edges are first-order lines (as in T6 for u = 1) | [X] |
+| P1-S | For a in {11, 16, 24, 40}: in W the numerical global lattice minimiser is BCC on the low-density side, FCC on the high-density side, and an intermediate BCT (1 < c/a < sqrt2, on the Bain arc) in ONE strip through (0, 0) crossing the window in y on every one of the 41 sampled rows (between rows: not checked). The c/a of the BCT minimisers never reaches 1 or sqrt2 at the strip edges (jumps to BCC/FCC), so both edges are first order among lattices, at T = 0 and fixed density (as in T6 for u = 1) | [X] |
 | P1-A | Metric: A_BCT(a) (decades^2 of W) = 0, 0, 0, 0.00123, 0.02639, 0.05400, 0.08237 for a = 3, 6, 10, 11, 16, 24, 40 (0, 0, 0, 0.077%, 1.65%, 3.37%, 5.15% of W) | [X] |
-| P1-N | For a in {3, 6, 10} (< a_c): no intermediate BCT anywhere in W at the resolution used; the diagram is BCC / FCC separated by one first-order line through (0, 0) (where T3 gives the FCC/BCC tie). Strips narrower than about 4e-5 in x (twice the bisection resolution) are not excluded | [X] |
+| P1-N | For a in {3, 6, 10} (< a_c): no intermediate BCT anywhere in W at the resolution used; the diagram is BCC / FCC separated by one first-order line through (0, 0) (where T3 gives the FCC/BCC tie). The resolution of about 4e-5 in x holds only across the BCC/FCC class change; elsewhere it is the grid itself (dx = 0.005, dy = 0.1), so BCT islands inside uniform BCC or FCC regions, or between rows, are not excluded | [X] |
 | P1-B | Certified [B] at five points: a BCT lattice with exact rational (c/a)^2 strictly between 1 and 2 has strictly lower energy than FCC, BCC, m.c.c. and its two arc neighbours (tau0 +- 0.01) at (a, rho/rho*, u) = (16, 103/100, 10), (16, 1, 6/5), (40, 49/50, 1/10), (24, 101/100, 1), (11, 5001/5000, 1). This does NOT certify that this BCT lattice is the global lattice minimiser there | [B] (+ dictionary P0-D [C]) |
 | P1-T | The finite-a strip approaches the tropical strip of P0 (Theorem W with s_a = log(u lam^{3/4})/(pi alpha)) slowly: Jaccard overlap on the grid 0, 0, 0, 0.016, 0.167, 0.384, 0.554 (a = 3 ... 40); strip width at y = 0: 0.00029, 0.00658, 0.01350, 0.02061 (a = 11, 16, 24, 40) vs the limit 0.03689 | [X] |
 | P1-K | Kill criterion NOT triggered: for a >= 11 the BCT region has positive area and contains grid points with u != 1 and rho != rho* | [X] (with P1-B [B] points off the self-dual point) |
@@ -32,7 +32,7 @@ Combined physical reading (lattices only, T = 0, [X] except where marked): for a
 corona with width ratio 11 <= s2/s1 <= 40, the m.c.c. state of T1-T2 is not an isolated point: it sits on a strip of
 intermediate BCT lattices (c/a sliding along the Bain arc) that runs across every amplitude ratio tested
 (10^-2 <= u <= 10^2) at a density within a few per cent of a u-dependent value; the strip widens with s2/s1
-(relative density width about 0.07% at a = 11, 1.5% at a = 16, 3.1% at a = 24, 4.7% at a = 40, from the x-widths at y = 0).
+(relative density width about 0.067% at a = 11, 1.53% at a = 16, 3.16% at a = 24, 4.86% at a = 40, from the x-widths at y = 0).
 For s2/s1 <= 10 no BCT phase was found in W.
 
 ## 2. Metric, baseline, kill
@@ -50,7 +50,7 @@ Baseline 0 (T1-T3 speak only at (0, 0); P0-P gives a strip only in the limit a -
 | 40 | 0.08237 | 5.148% | 169 (168) | 0.02061 | 0.554 | m.c.c. | [1.0220, 1.3837] |
 
 The x-width of the strip is nearly constant in y (a = 16: 0.00658 at y = 0, 0.00662 at y = +-2) and the strip is
-tilted: its centre moves by about +0.0127 (a = 16), +0.0052 (a = 40) in x per decade of u, i.e. a larger corona
+tilted: its centre moves by about +0.0127 (a = 16), +0.0049 to +0.0050 (a = 40) in x per decade of u, i.e. a larger corona
 amplitude needs a higher density, with a tilt that decreases with a (as s_a = log(u_eff)/(pi alpha) predicts). The
 BCC/FCC line for a <= 10 is tilted the same way and more steeply (a = 3: x from about -0.17 to +0.17 across W).
 Full maps (ASCII), per-row widths and search diagnostics: runs/it02_analysis.txt; every bisected boundary:
@@ -113,7 +113,7 @@ as stated, using the dictionary P0-D ([C], verified in P0 with notes) to read it
   points show only that one BCT lattice beats FCC, BCC, m.c.c. and two arc neighbours, not all lattices.
 - Nothing outside W (|log10(rho/rho*)| <= 0.2, |log10 u| <= 2), nothing at width ratios other than the seven computed,
   no location of the threshold in a at which the strip appears (between 10 and 11 here; whether it is a_c for every
-  u is not shown), no strip narrower than about 4e-5 in x at a <= 10.
+  u is not shown), no strip narrower than about 4e-5 in x at a <= 10 (this resolution holds only along the BCC/FCC line; see P1-N).
 - No T > 0 statement, no real material.
 - Not verified by a second agent. No novelty claim (no literature review recorded for these diagrams; AGENTS rule 7).
 
@@ -135,3 +135,5 @@ Deterministic seeds: the grid files must reproduce bit for bit on the same build
 P1-D by hand (section 3), check the classifier logic (p1scan/src/main.rs, class_of) and the metric code
 (analyze.py: run edges from the two-edge bisection, hidden strips from the gap records), and ideally recompute a few
 grid points with an independent minimiser (the producer used the FO frustopt library for both search and energies).
+
+Wording corrected on 16 December 2026 after VERIFY.md (no number recomputed by the producer; the corrected values are the verifier's).

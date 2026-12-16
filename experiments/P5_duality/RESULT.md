@@ -44,13 +44,13 @@ D(a) - max_L beta_L(a)^2 (1 + 1e-6)/4 > 0, with beta_L = m_L'(1) + m_mcc(1)/2. V
 a >= 11 (it01); at a = 16 the T7 numbers are reproduced (1.4391083936549192946e-26).
 Proposed tier: [C + B] (lemma [C], section 3; Arb cover of [a_c_hi + 2e-6, 20], near-window bound, tail lemma for a >= 20).
 Metric (prereg): a_+ - a_c <= 1.2304285463710399e-13 + 8e-41 (target <= 1e-6; baseline T7: the single point a = 16).
-This extends T7 from a = 16 to the whole self-dual curve except a window of length 1.23e-13 above a_c.
+This extends T7 from a = 16 to every a >= a_+ and every a <= 1/a_+. The whole interval (1/a_+, a_+) is NOT covered (it contains (1/a_c, a_c), where FCC and BCC beat m.c.c., T3).
 
 **P5-window.** For every a in [a_c_lo, a_-] with a_- := a_c_hi + 1.2304273e-13, the half/half coexistence of FCC at
 v = 1 - s and BCC at v = 1 + s, s = 3.13964998553513351e-16 (exact rational), has strictly lower energy than m.c.c. at
 density one. Hence the FCC/BCC-coexistence threshold a_TS (where E_mcc(1) = env_FB(1)) lies in (a_-, a_+^FB) with
 a_+^FB = a_c_hi + 1.23042854637099858e-13 (relative bracket width 1.0e-6, set by delta), NOT at a_c.
-Consequence [C + B, uses T2]: for a in (a_c, a_-], m.c.c. is the unique lattice ground state at density one (T2) but it
+Consequence [C sketch for the realisation of the coexistence as configurations (weakest link); the bulk Maxwell inequality is [B]; uses T2 and inherits its B* part]: for a in (a_c, a_-], m.c.c. is the unique lattice ground state at density one (T2) but it
 is NOT a ground state among all configurations: an FCC/BCC coexistence is lower. On this window the states named by
 TS 2008 beat m.c.c. The physical size is nil (window 1.2e-13 in a, energy gain < 1e-31); the point is that the lattice
 threshold a_c is not the right threshold for the TS comparison.
@@ -163,3 +163,5 @@ Suggested independent checks (not done by the producer): re-derive the tangent-l
 of section 3 by hand; an independent mpmath evaluation of D', beta^2 and the chord near a_c (precision >= 60 digits,
 values ~1e-31 on a background ~1e-17); check the monotonicity claims of the tail lemma; re-read the TS 2008 quotes;
 re-check the sha256 of the files in from_FO/ against FO.
+
+Wording corrected on 16 December 2026 after VERIFY.md (statements narrowed, nothing recomputed). "Above the whole envelope" for the non-lattice configurations holds at mean density one, for the 4 configurations tested.
