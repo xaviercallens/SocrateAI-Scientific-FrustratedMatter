@@ -1,0 +1,21 @@
+cross-check S(tau, t) vs arblat.Lat (direct and explicit dual Gram):
+  tau = 7/5, t = 16: direct overlap True, dual (BCT(2/tau) vs explicit L*) overlap True; rel. radius 4.7e-75
+  tau = 3/2, t = 11: direct overlap True, dual (BCT(2/tau) vs explicit L*) overlap True; rel. radius 3.0e-75
+  tau = 9/7, t = 40: direct overlap True, dual (BCT(2/tau) vs explicit L*) overlap True; rel. radius 1.2e-74
+  tau = 2, t = 10: direct overlap True, dual (BCT(2/tau) vs explicit L*) overlap True; rel. radius 1.9e-75
+
+certified comparisons, d_X = W(BCT(tau0)) - W(X), intended sign '-' (BCT(tau0) strictly lower):
+  P1: a = 16, rho/rho* = 103/100, u = 10 (A2/A1 = 1.5625e-01), tau0 = (c/a)^2 = 1032129/725863 (c/a = 1.192449); FCC: - (rel -1.910e-01); BCC: - (rel -2.129e-01); mcc: - (rel -1.329e-04); tau0+0.01: - (rel -2.199e-04); tau0-0.01: - (rel -2.234e-04)
+  P2: a = 16, rho/rho* = 1, u = 6/5 (A2/A1 = 1.8750e-02), tau0 = (c/a)^2 = 1134767/843825 (c/a = 1.159651); FCC: - (rel -3.162e-01); BCC: - (rel -1.146e-01); mcc: - (rel -1.124e-02); tau0+0.01: - (rel -2.357e-04); tau0-0.01: - (rel -2.351e-04)
+  P3: a = 40, rho/rho* = 49/50, u = 1/10 (A2/A1 = 3.9528e-04), tau0 = (c/a)^2 = 855489/665399 (c/a = 1.133878); FCC: - (rel -9.553e+00); BCC: - (rel -9.166e-01); mcc: - (rel -5.872e-01); tau0+0.01: - (rel -3.123e-03); tau0-0.01: - (rel -3.026e-03)
+  P4: a = 24, rho/rho* = 101/100, u = 1 (A2/A1 = 8.5052e-03), tau0 = (c/a)^2 = 1558045/954106 (c/a = 1.277885); FCC: - (rel -1.224e-01); BCC: - (rel -2.568e+00); mcc: - (rel -3.412e-01); tau0+0.01: - (rel -4.130e-04); tau0-0.01: - (rel -4.384e-04)
+  P5: a = 11, rho/rho* = 5001/5000, u = 1 (A2/A1 = 2.7410e-02), tau0 = (c/a)^2 = 229655/159727 (c/a = 1.199082); FCC: - (rel -2.596e-03); BCC: - (rel -1.076e-02); mcc: - (rel -1.479e-04); tau0+0.01: - (rel -2.556e-05); tau0-0.01: - (rel -2.621e-05)
+
+planted controls (must certify the REVERSE sign '+': the BCT lattice is NOT below the grid minimiser):
+  C1: a = 16, rho/rho* = 103/100, u = 1: W(BCT(1032129/725863)) - W(FCC) sign + (rel +2.232e+00)
+  C2: a = 16, rho/rho* = 97/100, u = 1: W(BCT(1032129/725863)) - W(BCC) sign + (rel +2.515e+00)
+  C3: a = 10, rho/rho* = 1, u = 1: W(BCT(7/5)) - W(FCC) sign + (rel +1.720e-02)
+  C4: a = 10, rho/rho* = 1, u = 1: W(BCT(7/5)) - W(BCC) sign + (rel +1.720e-02)
+  C5 (duality tie, must CONTAIN 0): a = 10, rho = rho*, u = 1: W(FCC) - W(BCC) contains 0: True, radius 2.0e-90
+
+VERDICT PASS
