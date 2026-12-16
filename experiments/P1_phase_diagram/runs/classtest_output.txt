@@ -1,0 +1,19 @@
+{"control":"FCC exact","want":"FCC","got":"FCC","ca":1.4142135624,"fit":0.00e0,"aut":48,"ok":true}
+{"control":"BCC exact","want":"BCC","got":"BCC","ca":1.0000000000,"fit":0.00e0,"aut":48,"ok":true}
+{"control":"mcc exact","want":"BCT","got":"BCT","ca":1.1892071150,"fit":3.33e-16,"aut":16,"ok":true}
+{"control":"BCT c/a=1.2","want":"BCT","got":"BCT","ca":1.2000000000,"fit":1.10e-15,"aut":16,"ok":true}
+{"control":"BCT c/a=1.0001 (near BCC, not BCC)","want":"BCT","got":"BCT","ca":1.0001000000,"fit":4.20e-16,"aut":16,"ok":true}
+{"control":"BCT c/a=1.6 (outside arc)","want":"BCTx","got":"BCTx","ca":1.6000000000,"fit":0.00e0,"aut":16,"ok":true}
+{"control":"BCT c/a=0.8 (outside arc)","want":"BCTx","got":"BCTx","ca":0.8000000000,"fit":0.00e0,"aut":16,"ok":true}
+{"control":"FCC + cubic-axis Bain strain 1e-3 (c/a < sqrt2)","want":"BCT","got":"BCT","ca":1.4127993488,"fit":5.29e-16,"aut":16,"ok":true}
+{"control":"FCC + cubic-axis Bain strain -1e-3 (c/a > sqrt2)","want":"BCTx","got":"BCTx","ca":1.4156277759,"fit":5.28e-16,"aut":16,"ok":true}
+{"control":"FCC + E1 strain 1e-3 in the Cholesky frame","want":"other","got":"other","ca":null,"fit":null,"aut":12,"ok":true}
+{"control":"FCC + shear 1e-3","want":"other","got":"other","ca":null,"fit":null,"aut":2,"ok":true}
+{"control":"BCC + shear 1e-3","want":"other","got":"other","ca":null,"fit":null,"aut":2,"ok":true}
+{"control":"orthorhombic","want":"other","got":"other","ca":null,"fit":null,"aut":8,"ok":true}
+{"control":"simple tetragonal c/a=1.3","want":"other","got":"other","ca":null,"fit":2.57e-1,"aut":16,"ok":true}
+{"control":"simple cubic","want":"other","got":"other","ca":null,"fit":null,"aut":48,"ok":true}
+{"control":"bct(1) = BCC","want":"BCC","got":"BCC","ca":1.0000000000,"fit":0.00e0,"aut":48,"ok":true}
+{"control":"bct(sqrt2) = FCC","want":"FCC","got":"FCC","ca":1.4142135624,"fit":0.00e0,"aut":48,"ok":true}
+{"control":"bct(2^(1/4)) = mcc","want":"BCT","got":"BCT","ca":1.1892071150,"fit":4.44e-16,"aut":16,"ok":true}
+{"classtest_failures":0}

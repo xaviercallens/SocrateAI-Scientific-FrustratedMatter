@@ -1,0 +1,11 @@
+[package]
+name = "p1scan"
+version = "0.1.0"
+edition = "2021"
+description = "P1: T = 0 lattice phase diagram of two-Gaussian potentials (Tier X). Uses the FO frustopt library read-only."
+
+[dependencies]
+frustopt = { path = "/home/xavkal/SocrateAI-Scientific-FrustratedOptimality/rust/frustopt" }
+
+[profile.release]
+opt-level = 3
