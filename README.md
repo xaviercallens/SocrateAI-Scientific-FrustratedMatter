@@ -46,7 +46,9 @@ verifier. Proof tiers are given in FOUNDATIONS.md.
 
 A potential A1·exp(−r²/s1²) + A2·exp(−r²/s2²), with s2 > s1, at density ρ\* = (π s1 s2)^(−3/2), maps exactly onto the
 mathematical family, with scale parameter a = s2/s1. Status: hand derivation, checked numerically to 3·10⁻¹⁵ by
-[tools/check_dictionary.py](tools/check_dictionary.py); independent verification pending.
+[tools/check_dictionary.py](tools/check_dictionary.py), then verified by an independent AI agent session, which accepted it
+with notes ([experiments/P0_bridge/VERIFY.md](experiments/P0_bridge/VERIFY.md)): [C], and [B] at sample points. Not yet
+reviewed by a human.
 
 **Prediction.** Take a narrow, strong core plus a corona more than 10.75 times wider, with the matching amplitude ratio.
 Its lattice ground state at that density is m.c.c., neither FCC nor BCC.

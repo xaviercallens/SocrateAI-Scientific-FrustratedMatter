@@ -33,3 +33,15 @@ ground state slides continuously along the Bain arc from FCC to BCC, passing thr
 This is the two-scale analogue of the FCC -> BCC sequence of the Gaussian core model (Stillinger 1976; Cohn-Kumar-
 Schurmann 2009), with an intermediate BCT family instead of a direct jump. Tier: conjecture [C-heuristic]; the
 tropical-limit step must be made rigorous (as in FO F12-H1) before any claim.
+
+### Correction to D1 (2026-12-17)
+The text of D1 above is kept as it was written. **Its direction is wrong.** The verified direction is **BCC to FCC with
+increasing density**, through BCT lattices, i.e. the opposite of the one-Gaussian sequence and not its two-scale analogue.
+- Limit s2/s1 -> infinity, lattices only, T = 0: BCC for rho <= 0.9584 rho*, FCC for rho >= 1.0434 rho*, a BCT lattice of the
+  Bain arc in between (experiments/P0_bridge RESULT.md and VERIFY.md, claims P0-W, P0-G, P0-P and section V1.5: [C] on [B]
+  and [L] inputs). The continuous slide is a property of this limit, not of a finite s2/s1.
+- Finite s2/s1 = 11, 16, 24, 40: the same direction, with jumps of c/a at both edges of the strip
+  (experiments/P1_phase_diagram RESULT.md and VERIFY.md: [X]); for s2/s1 = 3, 6, 10, BCC to FCC directly [X].
+- See also section 5 of the article (paper/frustrated_matter.tex).
+The dictionary itself was verified independently (P0_bridge/VERIFY.md, claim P0-D: accept with notes; [C], [B] at sample
+points), so the last sentence of the Status line at the top is out of date. Tiers remain proposals awaiting human review.

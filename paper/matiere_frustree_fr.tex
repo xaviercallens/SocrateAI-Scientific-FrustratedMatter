@@ -3,6 +3,7 @@
 \usepackage{fontspec}
 \usepackage{amsmath,amssymb,amsthm,booktabs,enumitem,tabularx,longtable,array,graphicx}
 \usepackage[french]{babel}
+\usepackage{needspace}
 \usepackage{xurl}
 \emergencystretch=3em
 \usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
@@ -22,23 +23,24 @@
 \maketitle
 
 \begin{abstract}
-\noindent Des particules se repoussent par deux gaussiennes : un cœur étroit et fort, une couronne large et faible. À
-une densité particulière et pour un rapport particulier des deux amplitudes, $A_2/A_1=(s_1/s_2)^{3/2}$, le problème
-devient autodual : l'énergie d'un réseau cristallin est la somme d'une somme
-gaussienne sur le réseau et d'une autre sur son réseau dual. Les deux termes préfèrent des cristaux différents,
-cubique à faces centrées (CFC) et cubique centré (CC) : le système est frustré. Nous disons ce que l'on peut et ne
-peut pas affirmer sur le résultat, pour des \emph{réseaux} (une particule par maille) à \emph{température nulle}, sauf
-mention contraire. Pour un rapport des largeurs supérieur à $a_c=10{,}7445\ldots$, le réseau de plus basse énergie en ce point
-autodual est un réseau tétragonal centré de rapport $c/a=2^{1/4}$, appelé réseau m.c.c.\ en mathématiques
-\tier{C+B, une partie B*}. Quand la densité augmente, l'état fondamental passe de CC à CFC par des réseaux tétragonaux
-intermédiaires : c'est démontré à la main à la limite d'un rapport des largeurs infini \tier{C, sur des résultats B et
-L}, et observé numériquement sous forme d'une bande aux rapports $11$, $16$, $24$ et $40$ \tier{X}. Au point autodual
-et au rapport $16$, le réseau m.c.c.\ est mécaniquement stable pour tout vecteur d'onde \tier{B+C}. Au point autodual,
-pour un rapport supérieur à $a_c$, sauf dans une fenêtre de taille environ $10^{-13}$ juste au-dessus de $a_c$, il est
-aussi plus bas en énergie que CFC, CC et toute coexistence CFC/CC de même densité moyenne \tier{C+B}. On ignore s'il est l'état fondamental parmi \emph{toutes} les
-configurations. Chaque affirmation porte un niveau de preuve. Ces niveaux sont des propositions : la vérification a
-été faite par des sessions d'agents IA distinctes, pas par des rapporteurs humains. Rien ici ne porte sur un matériau
-réel.
+\noindent Des particules se repoussent par deux gaussiennes : un cœur étroit et fort, une couronne large et faible. À une
+certaine densité et pour un certain rapport des amplitudes, $A_2/A_1=(s_1/s_2)^{3/2}$, le problème est autodual : l'énergie
+d'un réseau cristallin est une somme gaussienne sur le réseau, plus la même somme sur son dual. Le premier terme préfère
+le réseau cubique à faces centrées (CFC), le second le cubique centré (CC) : le système est frustré. Tous les résultats
+concernent des \emph{réseaux} (une particule par maille) à \emph{température nulle}, sauf mention contraire. (i) Au point
+autodual, pour un rapport des largeurs supérieur à $a_c=10{,}7445\ldots$, le réseau de plus basse énergie est tétragonal
+centré, avec $c/a=2^{1/4}$ ; on l'appelle réseau m.c.c.\ \tier{C+B, une partie B*}. (ii) Quand la densité augmente, l'état
+fondamental passe de CC à CFC par des réseaux tétragonaux intermédiaires : c'est démontré à la main à la limite d'un
+rapport des largeurs infini \tier{C, sur des résultats B et L}, et observé numériquement sous forme d'une bande aux rapports
+$11$, $16$, $24$ et $40$ \tier{X}. (iii) Au point autodual et au rapport $16$, le m.c.c.\ est mécaniquement stable pour tout
+vecteur d'onde \tier{B+C}. (iv) Au point autodual, pour un rapport supérieur à $a_c$, sauf dans une fenêtre d'environ
+$10^{-13}$ juste au-dessus de $a_c$, il est plus bas en énergie que CFC, CC et toute coexistence CFC/CC de même densité
+moyenne \tier{C+B}. On ignore s'il est l'état fondamental parmi \emph{toutes} les configurations. Nous donnons ensuite la
+position des raies de diffraction, les fenêtres de densité et un protocole qui pourrait réfuter ces énoncés. L'obstacle
+physique est sévère : au point autodual, l'énergie qui sélectionne le m.c.c.\ vaut au plus environ $4\times10^{-20}A_1$ par particule
+\tier{X}, et nous n'avons trouvé aucun système réel dont l'interaction ait un tel rapport des largeurs. Les niveaux de preuve sont des
+propositions : la vérification a été faite par des sessions d'agents IA distinctes, pas par des rapporteurs humains. Rien
+ici ne porte sur un matériau réel.
 \end{abstract}
 
 \noindent\fbox{\parbox{0.97\linewidth}{\small\textbf{Portée, avant tout.}
@@ -71,7 +73,8 @@ satisfaire ensemble.
 
 Les mathématiques utilisées ont été développées dans un dépôt compagnon \cite{FO}. Cet article dit ce qu'elles
 impliquent pour le potentiel \eqref{eq:v}, et ajoute une étude en densité, un diagramme de phases numérique, une étude
-de stabilité et une comparaison avec la coexistence de deux phases.
+de stabilité et une comparaison avec la coexistence de deux phases. Les sections~\ref{sec:phys} à~\ref{sec:dir} demandent ensuite ce que cela signifierait en
+physique, comment le réfuter, où cela pourrait servir et que faire après.
 
 \section{Méthode et niveaux de preuve}
 \begin{center}\small
@@ -82,7 +85,7 @@ de stabilité et une comparaison avec la coexistence de deux phases.
 \tier{L} & cité de la littérature, non redémontré\\
 \tier{X} & calcul en virgule flottante ; un indice, pas une preuve\\ \bottomrule
 \end{tabularx}\end{center}
-Un énoncé hérite du niveau le plus faible de sa chaîne. Chaque étude a été préenregistrée (hypothèse, métrique,
+Un énoncé hérite du niveau le plus faible de sa chaîne. Sauf pour les nombres de la section~\ref{sec:phys}, où c'est signalé, chaque étude a été préenregistrée (hypothèse, métrique,
 critère d'arrêt), puis contrôlée par une session vérificatrice indépendante qui a relancé les calculs décisifs, ajouté
 ses propres contrôles et introduit volontairement des erreurs pour vérifier que les tests savent échouer. Tous les
 verdicts sont « accepté avec remarques » ; les énoncés ci-dessous reprennent la formulation restreinte demandée par les
@@ -175,7 +178,7 @@ Donc, quand la densité \emph{augmente}, la structure va de \textbf{CC vers CFC}
 continuité est une propriété de la limite ; elle ne dit rien d'un rapport $s_2/s_1$ fini. (De façon heuristique, à
 haute densité la couronne devient un fond presque uniforme et le cœur étroit se comporte comme un système dilué.)
 
-\subsection{Un diagramme de phases numérique à rapport fini}
+\subsection{Un diagramme de phases numérique à rapport fini}\label{sec:pd}
 Nous avons minimisé numériquement l'énergie de réseau (nombreux départs aléatoires) dans la fenêtre
 $|\log_{10}(\rho/\rho^*)|\le0{,}2$, $|\log_{10}u|\le2$, pour $s_2/s_1=3,6,10,11,16,24,40$, sur une grille de $81$
 densités et $41$ amplitudes avec dichotomie des frontières. Les énoncés de cette sous-section sont de niveau \tier{X}
@@ -265,6 +268,219 @@ densité fixée, les états désignés par la conjecture ne sont pas les plus ba
 l'état fondamental. Cette question est
 ouverte. Nous n'avons trouvé aucun exemple publié de cette comparaison, ce qui n'est pas une preuve de nouveauté.
 
+\section{Conséquences physiques et tests}\label{sec:phys}
+Cette section demande ce que signifieraient les résultats pour un système qui aurait vraiment l'interaction \eqref{eq:v},
+et comment on pourrait les réfuter. Elle décrit un modèle, pas un matériau. Ses nombres nouveaux sont de niveau \tier{X} ; ils
+viennent de \path{tools/bct_diffraction.py} et \path{tools/energy_scale.py}, n'ont pas été préenregistrés et n'ont pas été
+contrôlés par une session vérificatrice. Une session bibliographique distincte avait calculé, avec son propre programme, les positions
+des raies du tableau~\ref{tab:bragg} et les énergies du tableau~\ref{tab:scale}, et trouvé les mêmes valeurs.
+
+\subsection{Ce que le modèle prédit}
+\begin{itemize}
+\item \emph{L'ordre des phases est inversé.} Près de $\rho^*$, comprimer le cristal fait passer de CC à CFC, et non de CFC à CC
+comme pour une seule gaussienne (théorème à la limite $s_2/s_1\to\infty$, \tier{C} ; numérique à rapport fini, \tier{X}). Il
+n'est pas nécessaire que le rapport dépasse $a_c$ : pour $s_2/s_1=3$, $6$, $10$, le passage est direct, sans phase tétragonale
+\tier{X}.
+\item \emph{Réentrance (heuristique).} Bien au-dessous de $\rho^*$ seule la couronne compte, bien au-dessus seul le cœur
+compte, et chacun donne à lui seul CFC puis CC quand la densité augmente. Avec le passage inversé en $\rho^*$, la suite attendue est CFC, CC,
+(TC), CFC, CC. Nous n'avons pas étudié les parties extrêmes de cette suite.
+\item \emph{La phase tétragonale a une forme variable mais des bords discontinus.} Dans la bande, $c/a$ varie continûment avec la
+densité ; aux deux bords, il saute \tier{X}.
+\item \emph{On n'attend pas de cristal d'amas.} Les deux gaussiennes ont une transformée de Fourier positive ; le critère de champ moyen
+de \cite{LLWL01} indique donc une fusion réentrante, pas la formation d'amas. C'est une déduction ; l'énoncé exact à $T=0$ est
+à la section~\ref{sec:beyond}.
+\end{itemize}
+
+\subsection{Signature en diffraction}
+Pour un cristal TC, avec des indices tels que $h+k+l$ soit pair, $q\propto\sqrt{h^2+k^2+l^2/(c/a)^2}$. Le
+tableau~\ref{tab:bragg} compare les raies de poudre des trois réseaux. Le premier anneau de CC ($12$ réflexions) se
+dédouble en $8+4$, avec un rapport $1{,}082$ pour le m.c.c. ; l'anneau $(200)$ de CFC ($6$ réflexions) se dédouble en $4+2$, à
+$1{,}082$ et $1{,}287$. Dans la famille TC, les deux premiers anneaux donnent le rapport axial : si $r=q_{110}/q_{101}$, alors
+\[ c/a=r/\sqrt{2-r^2}\qquad\tier{C, élémentaire}. \]
+\begin{table}[ht]\centering\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrr@{\hspace{1.2em}}lrrr@{\hspace{1.2em}}lrrr@{}}\toprule
+\multicolumn{4}{c}{CC} & \multicolumn{4}{c}{m.c.c.\ ($c/a=2^{1/4}$)} & \multicolumn{4}{c}{CFC}\\ \midrule
+$hkl$ & $m$ & $q/q_1$ & $q\rho^{-1/3}$ & $hkl$ & $m$ & $q/q_1$ & $q\rho^{-1/3}$ & $hkl$ & $m$ & $q/q_1$ & $q\rho^{-1/3}$\\ \midrule
+110 & 12 & 1 & 7,053 & 101 & 8 & 1 & 6,903 & 111 & 8 & 1 & 6,856\\
+200 & 6 & 1,414 & 9,974 & 110 & 4 & 1,082 & 7,472 & 200 & 6 & 1,155 & 7,916\\
+211 & 24 & 1,732 & 12,215 & 002 & 2 & 1,287 & 8,886 & 220 & 12 & 1,633 & 11,195\\
+220 & 12 & 2 & 14,105 & 200 & 4 & 1,531 & 10,567 & 311 & 24 & 1,915 & 13,128\\
+310 & 24 & 2,236 & 15,770 & 112 & 8 & 1,682 & 11,610 & 222 & 8 & 2 & 13,711\\
+222 & 8 & 2,449 & 17,275 & 211 & 16 & 1,828 & 12,622 & 400 & 6 & 2,309 & 15,833\\ \bottomrule
+\end{tabular}
+\caption{Six premières raies de poudre : indices (tétragonaux pour le m.c.c., cubiques sinon), multiplicité $m$, position
+relative au premier anneau, et position à densité $\rho$ égale. Positions et multiplicités seulement ; les intensités
+dépendent du facteur de forme et de l'agitation thermique, qui ne sont pas modélisés.}\label{tab:bragg}
+\end{table}
+
+Deux précautions. Pour voir le dédoublement, il faut des raies de largeur relative nettement inférieure à $8$~\%. Et une
+liste de raies ne prouve pas une structure : un mélange CC/CFC de même densité donne des anneaux à $q\rho^{-1/3}=6{,}86$,
+$7{,}05$, $7{,}92$ et $9{,}97$, mais aucun près de $7{,}47$ ni de $8{,}89$ ; ce sont donc ces deux anneaux qu'il faut
+chercher. Un cristal cubique déformé doit être exclu à part, en relâchant la contrainte ou en vérifiant que $c/a$ suit la densité. La
+diffusion aux petits angles est l'outil habituel pour les phases cubiques de micelles et pour les microgels cœur--écorce
+\cite{MGHS93,HLP22}.
+
+\subsection{La fenêtre de densité en nombres utilisables}
+À $\rho^*$, la distance moyenne est $\rho^{-1/3}=\sqrt{\pi s_1s_2}$ : plusieurs largeurs de cœur, et une fraction de la
+largeur de la couronne. Le tableau~\ref{tab:scale} donne la fenêtre où l'on traverse la bande de la
+section~\ref{sec:pd} à $u=1$. À titre d'illustration seulement, $s_1=10$~nm et $s_2=160$~nm donnent une distance moyenne de
+$70{,}9$~nm, une densité d'environ $2{,}8\times10^{3}$ particules par $\mu\mathrm{m}^3$, et des anneaux du m.c.c.\ à
+$q=0{,}097$, $0{,}105$ et $0{,}125~\mathrm{nm}^{-1}$. La fenêtre TC a alors une largeur de $1{,}5$~\% en densité, soit
+$0{,}5$~\% ou $0{,}36$~nm en distance. Il faudrait une densité plus uniforme que cela.
+
+La règle d'amplitude est moins critique qu'il n'y paraît, mais seulement parce que la densité peut compenser. La bande existe
+sur toutes les lignes échantillonnées, $10^{-2}\le u\le10^2$, à une densité décalée. Si l'on garde la densité $\rho^*$, le rapport des
+amplitudes doit être juste à un facteur d'environ $1{,}8$ près pour $s_2/s_1=16$, et à environ $2$~\% près pour $s_2/s_1=11$, si
+l'on veut rester dans la bande (interpolation linéaire entre lignes, \tier{X}). Pour avoir exactement $c/a=2^{1/4}$, avec un théorème à
+l'appui, il faut $u=1$ et $\rho=\rho^*$.
+
+\subsection{La taille de l'effet}
+Écrivons l'énergie par particule au point autodual comme une constante, la même pour tous les réseaux, plus
+$w(L)=\frac{A_1}{2}\bigl[(\theta_L(a)-1)+(\theta_{L^*}(a)-1)\bigr]$. Le choix du réseau ne repose que sur $w$, et
+$w(\mathrm{\mcc})\approx8\,e^{-\pi a(1+\sqrt2)/2}A_1$ : chaque unité de $a$ coûte un facteur d'environ $44$.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}rrrrrrrr@{}}\toprule
+$s_2/s_1$ & $A_2/A_1$ & $\rho^{-1/3}/s_1$ & $\rho^{-1/3}/s_2$ & fenêtre $\rho/\rho^*$ & en distance & $w(\mathrm{\mcc})/A_1$ & gain$/A_1$\\ \midrule
+11 & 0,0274 & 5,88 & 0,534 & 0,9997--1,0003 & $0{,}02$~\% & $6{,}1\times10^{-18}$ & $4{,}0\times10^{-20}$\\
+16 & 0,0156 & 7,09 & 0,443 & 0,9925--1,0076 & $0{,}5$~\% & $3{,}6\times10^{-26}$ & $7{,}2\times10^{-27}$\\
+24 & 0,0085 & 8,68 & 0,362 & 0,9846--1,0157 & $1{,}0$~\% & $2{,}4\times10^{-39}$ & $1{,}8\times10^{-39}$\\
+40 & 0,0040 & 11,21 & 0,280 & 0,9766--1,0240 & $1{,}6$~\% & $1{,}1\times10^{-65}$ & $3{,}2\times10^{-65}$\\ \bottomrule
+\end{tabular}
+\caption{Échelles à $u=1$ \tier{X}. « Fenêtre » : densités où le meilleur réseau est TC, d'après les frontières de la
+figure~\ref{fig:pd} ; « en distance » : sa largeur en distance moyenne. « Gain » : $w(\mathrm{CC})-w(\mathrm{\mcc})$ par particule à $\rho^*$, où CFC et CC ont la même
+énergie.}\label{tab:scale}
+\end{table}
+
+\textbf{C'est l'obstacle principal, et il est sévère.} Sur une grille de rapports allant de $10{,}75$ à $12{,}745$, le gain vaut au
+plus $4{,}0\times10^{-20}A_1$ par particule, près de $s_2/s_1=11{,}0$ \tier{X} ; il est plus petit aux rapports plus grands que nous avons
+calculés. Même pour $A_1=10^4k_BT$, cela ne fait que $4\times10^{-16}k_BT$. Pour $A_1=1$~eV, cela correspond à une température
+d'environ $5\times10^{-16}$~K. À $T>0$, les phases se classent par énergie libre : une différence d'entropie de seulement
+$10^{-3}k_B$ par particule en faveur d'une phase cubique l'emporterait sur ce gain au-dessus d'environ $5\times10^{-13}$~K
+\tier{C, estimation}. Nous ne voyons donc pas comment un système thermique pourrait montrer la sélection du m.c.c.\ au point
+autodual ; d'autres effets (interfaces, polydispersité, forces à plusieurs corps) sont en outre négligés ici. Cette petitesse vient de ce
+que l'on demande un grand rapport : les voisins sont alors à plus de six largeurs de cœur les uns des autres.
+
+L'ordre inversé CC $\to$ CFC subsiste aux petits rapports, où les énergies sont plus grandes : à $s_2/s_1=3$ et $u=1$ ($A_2/A_1=0{,}19$), le plus bas des
+deux réseaux est CC à $0{,}9\rho^*$ et CFC à $1{,}1\rho^*$, chaque fois de $1{,}5\times10^{-5}A_1$ par particule ; au rapport $6$,
+l'écart est d'environ $1{,}5\times10^{-9}A_1$ \tier{X, réseaux, $T=0$}. Si une partie de cet article peut être testée, c'est celle-là. À titre
+de comparaison, le modèle à une gaussienne fond au plus haut à $0{,}0087$ en unités de son amplitude, à une densité plus grande par
+rapport à sa largeur \cite{PSG05} ; on ignore si le cristal à deux gaussiennes de rapport $3$ existe à une température utile.
+
+\subsection{Un protocole de simulation qui pourrait réfuter ces énoncés}
+\begin{enumerate}
+\item \emph{Utiliser la bonne somme.} Sommer le cœur sur $L$ et la couronne sur $L^*$, et retirer la constante, comme dans
+\eqref{eq:dict}. La somme directe de \eqref{eq:v} échoue en double précision : à $s_2/s_1=11$, notre calcul a donné pour l'énergie par
+particule de CC moins celle du m.c.c.\ la valeur $-1\times10^{-16}A_1$, pure erreur d'arrondi et de mauvais signe, au lieu de
+$+4{,}0\times10^{-20}A_1$, valeur confirmée par une somme directe à $50$ chiffres \tier{X}. Commencer par retrouver $w$ et le gain du
+tableau~\ref{tab:scale}.
+\item \emph{État fondamental parmi les réseaux.} Minimiser $w$ sur tous les réseaux de volume un, à $u=1$ et $\rho=\rho^*$. Un réseau
+plus bas que le m.c.c.\ pour un $a>a_c$ réfute le théorème~\ref{thm:gs}. Un m.c.c.\ plus bas que CFC et CC à $a=10$ en réfute la
+seconde partie.
+\item \emph{Sens du passage.} À $s_2/s_1=16$ et $u=1$, minimiser à $\rho/\rho^*=0{,}97$, $1$ et $1{,}03$. On attend CC, m.c.c., CFC.
+L'ordre opposé réfuterait le diagramme numérique, et aussi le théorème limite s'il persistait quand $s_2/s_1$ grandit.
+\item \emph{Plusieurs particules par maille.} Minimiser sur les configurations périodiques de $2$ à $12$ particules par maille, de
+forme libre. Une énergie plus basse ne réfute aucun théorème, mais montre que le m.c.c.\ n'est pas l'état fondamental et met fin à son interprétation
+physique en ce point.
+\item \emph{Température.} Rien n'est affirmé à $T>0$. Le test utile est au rapport $3$ : énergies libres de CFC, de CC et du
+fluide de part et d'autre de $\rho^*$, par les méthodes de \cite{PSG05}. Si l'on ne trouve aucune température où CC est stable à une densité
+plus basse que CFC, l'ordre inversé n'a pas d'équivalent thermique à ce rapport.
+\item \emph{Identification.} Utiliser le tableau~\ref{tab:bragg}, et exiger les anneaux à $1{,}082$ \emph{et} à $1{,}287$.
+\end{enumerate}
+
+\subsection{À quelle distance sont les systèmes réels}
+\textbf{Ils sont loin.} Nous n'avons trouvé aucun potentiel de paire effectif, mesuré ou ajusté, proche de deux gaussiennes
+répulsives centrées avec un rapport des largeurs voisin de $10{,}74$, et aucun qui suive la règle d'amplitude. Voici ce que nous
+avons trouvé :
+\begin{itemize}
+\item Microgels : un ajustement par plusieurs coquilles de Hertz a une portée interne égale à $0{,}7$ fois la portée externe, soit un rapport
+de $1{,}43$ \cite{BGO18}.
+\item Dendrimères : il existe des ajustements avec une seconde gaussienne, mais elle est décentrée, et une autre forme
+convient mieux aux données simulées de \cite{MDM14}.
+\item Pelotes de polymères : une gaussienne, ou une somme de gaussiennes, n'est pas assez précise pour la structure et la
+thermodynamique \cite{BLHM01}.
+\item De grands rapports \emph{structuraux} existent : environ $5$ pour des nanoparticules greffées, $7$ à $10$ étant cités pour les
+systèmes en étoile \cite{PRR20}, et environ $13$ à $14$ pour des microgels à cœur d'or (rayons de $6{,}5$~nm et de $83$ à $91$~nm)
+\cite{HLP22}. Ce sont des tailles d'objets, pas les largeurs de deux gaussiennes dans un potentiel de paire.
+\item Les atomes habillés par des états de Rydberg ont un potentiel à plateau, avec une seule portée et une transformée de Fourier en
+partie négative \cite{HNP10,WBK25} : c'est une autre classe. Une proposition pour les vortex de supraconducteurs en couches a plusieurs longueurs
+répulsives, mais en dimension deux \cite{VSW13}.
+\end{itemize}
+La règle d'amplitude est une exigence de plus : à $a_c$, l'amplitude de la couronne doit valoir $2{,}8$~\% de celle du cœur, et nous
+n'avons trouvé aucune source qui donne un mécanisme liant ainsi amplitude et largeur.
+
+Des cristaux TC existent bien en matière molle, mais pour d'autres raisons : dans des mélanges binaires de colloïdes couverts
+d'ADN, où l'attraction est essentielle \cite{SCV25}, dans des microgels ioniques sous champ électrique alternatif \cite{NMB13},
+et dans des nanobâtonnets magnétiques \cite{LQX21}. Trouver une phase TC ne confirmerait donc pas notre mécanisme. Nous n'avons trouvé
+aucun cas à un seul constituant et sans champ dans les microgels, les étoiles ou les micelles. Enfin, les fluides « à double
+gaussienne » de \cite{PSMG14} ont une gaussienne \emph{attractive} : c'est un autre modèle.
+
+\section{Usages possibles}\label{sec:use}
+Ce sont des usages possibles ; aucun n'est démontré. Ils ne dépendent pas de la taille des énergies en unités de $k_BT$.
+\begin{itemize}
+\item \textbf{Cas tests pour les codes de recherche de réseaux et de structures cristallines} (proposition de notre part ; nous ne
+connaissons pas de code qui les utilise). À $u=1$ et $\rho=\rho^*$, la réponse pour $a>a_c$ est le m.c.c., avec une preuve aux niveaux
+indiqués. Pour $1/a_c<a<a_c$, CFC et CC sont exactement à égalité et au-dessous du m.c.c. ; qu'ils y soient optimaux n'est pas démontré
+ici. Les cinq points du tableau~\ref{tab:pts} ajoutent une borne certifiée à battre (un réseau TC sous les réseaux cubiques), pas un
+optimum certifié. Ces cas sont difficiles d'une façon instructive : une somme naïve en double précision ne peut pas départager les réseaux
+(section~\ref{sec:phys}). Pour les codes à plusieurs particules par maille, il n'y a pas de réponse certifiée. De grandes preuves
+d'optimisation de ce genre ont été contrôlées formellement, la conjecture de Kepler servant de modèle \cite{Hales17}.
+\item \textbf{Conception inverse.} On sait optimiser des potentiels isotropes pour un état fondamental choisi
+\cite{Tor09,CK09,JET13,AADG18}, y compris des potentiels répulsifs convexes pour le diamant et le cubique simple \cite{JET13}. Notre résultat donne
+une cible (un réseau TC avec $c/a$ entre $1$ et $\sqrt2$) et un mécanisme (deux échelles répulsives qui préfèrent des réseaux duaux). Il donne aussi
+un avertissement : le mécanisme n'est démontré qu'à un rapport où les énergies sont négligeables. Une conception pratique
+demanderait un rapport bien plus petit, et sans doute un troisième terme.
+\item \textbf{Échantillonnage de champs aléatoires.} Pour échantillonner un champ à trois dimensions, CFC est optimal à bas débit et CC à
+haut débit, avec une efficacité relative de $1{,}09$ \cite{KAH05} ; la borne générale est exacte aux débits assez hauts et assez bas
+\cite{AC18}, et c'est donc aux débits intermédiaires qu'il faut chercher. Qu'un réseau TC y gagne est une hypothèse, et avec un rapport
+d'efficacité de $1{,}09$ entre les extrêmes, le gain à espérer est petit.
+\item \textbf{Quantificateurs.} CC a la plus petite erreur quadratique moyenne de tous les quantificateurs sur réseau en dimension trois
+\cite{BS83}. Le m.c.c.\ n'est optimal que parmi les réseaux \emph{isoduaux} \cite{CS07}. Il ne doit pas remplacer CC ; il n'a d'intérêt que là
+où un réseau et son dual doivent être bons en même temps. Les quantificateurs sur réseau restent un sujet actif \cite{AA23}.
+\item \textbf{Codage pour le secret.} Dans les codes sur réseaux pour le canal avec espion (\emph{wiretap}), le critère de qualité est un rapport de
+fonctions thêta \cite{OSB16}, le type de quantité que nous encadrons ici. Le lien est de méthode : ces codes utilisent des dimensions plus grandes, et
+nos résultats sont en dimension trois.
+\end{itemize}
+
+\section{Suites possibles}\label{sec:dir}
+Elles sont classées par ce qu'elles permettraient de trancher pour leur coût. Chacune a un premier pas, un critère de succès et un critère
+d'arrêt.
+\begin{enumerate}
+\item \textbf{Existe-t-il une énergie utilisable ?} \emph{Premier pas :} certifier le tableau~\ref{tab:scale} en arithmétique de boules, puis
+maximiser l'écart entre le meilleur réseau TC et le meilleur réseau cubique sur $\rho$ et $A_2/A_1$, pour des rapports de $11$ à $40$ ; passer ensuite
+à d'autres potentiels complètement monotones à deux échelles. \emph{Succès :} un meilleur réseau TC avec un gain supérieur à $10^{-4}A_1$.
+\emph{Arrêt :} si toutes les familles restent sous $10^{-8}A_1$, conclure que la phase tétragonale n'a qu'un intérêt mathématique.
+\item \textbf{Température finie, à petit rapport.} \emph{Premier pas :} stabilité des phonons et énergies libres quasi harmoniques de CFC et de CC au rapport
+$3$, à $u=1$ et $\rho/\rho^*=0{,}9$ et $1{,}1$, après avoir retrouvé les résultats à une gaussienne de \cite{PSG05}. \emph{Succès :} un intervalle de
+température, avec barres d'erreur, où CC est stable à une densité plus basse que CFC. \emph{Arrêt :} si les deux cristaux fondent
+au-dessous de $10^{-6}A_1$ ; et pas de dynamique moléculaire au-dessus de $a_c$ si l'entropie l'emporte sur le gain au-dessous de
+$10^{-15}A_1$.
+\item \textbf{Plusieurs particules par maille} (conjecture C8). \emph{Premier pas :} recherche par sauts de bassin (\emph{basin hopping}) avec $2$ à $12$
+particules par maille, en utilisant la somme de \eqref{eq:dict}, et un test montrant qu'elle retrouve des minima placés à l'avance. \emph{Succès :} une
+configuration plus basse certifiée, ou un résultat nul de sensibilité mesurée. \emph{Arrêt :} $10^4$ départs par taille de maille, ou la première
+configuration plus basse certifiée.
+\item \textbf{Amplitude générale} $u\ne1$ (conjecture C4). \emph{Premier pas :} étendre le certificat du théorème~\ref{thm:gs} à $a=16$, de $u=1$ à
+$|\log_{10}u|\le0{,}1$. \emph{Succès :} une preuve que le meilleur réseau reste sur le chemin de Bain dans cet intervalle. \emph{Arrêt :} après
+$48$ heures-cœur, garder une liste finie de valeurs de $u$ certifiées.
+\item \textbf{Conception inverse à un rapport inférieur à} $3$. \emph{Premier pas :} optimiser une somme de trois gaussiennes pour une cible TC, contre
+CFC, CC, hexagonal compact, hexagonal simple et cubique simple. \emph{Succès :} un potentiel purement répulsif dont l'état fondamental est TC sur
+$5$~\% en densité, confirmé par une recherche libre jusqu'à $8$ particules par maille. \emph{Arrêt :} après $500$ optimisations sans succès.
+\item \textbf{Potentiels réels.} \emph{Premier pas :} ajuster deux gaussiennes centrées sur trois potentiels publiés (microgel, dendrimère, polymère
+en étoile). \emph{Succès :} un tableau des rapports avec leurs erreurs, quels qu'ils soient. \emph{Arrêt :} si le résidu dépasse $10$~\% dans le
+domaine utile, dire que le modèle ne décrit pas ce système.
+\item \textbf{Formalisation en Lean.} \emph{Premier pas :} formaliser le dictionnaire \eqref{eq:dict} et l'encadrement du
+théorème~\ref{thm:trop}, dont les preuves à la main sont courtes. Le théorème d'empilement de sphères en dimension huit a été vérifié en Lean
+\cite{HBL26}, et il existe des bibliothèques de calcul numérique vérifié \cite{GAA26,LeanCert}. \emph{Succès :} les deux énoncés compilent sans
+\texttt{sorry}, avec les seuls axiomes standard, et une personne a relu les énoncés. \emph{Arrêt :} si la formule de Poisson pour un réseau quelconque
+demande plus d'un mois, la prendre comme hypothèse explicite. Les certificats par séparation et évaluation viendront plus tard.
+\item \textbf{Autres dimensions.} \emph{Premier pas :} $d=2$, qui sert de témoin : le réseau hexagonal est son propre dual à une rotation près, et c'est
+l'optimum classique pour une gaussienne (théorème connu, non relu ici) ; on n'attend donc aucune frustration parmi les réseaux. En $d=4$, le réseau max--min est $D_4$, lui
+aussi équivalent à son dual \cite{FO} ; $d=5$ est ouvert. \emph{Succès :} une preuve courte pour $d=2$, et le maximum de $\min(N(L),N(L^*))$ pour
+$d=5$. \emph{Arrêt :} pour $d=2$, sitôt la preuve faite ; pour $d=5$, si le volume de recherche dépasse celui de $d=3$ d'un facteur supérieur à $10^3$.
+\end{enumerate}
+
+\needspace{12\baselineskip}
 \section{Tableau des affirmations}
 {\small
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.54\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.21\linewidth}@{}}
@@ -278,6 +494,9 @@ CC $\to$ CFC par TC quand $s_2/s_1\to\infty$ & C, sur B et L & en partie connu\\
 Symétrie centrale du diagramme de phases & C & dualité \cite{TS08}\\
 Bande TC et aires, $s_2/s_1\ge11$ ; rien trouvé pour $\le10$ & X & en partie connu \cite{PSM09,PCF09}\\
 TC sous CFC, CC, m.c.c.\ en cinq points & B & --\\
+Positions et multiplicités des raies (tableau~\ref{tab:bragg}) & X ; formule de $c/a$ C & élémentaire\\
+Énergie de sélection à $\rho^*$, $u=1$ : au plus environ $4\times10^{-20}A_1$ sur la grille (tableau~\ref{tab:scale}) & X & --\\
+CC sous CFC à $0{,}9\rho^*$, au-dessus à $1{,}1\rho^*$, $s_2/s_1=3,6,10$, $u=1$ & X & --\\
 Stabilité des phonons (tout vecteur d'onde) et des déformations, $a=16$ & B+C & non trouvé\\
 Les configurations périodiques en amas sont au-dessus du m.c.c. & C+B & --\\
 m.c.c.\ sous CFC, CC et toute coexistence CFC/CC, $a\ge a_+$ & C+B & méthode connue \cite{TS08} ; comparaison non trouvée\\
@@ -291,6 +510,8 @@ rendu. Toutes les affirmations sauf les cinq dernières ne concernent que les r�
 \begin{itemize}
 \item Une particule par maille, sauf pour les comparaisons locales et finies de la section~\ref{sec:beyond}. Un état
 plus bas, non réseau ou non périodique, n'est pas exclu.
+\item Les énergies qui départagent les réseaux sont extrêmement petites à grand rapport des largeurs (tableau~\ref{tab:scale}). Un énoncé vrai
+du modèle n'est pas forcément observable.
 \item $T=0$ seulement. La stabilité locale à $T=0$ est nécessaire, pas suffisante, pour un cristal à $T>0$.
 \item Les théorèmes valent pour $u=1$ ou à la limite $s_2/s_1\to\infty$. À rapport fini et $u\ne1$, le diagramme de
 phases est numérique.
@@ -300,8 +521,9 @@ sur \eqref{eq:v} ; rien n'est affirmé sur les microgels, micelles, polymères e
 vérificateurs ; par exemple, le certificat de localisation derrière le théorème~\ref{thm:pareto} n'a été redémontré par
 son vérificateur que sur un échantillon de $4$~\%.
 \item La recherche bibliographique a été faite par un agent IA et n'a pas été refaite par un second (une session
-rapporteuse n'a contrôlé que les données bibliographiques de plusieurs références). MathSciNet et
-Google Scholar n'ont pas été utilisés, aucune recherche des citations ultérieures n'a été faite, et \cite{CS94}, le
+rapporteuse n'a contrôlé que les données bibliographiques de plusieurs références). Les sources des sections~\ref{sec:phys} à~\ref{sec:dir} viennent
+d'une session de recherche supplémentaire, qui les a lues en partie, ou n'en a lu que le résumé quand la liste le dit ; « nous n'avons trouvé aucun » ne signifie rien de plus. MathSciNet et
+Google Scholar n'ont pas été utilisés, aucune recherche systématique des citations ultérieures n'a été faite, et \cite{CS94}, le
 travail de Bergé et Martinet sur les réseaux dual-extrêmes \cite{BM89} et le livre de Martinet n'ont pas été consultés.
 Avant toute revendication de priorité, une personne devrait les vérifier.
 \end{itemize}
@@ -309,7 +531,8 @@ Avant toute revendication de priorité, une personne devrait les vérifier.
 \section*{Déclaration d'assistance par IA}
 Le programme de recherche a été mené par des agents IA (Claude, d'Anthropic, via Claude Code) sous la direction de
 l'auteur : préenregistrements, code, preuves, calculs, vérifications, recherche bibliographique, figure et texte de cet
-article. Le texte a ensuite été relu par une session d'agent IA supplémentaire, dans le rôle de rapporteur. Les
+article. La première version du texte a ensuite été relue par une session d'agent IA supplémentaire, dans le rôle de
+rapporteur ; le résumé a été réécrit et les sections~\ref{sec:phys} à~\ref{sec:dir} ont été ajoutées après cette relecture. Les
 « vérificateurs indépendants » sont des sessions d'IA distinctes, qui peuvent partager des angles morts
 avec les producteurs. Ce ne sont pas des rapporteurs humains. Les niveaux attendent une relecture humaine. Des erreurs
 sont possibles et les corrections sont bienvenues.
@@ -318,7 +541,8 @@ sont possibles et les corrections sont bienvenues.
 Code, préenregistrements, journaux, résultats et rapports de vérification :
 \url{https://github.com/xaviercallens/SocrateAI-Scientific-FrustratedMatter}
 (dossiers \path{experiments/P0_bridge}, \path{P1_phase_diagram}, \path{P2_nonlattice}, \path{P5_duality}).
-Théorèmes importés : \cite{FO}. La figure~\ref{fig:pd} est tracée par \path{paper/fig_phase_diagram.py} à partir de
+Théorèmes importés : \cite{FO}. Tableaux~\ref{tab:bragg} et~\ref{tab:scale} : \path{tools/bct_diffraction.py} et
+\path{tools/energy_scale.py}. La figure~\ref{fig:pd} est tracée par \path{paper/fig_phase_diagram.py} à partir de
 \path{experiments/P1_phase_diagram/runs/boundaries.csv}.
 
 \begin{thebibliography}{99}\small
@@ -340,7 +564,7 @@ Commun.\ 1 (2007) 257--260, {\NoAutoSpacing arXiv:math/0701080}.
 \bibitem{CSch} S.~Cooper, P.~Schwerdtfeger, A minimum property for cuboidal lattice sums, SIGMA 21 (2025) 019,
 {\NoAutoSpacing arXiv:2501.05746}.
 \bibitem{Hohn} G.~Höhn, The conformal packing problem, {\NoAutoSpacing arXiv:1909.05745}.
-\bibitem{BM89} A.-M.~Bergé, J.~Martinet, J.\ Number Theory 32 (1989) 14--42 (non consulté).
+\bibitem{BM89} A.-M.~Bergé, J.~Martinet, Sur un problème de dualité lié aux sphères en géométrie des nombres, J.\ Number Theory 32 (1989) 14--42 (non consulté).
 \bibitem{LW26} S.~Luo, J.~Wei, On Sarnak--Strömbergsson conjecture, {\NoAutoSpacing arXiv:2609.17356} (2026, prépublication).
 \bibitem{LW26b} S.~Luo, J.~Wei, On minima of 3D Lennard-Jones lattice energy and FCC--tetragonal--simple hexagonal
 phase transitions, {\NoAutoSpacing arXiv:2611.19696} (2026, prépublication ; résumé et extraits lus).
@@ -350,6 +574,62 @@ fluids, Soft Matter 5 (2009) 2795, {\NoAutoSpacing arXiv:0905.1224}.
 (2009) 044514, {\NoAutoSpacing arXiv:0811.2227}.
 \bibitem{WLL99} M.~Watzlawek, C.~N.~Likos, H.~Löwen, Phase diagram of star polymer solutions, Phys.\ Rev.\ Lett.\ 82
 (1999) 5289, {\NoAutoSpacing arXiv:cond-mat/9905206}.
-\bibitem{GLKL04} Gottwald, Likos, Kahl, Löwen, Phys.\ Rev.\ Lett.\ 92 (2004) 068301 (résumé lu).
+\bibitem{GLKL04} D.~Gottwald, C.~N.~Likos, G.~Kahl, H.~Löwen, Phase behavior of ionic microgels, Phys.\ Rev.\ Lett.\ 92 (2004) 068301 (résumé lu).
+\bibitem{LLWL01} C.~N.~Likos, A.~Lang, M.~Watzlawek, H.~Löwen, Criterion for determining clustering versus reentrant
+melting behavior for bounded interaction potentials, Phys.\ Rev.\ E 63 (2001) 031206, {\NoAutoSpacing arXiv:cond-mat/0007089}.
+\bibitem{PSG05} S.~Prestipino, F.~Saija, P.~V.~Giaquinta, Phase diagram of softly repulsive systems: the Gaussian and
+inverse-power-law potentials, J.\ Chem.\ Phys.\ 123 (2005) 144110, {\NoAutoSpacing arXiv:cond-mat/0510496}.
+\bibitem{MGHS93} G.~A.~McConnell, A.~P.~Gast, J.~S.~Huang, S.~D.~Smith, Disorder-order transitions in soft sphere polymer
+micelles, Phys.\ Rev.\ Lett.\ 71 (1993) 2102 (résumé lu).
+\bibitem{HLP22} M.~Hildebrandt et al., SAXS investigation of core-shell microgels with high scattering contrast cores:
+access to structure factor and volume fraction, Macromolecules 55 (2022) 2959, {\NoAutoSpacing arXiv:2206.01497}.
+\bibitem{BGO18} M.~J.~Bergman et al., A new look at effective interactions between microgel particles, Nat.\ Commun.\ 9
+(2018) 5039, {\NoAutoSpacing arXiv:1902.03784}.
+\bibitem{MDM14} T.~Mandal, C.~Dasgupta, P.~K.~Maiti, Nature of the effective interaction between dendrimers, J.\ Chem.\
+Phys.\ 141 (2014) 144901, {\NoAutoSpacing arXiv:1411.4443}.
+\bibitem{BLHM01} P.~G.~Bolhuis, A.~A.~Louis, J.-P.~Hansen, E.~J.~Meijer, Accurate effective pair potentials for polymer
+solutions, J.\ Chem.\ Phys.\ 114 (2001) 4296, {\NoAutoSpacing arXiv:cond-mat/0009093}.
+\bibitem{PRR20} D.~Parisi et al., Static and dynamic properties of block-copolymer based grafted nanoparticles across the
+non-ergodicity transition, Phys.\ Fluids 32 (2020) 127101, {\NoAutoSpacing arXiv:2011.06373}.
+\bibitem{HNP10} N.~Henkel, R.~Nath, T.~Pohl, Three-dimensional roton excitations and supersolid formation in
+Rydberg-excited Bose-Einstein condensates, Phys.\ Rev.\ Lett.\ 104 (2010) 195302, {\NoAutoSpacing arXiv:1001.3250}.
+\bibitem{WBK25} P.~Weckesser et al., Realization of a Rydberg-dressed extended Bose-Hubbard model, Science 390 (2025) 849,
+{\NoAutoSpacing arXiv:2405.20128}.
+\bibitem{VSW13} C.~N.~Varney, K.~A.~H.~Sellin, Q.-Z.~Wang, H.~Fangohr, E.~Babaev, Hierarchical structure formation in
+layered superconducting systems with multi-scale inter-vortex interactions, {\NoAutoSpacing J.\ Phys.: Condens.}\ Matter 25 (2013) 415702,
+{\NoAutoSpacing arXiv:1212.1130}.
+\bibitem{SCV25} H.~Seyforth et al., The underappreciated role of nonspecific interactions in the crystallization of
+DNA-coated colloids, Soft Matter 21 (2025) 2654, {\NoAutoSpacing arXiv:2501.02220}.
+\bibitem{NMB13} S.~Nöjd, P.~S.~Mohanty, P.~Bagheri, A.~Yethiraj, P.~Schurtenberger, Electric field driven self-assembly
+of ionic microgels, Soft Matter 9 (2013) 9199 (résumé lu).
+\bibitem{LQX21} Z.~Li, C.~Qian, W.~Xu, C.~Zhu, Y.~Yin, Coupling morphological and magnetic anisotropy for assembling
+tetragonal colloidal crystals, Sci.\ Adv.\ 7 (2021) eabh1289 (résumé lu).
+\bibitem{PSMG14} S.~Prestipino, C.~Speranza, G.~Malescio, P.~V.~Giaquinta, Twofold reentrant melting in a double-Gaussian
+fluid, J.\ Chem.\ Phys.\ 140 (2014) 084906, {\NoAutoSpacing arXiv:1403.0725}.
+\bibitem{Hales17} T.~Hales et al., A formal proof of the Kepler conjecture, Forum Math.\ Pi 5 (2017) e2, {\NoAutoSpacing arXiv:1501.02155}.
+\bibitem{Tor09} S.~Torquato, Inverse optimization techniques for targeted self-assembly, Soft Matter 5 (2009) 1157,
+{\NoAutoSpacing arXiv:0811.0040}.
+\bibitem{CK09} H.~Cohn, A.~Kumar, Algorithmic design of self-assembling structures, Proc.\ Natl.\ Acad.\ Sci.\ USA 106
+(2009) 9570, {\NoAutoSpacing arXiv:0906.3550} (résumé lu).
+\bibitem{JET13} A.~Jain, J.~R.~Errington, T.~M.~Truskett, Inverse design of simple pairwise interactions with
+low-coordinated 3D lattice ground states, Soft Matter 9 (2013) 3866, {\NoAutoSpacing arXiv:1303.1049}.
+\bibitem{AADG18} C.~S.~Adorf, J.~Antonaglia, J.~Dshemuchadse, S.~C.~Glotzer, Inverse design of simple pair potentials for
+the self-assembly of complex structures, J.\ Chem.\ Phys.\ 149 (2018) 204102, {\NoAutoSpacing arXiv:1711.04153} (résumé lu).
+\bibitem{KAH05} H.~R.~Künsch, E.~Agrell, F.~A.~Hamprecht, Optimal lattices for sampling, IEEE Trans.\ Inf.\ Theory 51
+(2005) 634--647.
+\bibitem{AC18} E.~Agrell, B.~Csébfalvi, Multidimensional sampling of isotropically bandlimited signals, IEEE Signal
+Process.\ Lett.\ 25 (2018) 383--387, {\NoAutoSpacing arXiv:1703.00471}.
+\bibitem{BS83} E.~S.~Barnes, N.~J.~A.~Sloane, The optimal lattice quantizer in three dimensions, SIAM J.\ Algebr.\
+Discrete Methods 4 (1983) 30--41 (résumé lu).
+\bibitem{AA23} E.~Agrell, B.~Allen, On the best lattice quantizers, IEEE Trans.\ Inf.\ Theory 69 (2023) 7650--7658,
+{\NoAutoSpacing arXiv:2202.09605}.
+\bibitem{OSB16} F.~Oggier, P.~Solé, J.-C.~Belfiore, Lattice codes for the wiretap Gaussian channel: construction and
+analysis, IEEE Trans.\ Inf.\ Theory 62 (2016) 5690--5708, {\NoAutoSpacing arXiv:1103.4086}.
+\bibitem{HBL26} S.~Hariharan et al., Progress in formalizing sphere packing in dimension 8, {\NoAutoSpacing arXiv:2604.23468} (2026,
+prépublication).
+\bibitem{GAA26} R.~J.~George, W.~Adkisson, A.~Anandkumar, FloatLib: verified floating-point arithmetic and numerical
+computation in Lean, {\NoAutoSpacing arXiv:2609.19352} (2026, prépublication ; résumé lu).
+\bibitem{LeanCert} LeanCert, bibliothèque Lean 4 d'arithmétique d'intervalles certifiée,
+\url{https://github.com/alerad/leancert} (description lue).
 \end{thebibliography}
 \end{document}
