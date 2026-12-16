@@ -16,7 +16,7 @@
 \title{\textbf{Frustrated matter}\\[0.3em]
 \large Zero-temperature lattice ground states of particles repelling through two Gaussians}
 \author{Xavier Callens\\ \small SocrateAI Lab}
-\date{16 December 2026 --- preprint, not peer reviewed}
+\date{16 December 2026, revised 17 December 2026 --- preprint, not peer reviewed}
 
 \begin{document}
 \maketitle
@@ -258,9 +258,9 @@ published example of this comparison, which is not a proof of novelty.
 \section{Physical implications and tests}\label{sec:phys}
 This section asks what the results would mean for a system that really had the interaction \eqref{eq:v}, and how they
 could be proved wrong. It describes a model, not a material. Its new numbers are \tier{X}; they come from
-\path{tools/bct_diffraction.py} and \path{tools/energy_scale.py}, were not preregistered and were not checked by a
-verifier session. A separate literature session had computed the peak positions of Table~\ref{tab:bragg} and the energies
-of Table~\ref{tab:scale} with its own script, with the same values.
+\path{tools/bct_diffraction.py} and \path{tools/energy_scale.py}, were not preregistered and did not go
+through the verification procedure of the other studies. A referee session recomputed them with its own code
+(\path{paper/referee_check_2026-12-17.py}), with the same values; this is still floating point.
 
 \subsection{What the model predicts}
 \begin{itemize}
@@ -270,7 +270,9 @@ This does not need a ratio above $a_c$: at $s_2/s_1=3$, $6$, $10$ the passage is
 \tier{X}.
 \item \emph{Re-entrance (heuristic).} Far below $\rho^*$ only the corona matters, far above only the core, and each alone
 gives FCC then BCC with increasing density. Together with the reversed passage at $\rho^*$, the expected sequence of
-lattices is FCC, BCC, (BCT), FCC, BCC. We have not studied the outer parts of this sequence.
+lattices is FCC, BCC, (BCT), FCC, BCC. Each Gaussian alone changes from FCC to BCC at density $(\pi s^2)^{-3/2}$ \cite{PSG05},
+so for $u=1$ the outer transitions are expected near $(s_1/s_2)^{3/2}\rho^*$ and $(s_2/s_1)^{3/2}\rho^*$. A coarse scan of the Bain
+path at ratios $3$ and $16$ agrees \tier{X}; other lattices were not tried there.
 \item \emph{The tetragonal phase has a continuously variable shape but discontinuous edges.} Inside the strip $c/a$ varies
 with density; at both edges it jumps \tier{X}.
 \item \emph{No cluster crystal is expected.} Both Gaussians have positive Fourier transforms, so the mean-field criterion
@@ -338,7 +340,8 @@ $s_2/s_1$ & $A_2/A_1$ & $\rho^{-1/3}/s_1$ & $\rho^{-1/3}/s_2$ & $\rho/\rho^*$ wi
 \end{table}
 
 \textbf{This is the main obstacle, and it is severe.} Over a grid of width ratios from $10.75$ to $12.745$ the gain is at
-most $4.0\times10^{-20}A_1$ per particle, near $s_2/s_1=11.0$ \tier{X}; it is smaller at the larger ratios computed. Even for $A_1=10^4k_BT$ this is $4\times10^{-16}k_BT$. For
+most $4.0\times10^{-20}A_1$ per particle, near $s_2/s_1=11.0$ \tier{X}; beyond the grid it is smaller, because it is less than $w(\mathrm{BCC})$, which decreases with the ratio and is already
+$2.2\times10^{-20}A_1$ at $12.5$. Even for $A_1=10^4k_BT$ this is $4\times10^{-16}k_BT$. For
 $A_1=1$~eV it corresponds to a temperature of about $5\times10^{-16}$~K. At $T>0$ phases are ranked by free energy: an
 entropy difference of only $10^{-3}k_B$ per particle in favour of a cubic phase would outweigh the gain above about
 $5\times10^{-13}$~K \tier{C, estimate}. We therefore see no way for a thermal system to show the selection of \mcc\ at the
@@ -347,15 +350,17 @@ smallness comes from asking for a wide ratio: neighbours sit more than six core 
 
 The reversed order BCC $\to$ FCC survives at small ratios, where energies are larger: at $s_2/s_1=3$, $u=1$ ($A_2/A_1=0.19$), the lower of
 FCC and BCC is BCC at $0.9\rho^*$ and FCC at $1.1\rho^*$, by $1.5\times10^{-5}A_1$ per particle each time; at ratio $6$ the difference is about
-$1.5\times10^{-9}A_1$ \tier{X, lattices, $T=0$}. If any part of this article can be tested, it is this one. For comparison, the one-Gaussian model has
-a highest melting temperature of $0.0087$ in units of its amplitude, at a higher density relative to its width
-\cite{PSG05}; whether the two-Gaussian crystal at ratio $3$ exists at a useful temperature is not known.
+$1.5\times10^{-9}A_1$ \tier{X, lattices, $T=0$}. Hexagonal close packing, which is not a lattice, lies above the lower of the two in
+these cases, but at ratio $3$ and $1.1\rho^*$ only by $4\times10^{-6}A_1$ \tier{X}; other structures were not tried. If any part of
+this article can be tested, it is this one. For comparison, the one-Gaussian model has
+a highest melting temperature of $0.0087$ in units of its amplitude, at $\rho s^3\approx0.24$
+\cite{PSG05}; here, at $\rho^*$ and ratio $3$, $\rho s_1^3\approx0.035$ and $\rho s_2^3\approx0.93$, so that value cannot be carried over. Whether the two-Gaussian crystal at ratio $3$ exists at a useful temperature is not known.
 
 \subsection{A simulation protocol that could refute the claims}
 \begin{enumerate}
 \item \emph{Use the right sum.} Sum the core over $L$ and the corona over $L^*$, and drop the constant, as in
 \eqref{eq:dict}. Direct summation of \eqref{eq:v} fails in double precision: at $s_2/s_1=11$ our run returned
-an energy per particle of BCC minus that of \mcc\ equal to $-1\times10^{-16}A_1$, pure rounding error with the wrong sign, instead of
+an energy per particle of BCC minus that of \mcc\ equal to $-1\times10^{-16}A_1$, pure rounding error with the wrong sign (the referee's run, with another summation order, returned $0$), instead of
 $+4.0\times10^{-20}A_1$, which a direct sum in $50$-digit arithmetic confirms \tier{X}. First reproduce $w$ and the gain of Table~\ref{tab:scale}.
 \item \emph{Ground state among lattices.} Minimise $w$ over all unit-volume lattices at $u=1$, $\rho=\rho^*$. A lattice below
 \mcc\ for some $a>a_c$ refutes Theorem~\ref{thm:gs}. \mcc\ below both FCC and BCC at $a=10$ refutes its converse part.
@@ -363,7 +368,7 @@ $+4.0\times10^{-20}A_1$, which a direct sum in $50$-digit arithmetic confirms \t
 opposite order would refute the numerical diagram, and the limit theorem if it persisted as $s_2/s_1$ grows.
 \item \emph{More particles per cell.} Minimise over periodic configurations with $2$ to $12$ particles per cell, shape free. A
 lower energy refutes no theorem, but it shows that \mcc\ is not the ground state and ends its physical interpretation at that point.
-\item \emph{Temperature.} Nothing is claimed at $T>0$. A useful test is at ratio $3$: free energies of FCC, BCC and the
+\item \emph{Temperature.} Nothing is claimed at $T>0$. A useful test is at ratio $3$: free energies of FCC, BCC, hexagonal close packing and the
 fluid on both sides of $\rho^*$, with the methods of \cite{PSG05}. If no temperature is found where
 BCC is stable at a lower density than FCC, the reversed order has no thermal counterpart there.
 \item \emph{Identification.} Use Table~\ref{tab:bragg}, and require the rings at $1.082$ \emph{and} $1.287$.
@@ -373,8 +378,8 @@ BCC is stable at a lower density than FCC, the reversed order has no thermal cou
 \textbf{Far.} We found no measured or fitted effective pair potential close to two centred repulsive Gaussians with a width ratio
 near $10.74$, and none obeying the amplitude rule. What we found:
 \begin{itemize}
-\item Microgels: a fit with several Hertzian shells has an inner range equal to $0.7$ of the outer one, a ratio of $1.43$
-\cite{BGO18}.
+\item Microgels: a fit with several Hertzian shells has an inner range between $0.7$ and $0.83$ of the outer one, depending on
+temperature: a ratio of at most $1.43$ \cite{BGO18}.
 \item Dendrimers: fits with a second Gaussian exist, but that Gaussian is off-centre, and for the simulated data of
 \cite{MDM14} another form fits better.
 \item Polymer coils: a Gaussian, or a sum of Gaussians, is not accurate enough for structure and thermodynamics
@@ -396,7 +401,7 @@ microgels, stars or micelles. Finally, the ``double-Gaussian'' fluids of \cite{P
 are a different model.
 
 \section{Where this could be used}\label{sec:use}
-These are possible uses, none of them demonstrated. They do not depend on the size of the energies in units of $k_BT$.
+These are possible uses, none of them demonstrated. Except for inverse design, they do not depend on the size of the energies in units of $k_BT$.
 \begin{itemize}
 \item \textbf{Test cases for lattice and crystal-structure search codes} (our proposal; we know of no code that uses them).
 At $u=1$, $\rho=\rho^*$ the answer for $a>a_c$ is \mcc, with a proof at the stated tiers. For $1/a_c<a<a_c$, FCC and BCC tie exactly
@@ -408,9 +413,9 @@ kind have been checked formally, the Kepler conjecture being the model \cite{Hal
 \cite{Tor09,CK09,JET13,AADG18}, including convex repulsive ones for diamond and simple cubic lattices \cite{JET13}. Our result gives a target (BCT with $c/a$
 between $1$ and $\sqrt2$) and a mechanism (two repulsive scales preferring dual lattices). It also gives a warning: the mechanism is proved only at a
 ratio where the energies are negligible. A practical design would need a much smaller ratio and probably a third term.
-\item \textbf{Sampling of random fields.} For sampling a three-dimensional field, FCC is optimal at low rate and BCC at high rate, with a
-relative efficiency of $1.09$ \cite{KAH05}; the general bound is exact at sufficiently high and low rates \cite{AC18}, so intermediate
-rates are the place to look. That a BCT lattice wins there is a hypothesis, and with an efficiency ratio of $1.09$ between the
+\item \textbf{Sampling of random fields.} For sampling a three-dimensional field, FCC is optimal in the limit of low rate and BCC in the limit of high rate, and the
+relative efficiency of the two is only $1.09$ \cite{KAH05}. For isotropically bandlimited fields a lower bound on the error is
+exact for every lattice at sufficiently high and low rates \cite{AC18}, so intermediate rates are the place to look. That a BCT lattice wins there is a hypothesis, and with an efficiency ratio of $1.09$ between the
 extremes the gain to expect is small.
 \item \textbf{Quantisers.} BCC has the smallest mean squared error of all three-dimensional lattice quantisers \cite{BS83}. \mcc\ is optimal
 only among \emph{isodual} lattices \cite{CS07}. It should not replace BCC; it is relevant only where a lattice and its dual
@@ -425,13 +430,15 @@ Ranked by what they would decide for the cost. Each has a first step, a success 
 \item \textbf{Is there a usable energy?} \emph{First step:} certify Table~\ref{tab:scale} in ball arithmetic, then maximise the
 gap between the best BCT lattice and the best cubic one over $\rho$ and $A_2/A_1$ for ratios $11$ to $40$; then other
 completely monotone two-scale potentials. \emph{Success:} a BCT lattice ground state with a gain above $10^{-4}A_1$.
-\emph{Stop:} if every family stays below $10^{-8}A_1$, conclude that the tetragonal phase is of mathematical interest only.
-\item \textbf{Finite temperature, at small ratio.} \emph{First step:} phonon stability and quasi-harmonic free energies of FCC and
-BCC at ratio $3$, $u=1$, $\rho/\rho^*=0.9$ and $1.1$, after reproducing the one-Gaussian results of \cite{PSG05}. \emph{Success:} a temperature
-interval, with error bars, where BCC is stable at a lower density than FCC. \emph{Stop:} if both crystals melt below
+\emph{Stop:} if every family stays below $10^{-8}A_1$, conclude that the tetragonal phase is of mathematical interest only; in
+between, report the best value and stop there.
+\item \textbf{Finite temperature, at small ratio.} \emph{First step:} phonon stability and quasi-harmonic free energies of FCC,
+BCC and hexagonal close packing at ratio $3$, $u=1$, $\rho/\rho^*=0.9$ and $1.1$, after reproducing the one-Gaussian results of \cite{PSG05}. \emph{Success:} a temperature
+interval, with error bars, where BCC is stable at a lower density than FCC. \emph{Stop:} if the crystals melt below
 $10^{-6}A_1$; and no molecular dynamics above $a_c$ if entropy overrides the gain below $10^{-15}A_1$.
 \item \textbf{More particles per cell} (conjecture C8). \emph{First step:} basin hopping with $2$ to $12$ particles per cell, using
-the sum of \eqref{eq:dict}, and a test that it finds planted minima. \emph{Success:} a certified lower
+the sum of \eqref{eq:dict}, and a test that it finds planted minima; the earlier
+floating-point search covered $2$ to $8$ particles and was weak from $5$ on. \emph{Success:} a certified lower
 configuration, or a null result with measured sensitivity. \emph{Stop:} $10^4$ starts per cell size, or the first certified lower configuration.
 \item \textbf{General amplitude} $u\ne1$ (conjecture C4). \emph{First step:} extend the certificate behind
 Theorem~\ref{thm:gs} at $a=16$ from $u=1$ to $|\log_{10}u|\le0.1$. \emph{Success:} a proof that the lattice ground state stays on the Bain path on
@@ -449,7 +456,7 @@ reviewed the statements. \emph{Stop:} if Poisson summation for general lattices 
 certificates come later.
 \item \textbf{Other dimensions.} \emph{First step:} $d=2$, a control: the hexagonal lattice is its own dual up to rotation and is the classical
 optimum for one Gaussian (known theorem, not re-read here), so no frustration is expected among lattices. In $d=4$ the max--min lattice is $D_4$, again equivalent to its dual
-\cite{FO}; $d=5$ is open. \emph{Success:} a short proof for $d=2$, and the maximum of $\min(N(L),N(L^*))$ for $d=5$. \emph{Stop:} $d=2$ right after the proof;
+\tier{C+L} \cite{FO}; $d=5$ is open, with a maximum between $7/5$ and $\sqrt2$ \cite{FO}. \emph{Success:} a short proof for $d=2$, and the maximum of $\min(N(L),N(L^*))$ for $d=5$. \emph{Stop:} $d=2$ right after the proof;
 $d=5$ if the search volume exceeds that of $d=3$ by more than $10^3$.
 \end{enumerate}
 
@@ -493,7 +500,8 @@ diagram is numerical.
 \item The hand proofs are not formalised. The imported theorems carry the verifiers' notes; for example the
 localisation certificate behind Theorem~\ref{thm:pareto} was re-proved by its verifier on a $4\%$ sample only.
 \item The literature search was done by an AI agent and not repeated by a second one (a referee session checked the
-bibliographic data of several references only). The sources of Sections~\ref{sec:phys} to~\ref{sec:dir} come from one further
+bibliographic data of several references only). A second referee session compared the bibliographic data of most references with
+the arXiv and Crossref records, and opened about fifteen papers at the passages used here. The sources of Sections~\ref{sec:phys} to~\ref{sec:dir} come from one further
 search session, which read them in part, or only the abstract where the list says so; ``we found no'' means no more than that. MathSciNet and Google Scholar were
 not used, no systematic forward-citation search was made, and \cite{CS94}, the Berg\'e--Martinet work on dual-extreme lattices
 \cite{BM89} and Martinet's book were not accessed. Before any priority claim these should be checked by a person.
@@ -503,7 +511,8 @@ not used, no systematic forward-citation search was made, and \cite{CS94}, the B
 The research programme was carried out by AI agents (Claude, Anthropic, run through Claude Code) under the direction of
 the author: preregistrations, code, proofs, computations, verification, literature search, figure and the text of this
 article. The first version of the text was then checked by one more AI agent session acting as referee; the abstract was
-rewritten and Sections~\ref{sec:phys} to~\ref{sec:dir} were added after that check. The ``independent verifiers'' are
+rewritten and Sections~\ref{sec:phys} to~\ref{sec:dir} were added after that check, then read, recomputed and corrected by a second
+referee session, also an AI agent. The ``independent verifiers'' are
 separate AI sessions, which may share blind spots with the producers. They
 are not human referees. The tiers await human review. Errors are possible and corrections are welcome.
 
@@ -512,7 +521,7 @@ Code, preregistrations, logs, results and verification reports:
 \url{https://github.com/xaviercallens/SocrateAI-Scientific-FrustratedMatter}
 (\texttt{experiments/P0\_bridge}, \texttt{P1\_phase\_diagram}, \texttt{P2\_nonlattice}, \texttt{P5\_duality}).
 Imported theorems: \cite{FO}. Tables~\ref{tab:bragg} and~\ref{tab:scale}: \path{tools/bct_diffraction.py} and
-\path{tools/energy_scale.py}. Figure~\ref{fig:pd} is drawn by \texttt{paper/fig\_phase\_diagram.py} from
+\path{tools/energy_scale.py}, recomputed in \path{paper/referee_check_2026-12-17.py}. Figure~\ref{fig:pd} is drawn by \texttt{paper/fig\_phase\_diagram.py} from
 \texttt{experiments/P1\_phase\_diagram/runs/boundaries.csv}.
 
 \begin{thebibliography}{99}\small
@@ -521,12 +530,12 @@ doi:10.5281/zenodo.25276092 (all versions: 10.5281/zenodo.25205382). Not peer re
 \bibitem{TS08} S.~Torquato, F.~H.~Stillinger, New duality relations for classical ground states, Phys.\ Rev.\ Lett.\
 100 (2008) 020602, arXiv:0710.5315.
 \bibitem{TZS11} S.~Torquato, C.~E.~Zachary, F.~H.~Stillinger, Duality relations for the classical ground states of
-soft-matter systems, Soft Matter (2011), arXiv:1009.1601.
+soft-matter systems, Soft Matter 7 (2011) 3780, arXiv:1009.1601.
 \bibitem{CKS09} H.~Cohn, A.~Kumar, A.~Sch\"urmann, Phys.\ Rev.\ E 80 (2009) 061116, arXiv:0911.2169.
 \bibitem{CK08} H.~Cohn, A.~Kumar, Counterintuitive ground states in soft-core models, Phys.\ Rev.\ E 78 (2008)
 061113, arXiv:0811.1236.
 \bibitem{BP18} L.~B\'etermin, M.~Petrache, Dimension reduction techniques for the minimization of theta functions on
-lattices, arXiv:1607.08716.
+lattices, J.\ Math.\ Phys.\ 58 (2017) 071902, arXiv:1607.08716.
 \bibitem{CS94} J.~H.~Conway, N.~J.~A.~Sloane, On lattices equivalent to their duals, J.\ Number Theory 48 (1994)
 373--382 (not accessed; cited after \cite{CS07,CSch}).
 \bibitem{CS07} J.~H.~Conway, N.~J.~A.~Sloane, The optimal isodual lattice quantizer in three dimensions, Adv.\ Math.\

@@ -34,13 +34,14 @@ All results below are among lattices of density one at zero temperature, and eac
 verifier. Proof tiers are given in FOUNDATIONS.md.
 
 - **The ground state above the scale threshold.** For the self-dual two-scale Gaussian, m.c.c. is the unique lattice
-  ground state for every scale parameter a > a_c = 10.7445…; below a_c, FCC/BCC win. The transition is sharp.
+  ground state for every scale parameter a > a_c = 10.7445…; for 1/a_c < a < a_c it is not, because FCC or BCC is strictly lower. That FCC or BCC is
+  the best of all lattices there is not proved.
 - **The max-min theorem.** Among all lattices, m.c.c. maximises min(N(L), N(L\*)), the smaller of the minimal norms of
   the lattice and of its dual. The maximum is a strict cone.
 - **The Pareto front.** The best trade-offs between the two objectives are exactly the body-centred tetragonal lattices
   of the Bain arc, from BCC to FCC.
-- **The transitions.** Along the Bain path, every transition of the path ground state is first order, and there is no
-  tricritical point.
+- **The transitions.** Along the Bain path, for a >= 1, the path ground state never detaches continuously from FCC or BCC,
+  and there is no tricritical point.
 
 ## The bridge to real potentials
 
