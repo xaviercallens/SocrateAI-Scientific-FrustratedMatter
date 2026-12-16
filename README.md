@@ -73,7 +73,7 @@ Its lattice ground state at that density is m.c.c., neither FCC nor BCC.
 ## Related
 
 - Mathematics: [SocrateAI-Scientific-FrustratedOptimality](https://github.com/xaviercallens/SocrateAI-Scientific-FrustratedOptimality),
-  v3.5.0, DOI [10.5281/zenodo.25251979](https://doi.org/10.5281/zenodo.25251979).
+  v3.5.0, DOI [10.5281/zenodo.25276092](https://doi.org/10.5281/zenodo.25276092).
 - Corrections and discussion: GitHub issues are welcome.
 
 License: MIT.
