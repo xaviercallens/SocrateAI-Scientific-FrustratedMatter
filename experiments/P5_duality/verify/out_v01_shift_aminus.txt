@@ -1,0 +1,18 @@
+PASS poisson: max |theta_G(s) - s^-3/2 theta_G^-1(1/s)| <= [8.03e-54 +/- 2.20e-57]
+PASS FCC*=BCC: |theta_FCC* - theta_BCC| <= [2.21e-133 +/- 1.66e-136]
+PASS mcc isodual: |theta_mcc* - theta_mcc| <= [7.80e-134 +/- 3.90e-137]
+PASS m_mcc'(1) = -m_mcc(1)/2: |m_mcc'(1) + m_mcc(1)/2| <= [6.35e-141 +/- 1.97e-144]
+PASS direct energy FCC: E_direct = [0.9843750000000000000000001 +/- 1.44e-26], E_formula = [0.9843750000000000000000001 +/- 1.44e-26]
+PASS direct energy mcc: E_direct = [0.9843750000000000000000001 +/- 2.88e-26], E_formula = [0.9843750000000000000000001 +/- 2.88e-26]
+a=16: m_FCC(1) = [8.5669713648808339075e-26 +/- 4.50e-46]  m_BCC(1) = [8.5669713648808339075e-26 +/- 4.50e-46]  m_mcc(1) = [7.1278629712259146129e-26 +/- 7.58e-47]
+a=16: D = [1.4391083936549192946e-26 +/- 3.75e-46]  (producer / F12-H3: 1.4391083936549192946e-26)
+PASS a16 control: D matches T7 to 20 digits and m_FCC(1) = m_BCC(1)
+PASS a_c bracket: D(a_c_lo) = [-2.9891e-59 +/- 4.86e-64], D(a_c_hi) = [3.4200e-59 +/- 4.04e-64]
+J1: D' in [8.01136476e-19 +/- 4.16e-28]  b^2 <= [3.94296081267e-31 +/- 2.40e-44]  max beta^2 <= [3.94296081267e-31 +/- 4.17e-43]
+J2: D' in [8.0e-19 +/- 2.07e-21]  max beta^2 <= [3.94302055573e-31 +/- 3.88e-43]
+PASS margin at a_plus: lower bounds [9.8467e-41 +/- 1.39e-46] (mcc form at a_plus), [9.8574e-41 +/- 5.10e-47] (FB form at a_plus^FB), [6.1463e-32 +/- 3.90e-37] (rest of J2)
+FAIL chord window: g(a_minus) = [6.8441309e-39 +/- 2.28e-47] (producer -1.1672338e-39), g' on [a_c_lo, a_minus] in [8.0113648e-19 +/- 3.74e-27]
+exact Maxwell threshold [X]: a_TS = a_c_hi + [1.23042731456973e-13 +/- 4.68e-28] ; quadratic coefficients c2_F = [1.00000000000001 +/- 4.16e-16], c2_B = [1.00000000000001 +/- 1.68e-15]
+FAIL a_TS in bracket: a_minus = a_c_hi + [1.230427400e-13 +/- 1e-27] < a_TS < a_plus^FB = a_c_hi + [1.23042854637100e-13 +/- 1.43e-28] ; a_TS - a_minus = [-8.543e-21 +/- 2.76e-26], a_plus^FB - a_TS = [1.232e-19 +/- 1.99e-23]
+fault = shift_aminus ; checks failed: ['chord window', 'a_TS in bracket']
+time 62.8 s

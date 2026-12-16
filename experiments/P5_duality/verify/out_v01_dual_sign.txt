@@ -1,0 +1,18 @@
+PASS poisson: max |theta_G(s) - s^-3/2 theta_G^-1(1/s)| <= [8.03e-54 +/- 2.20e-57]
+PASS FCC*=BCC: |theta_FCC* - theta_BCC| <= [2.21e-133 +/- 1.66e-136]
+PASS mcc isodual: |theta_mcc* - theta_mcc| <= [7.80e-134 +/- 3.90e-137]
+FAIL m_mcc'(1) = -m_mcc(1)/2: |m_mcc'(1) + m_mcc(1)/2| <= [2.85e-24 +/- 2.38e-27]
+FAIL direct energy FCC: E_direct = [0.9843750000000000000000001 +/- 1.44e-26], E_formula = [0.9843749999999999999999999 +/- 2.19e-26]
+FAIL direct energy mcc: E_direct = [0.9843750000000000000000001 +/- 2.88e-26], E_formula = [0.9843750000000000000000000 +/- 1e-30]
+a=16: m_FCC(1) = [-7.8151625200527464356e-26 +/- 2.02e-47]  m_BCC(1) = [7.8151625200527464356e-26 +/- 2.02e-47]  m_mcc(1) = [+/- 1.67e-142]
+a=16: D = [-7.8151625200527464356e-26 +/- 2.02e-47]  (producer / F12-H3: 1.4391083936549192946e-26)
+FAIL a16 control: D matches T7 to 20 digits and m_FCC(1) = m_BCC(1)
+FAIL a_c bracket: D(a_c_lo) = [-2.4125e-17 +/- 4.90e-23], D(a_c_hi) = [-2.4125e-17 +/- 4.90e-23]
+J1: D' in [8.9346820348e-17 +/- 2.96e-28]  b^2 <= [1.45504497161e-34 +/- 1.56e-46]  max beta^2 <= [3.16878315989e-34 +/- 2.88e-46]
+J2: D' in [8.935e-17 +/- 4.45e-21]  max beta^2 <= [3.17125207357e-34 +/- 4.31e-46]
+FAIL margin at a_plus: lower bounds [-2.4125e-17 +/- 4.90e-23] (mcc form at a_plus), [-2.4125e-17 +/- 4.90e-23] (FB form at a_plus^FB), [-2.4125e-17 +/- 4.90e-23] (rest of J2)
+FAIL chord window: g(a_minus) = [9.4786810e-32 +/- 1.69e-40] (producer -1.1672338e-39), g' on [a_c_lo, a_minus] in [+/- 5.68e-29]
+exact Maxwell threshold [X]: a_TS = a_c_hi + [1.23050000000000e-13 +/- 3e-32] ; quadratic coefficients c2_F = [0.999999999999993 +/- 1.08e-16], c2_B = [1.00000000000001 +/- 1.19e-15]
+FAIL a_TS in bracket: a_minus = a_c_hi + [1.230427300e-13 +/- 1e-27] < a_TS < a_plus^FB = a_c_hi + [1.23042854637100e-13 +/- 1.43e-28] ; a_TS - a_minus = [7.270e-18 +/- 3e-25], a_plus^FB - a_TS = [-7.145e-18 +/- 3.64e-22]
+fault = dual_sign ; checks failed: ["m_mcc'(1) = -m_mcc(1)/2", 'direct energy FCC', 'direct energy mcc', 'a16 control', 'a_c bracket', 'margin at a_plus', 'chord window', 'a_TS in bracket']
+time 66.2 s

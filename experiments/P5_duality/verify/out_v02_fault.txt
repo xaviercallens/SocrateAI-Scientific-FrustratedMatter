@@ -1,0 +1,5 @@
+certified min dual norm nu >= [1.190550789 +/- 2.39e-11]  (N_BCC = [1.190550789 +/- 2.39e-11])
+cover [a_c_hi + [1.0000e-14 +/- 3e-23], 12.000]: 0 boxes certified, 111 undecided, 79 still open, 300 evaluations -> covered = False
+tail lemma at A1 = 12.000: R_m = [8.001626301 +/- 2.90e-10], K = [23.36133568 +/- 1.71e-9], h(A1) = [-0.5732405400 +/- 3.01e-11] > 0: False; A1 > 2/(pi N_B): True; far at A1: True
+point checks eta > 0 at a = 20..200 (7 points): failures []
+time 119.2 s

@@ -1,0 +1,13 @@
+a = 16: D = E_FCC - E_mcc = [1.43910839365e-26 +/- 4.92e-38] ; env_FB(1) - E_mcc(1) in [[1.43910839365e-26 +/- 4.92e-38], [1.43910839365e-26 +/- 4.92e-38]] (lower: tangent lemma, upper: chord s = [1.53505e-24 +/- 1.38e-30])
+        relative to m_mcc(1): D/m_mcc = [0.20189900 +/- 1.74e-9], (env - E_mcc)/m_mcc >= [0.20189900 +/- 1.74e-9] ; Maxwell gain D - (env - E_mcc) <= [2.356e-48 +/- 3.86e-52]
+        P2-cluster delta_c(a) = [1.15194758154 +/- 1.80e-12] ; H-sep: sum lambda_i (v_i - 1)^2/v_i <= m_mcc(1) = [7.1278630e-26 +/- 2.88e-34]
+        F15-N k=4: gap_X = [2.761419030e-26 +/- 3.44e-36] ; gap_X - D = E_X - E_FCC(1) = [1.3223106e-26 +/- 3.67e-34] ; above FCC/BCC (hence above env): True ; gap_X/D = [1.91884 +/- 1.95e-7]
+        F15-N k=2: gap_X = [3.530135645e-26 +/- 3.43e-36] ; gap_X - D = E_X - E_FCC(1) = [2.0910273e-26 +/- 4.84e-34] ; above FCC/BCC (hence above env): True ; gap_X/D = [2.45300 +/- 1.92e-6]
+a = 24: D = E_FCC - E_mcc = [3.59744072821e-39 +/- 2.14e-51] ; env_FB(1) - E_mcc(1) in [[3.59744072821e-39 +/- 2.14e-51], [3.59744072821e-39 +/- 2.14e-51]] (lower: tangent lemma, upper: chord s = [2.43839e-37 +/- 1.31e-43])
+        relative to m_mcc(1): D/m_mcc = [0.75617863 +/- 5.90e-10], (env - E_mcc)/m_mcc >= [0.75617863 +/- 5.90e-10] ; Maxwell gain D - (env - E_mcc) <= [5.946e-74 +/- 2.55e-78]
+        P2-cluster delta_c(a) = [1.17033418006 +/- 4.91e-12] ; H-sep: sum lambda_i (v_i - 1)^2/v_i <= m_mcc(1) = [4.7573954e-39 +/- 1.40e-47]
+        F15-N k=2: gap_X = [8.183637909e-39 +/- 1.45e-49] ; gap_X - D = E_X - E_FCC(1) = [4.5861972e-39 +/- 1.91e-47] ; above FCC/BCC (hence above env): True ; gap_X/D = [2.27485 +/- 3.68e-8]
+a = 40: D = E_FCC - E_mcc = [6.36899481506e-65 +/- 1.32e-77] ; env_FB(1) - E_mcc(1) in [[6.36899481506e-65 +/- 1.32e-77], [6.36899481506e-65 +/- 1.32e-77]] (lower: tangent lemma, upper: chord s = [4.20976e-63 +/- 1.32e-69])
+        relative to m_mcc(1): D/m_mcc = [3.0051688 +/- 4.23e-8], (env - E_mcc)/m_mcc >= [3.0051688 +/- 4.23e-8] ; Maxwell gain D - (env - E_mcc) <= [1.772e-125 +/- 2.09e-129]
+        P2-cluster delta_c(a) = [1.18504322117 +/- 1.27e-12] ; H-sep: sum lambda_i (v_i - 1)^2/v_i <= m_mcc(1) = [2.1193468e-65 +/- 8.26e-74]
+        F15-N k=2: gap_X = [2.954617257e-64 +/- 1.94e-74] ; gap_X - D = E_X - E_FCC(1) = [2.3177178e-64 +/- 2.44e-72] ; above FCC/BCC (hence above env): True ; gap_X/D = [4.63906 +/- 3.69e-6]
