@@ -16,7 +16,7 @@ isodual, N = (1 + sqrt2)/2. a_c = 10.7445... is the scale where FCC/BCC and m.c.
 | id | statement | tier | source in FO |
 |---|---|---|---|
 | T1 | m.c.c. is the unique lattice ground state of f_16 among covolume-one lattices in R^3 | B (+ C, L) | experiments/F11_rust_phase (RESULT_C, VERIFY_C) |
-| T2 | For every a >= 10.79296875, and by duality every a <= 1/10.79296875, m.c.c. is the unique lattice ground state of f_a | C + B + B* | F12_tropical/H4, F13_conjectures/T1 |
+| T2 | For every a > a_c, and by duality every a < 1/a_c, m.c.c. is the unique lattice ground state of f_a (nothing at a = a_c) | C + B; the last window (a_c, 10.79296875] has one B* part | F12_tropical/H4, F13_conjectures/T1, F15_night/W and H |
 | T3 | Below a_c, m.c.c. is not the lattice ground state: FCC/BCC have strictly lower energy | B | F9_frontier H2, F13 T1 negative control |
 | T4 | max over L of min(N(L), N(L*)) = (1 + sqrt2)/2, attained only at m.c.c.; the maximum is a strict cone | B | F12_tropical/H1 (Theorem A) |
 | T5 | The Pareto-optimal lattices for (N(L), N(L*)) are exactly the BCT lattices of the Bain arc, from BCC to FCC | B + C (Gauss L) | F13_conjectures/T3 |
@@ -35,13 +35,13 @@ isodual, N = (1 + sqrt2)/2. a_c = 10.7445... is the scale where FCC/BCC and m.c.
 ## Open conjectures (FO experiments/STRUCTURING_HYPOTHESIS.md)
 | id | statement | status (2026-12-15) | physics that depends on it |
 |---|---|---|---|
-| C3-sharp | m.c.c. is the unique lattice ground state for every a > a_c | open only on (a_c, 10.79296875); FO F15 track W running | exact phase boundary P1 |
+| C3-sharp | m.c.c. is the unique lattice ground state for every a > a_c | PROVED for lattices (now T2), 2026-12-16 | exact phase boundary P1 |
 | C4 | For u != 1 the ground state slides along the Bain arc (the BCT family X1) | open | whole T = 0 phase diagram P1 |
 | C5' | The conical maximum forces the first-order transitions | open | Bain-path physics P4 |
-| C6 | In dimension d the large-scale ground state is the max-min lattice M_d | d = 3, 4 done (T2, T8); d = 5 open (X2); d = 6, 7 open | none in 3D; d > 3 is mathematics |
+| C6 | In dimension d the large-scale ground state is the max-min lattice M_d | d = 3, 4 done (T2, T8); d = 5 open (X2; 7/5 <= M_5 <= sqrt2, F15-D lemmas); d = 6, 7 open | none in 3D; d > 3 is mathematics |
 | C7 | The minimax lattice of Phi_3 is the max-min lattice | open | - |
-| C8 / N | m.c.c. stays the ground state among non-lattice periodic configurations | open; FO F15 track N running | everything physical: P2 is a prerequisite |
-| B2 | Moebius of frustration (arithmetic bridge) | open; FO F15 track M running | none (number theory) |
+| C8 / N | m.c.c. stays the ground state among non-lattice periodic configurations | open; F15-N: nothing below m.c.c. for k = 2..8 points per cell at a = 16, 24, 40 [X, weak for k >= 5]; m.c.c. phonons positive at sampled wave vectors [B] | everything physical: P2 is a prerequisite |
+| B2 | Moebius of frustration (arithmetic bridge) | Leech numerics agree (12.928 vs 12.926) [X]; hand proof for even unimodular ranks 8-24 [C], probably classical | none (number theory) |
 
 ## What the mathematics does NOT give
 - No statement at temperature T > 0.

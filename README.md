@@ -34,7 +34,7 @@ All results below are among lattices of density one at zero temperature, and eac
 verifier. Proof tiers are given in FOUNDATIONS.md.
 
 - **The ground state above the scale threshold.** For the self-dual two-scale Gaussian, m.c.c. is the unique lattice
-  ground state for every scale parameter a ≥ 10.793. The transition happens at a_c = 10.7445…, below which FCC/BCC win.
+  ground state for every scale parameter a > a_c = 10.7445…; below a_c, FCC/BCC win. The transition is sharp.
 - **The max-min theorem.** Among all lattices, m.c.c. maximises min(N(L), N(L\*)), the smaller of the minimal norms of
   the lattice and of its dual. The maximum is a strict cone.
 - **The Pareto front.** The best trade-offs between the two objectives are exactly the body-centred tetragonal lattices
@@ -48,14 +48,13 @@ A potential A1·exp(−r²/s1²) + A2·exp(−r²/s2²), with s2 > s1, at densit
 mathematical family, with scale parameter a = s2/s1. Status: hand derivation, checked numerically to 3·10⁻¹⁵ by
 [tools/check_dictionary.py](tools/check_dictionary.py); independent verification pending.
 
-**Prediction.** Take a narrow, strong core plus a corona at least 10.8 times wider, with the matching amplitude ratio.
+**Prediction.** Take a narrow, strong core plus a corona more than 10.75 times wider, with the matching amplitude ratio.
 Its lattice ground state at that density is m.c.c., neither FCC nor BCC.
 
 ## What is open
 
 - Non-lattice competitors: periodic configurations with several particles per cell. This is the first prerequisite.
 - Finite temperature.
-- The window just above the threshold.
 - The phase diagram away from the self-dual line.
 - Which real soft-matter systems fall in this regime: microgels, star polymers, coated colloids, Rydberg-dressed atoms.
 

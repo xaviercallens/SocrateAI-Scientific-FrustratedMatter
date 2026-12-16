@@ -14,8 +14,8 @@ and then
 
 Consequences (each inherits the tier of the theorem it uses; lattice ground states at T = 0 only):
 - Self-dual case u = 1 means A2 / A1 = (s1 / s2)^{3/2}.
-- T2 then reads: a narrow strong core plus a wide weak corona, with width ratio s2/s1 >= 10.793 and amplitude
-  ratio A2/A1 = (s1/s2)^{3/2} (<= 0.028), has m.c.c. as its unique lattice ground state at density rho*.
+- T2 then reads: a narrow strong core plus a wide weak corona, with width ratio s2/s1 > a_c = 10.7445... and amplitude
+  ratio A2/A1 = (s1/s2)^{3/2} (< 0.029), has m.c.c. as its unique lattice ground state at density rho*.
 - T3: with width ratio below 10.7445 (same amplitude rule, same density), m.c.c. loses to FCC/BCC.
 - The theorems cover ONE curve in the (density, amplitude-ratio) plane of each width ratio. Away from it (u != 1) only
   X1 (numerics) and conjecture C4 speak. Away from rho* the map changes alpha * beta and leaves the family: this is the
