@@ -1,0 +1,7 @@
+# TODO.md (physics side, 2026-12-19)
+- [ ] Literature check of the Fisher-zero dictionary (docs/FISHER_ZEROS.md), then drop or keep each sentence.
+- [ ] Preregister P-F1 (toy lines vs true zeros), P-F2 (F(beta) singularity), P-F3 (mean-motion density).
+- [ ] Request independent verification of upstream F30/F32 (see upstream VERIFICATION_REQUESTS.md); cross-family check owed.
+- [ ] Add sigma_dom table to P6 physical implications once verified.
+- [ ] Quasicrystal and 4D orders (upstream roadmap items 4-5).
+- [ ] Decide with Xav: push this repo (not pushed yet).

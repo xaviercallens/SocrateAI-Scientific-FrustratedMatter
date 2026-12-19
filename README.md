@@ -63,6 +63,10 @@ Its lattice ground state at that density is m.c.c., neither FCC nor BCC.
 - The phase diagram away from the self-dual line.
 - Which real soft-matter systems fall in this regime: microgels, star polymers, coated colloids, Rydberg-dressed atoms.
 
+## Statistical-physics reading (proposal, 2026-12-19)
+
+Charged-lattice sums read as partition functions (energies log n, signed degeneracies, complex inverse temperature), their zeros as Fisher zeros; the two-shell beat is the two-level model. This is a **hypothesis to check in the literature**, not a result: [`docs/FISHER_ZEROS.md`](docs/FISHER_ZEROS.md). Plans: [`ROADMAP.md`](ROADMAP.md), [`TODO.md`](TODO.md). Upstream certified inputs (tier B proposed, verification due): dominance half-planes (NaCl 2.29, CsCl 2.363, ZnS 2.2065) and four `pent2` zeros, in `SocrateAI-Scientific-FrustratedOptimality` (`RESULTS_LOG.md`).
+
 ## Proof tiers
 
 | tier | meaning |
