@@ -63,3 +63,23 @@ None of this touches the paper's conclusion; it removes one sentence of its SI a
 ## Verification requested
 A second model family: recompute D at five screenings with its own code, redo V2 from the SI formulas, and check the
 three-shell explanation independently.
+
+## Addendum, 26 December 2026 — after the cross-family review (`verify_agy/`)
+The text above is unchanged. Corrections, each checked by me (`confirm_agy.py`):
+- Control K2: the half-radius values are **not** identical to 12 digits at x = 0.3; they differ by up to 2e-10. The frozen
+  threshold (1e-9) is met. The program prints the values and does not test them.
+- "1.5 %" should read **1.36 %** (excess of the like-charge weight over the opposite-charge weight).
+- "82 % at kappa R = 0.39" mixes two models: 82 % is the pure Yukawa value at x = 2.7; in the DLVO-plus-brush model at
+  0.2 mM three shells give **84.8 %** of the complete CsCl energy.
+- My six-shell test proved nothing about the charge mismatch: with six shells there is no crossing for the measured
+  potentials either. The clean test (complete sums): with equal potentials (13.4 mV) NaCl − CsCl stays positive
+  (+0.152, +0.119, +0.080 kT at 0.05, 0.03, 0.01 mM); with the measured ones it changes sign near 0.042 mM.
+  So the residual crossing needs **both** the mismatch and weak screening; "not from screening" was wrong.
+- At 0.03 mM my three-shell minimum sat on the edge of the distance grid; the reviewer finds −6.31 kT at 94 nm (not recomputed by me).
+- What I may say about the preprint is narrower than I wrote. Supported: at the 4 mM condition CsCl is lower, with complete
+  sums as with three shells; with the 4 mM potentials kept fixed, complete sums cross near 0.04 mM and three-shell sums
+  near 0.43 mM. Not supported: any statement about where the preprint's own low-salt model crosses, because its potentials
+  vary with salt (Fig. S8, not read), and "removes one sentence of its SI" (withdrawn). "The equal-contact case" is an
+  approximation: the optimised distances differ slightly (60.81 and 60.94 nm at 4 mM).
+- Scope of V1-b as run: a grid on [0.3, 20]. The statement for every x >= 0 is the certificate of track W, not this track.
+No tier is set.

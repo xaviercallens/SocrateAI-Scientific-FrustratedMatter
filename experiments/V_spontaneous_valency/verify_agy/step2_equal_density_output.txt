@@ -1,0 +1,22 @@
+== Step 2a: Equal-density site densities and contact-distance ratios ==
+  rho_CsCl (d=1) = 3*sqrt(3)/4 = [1.2990381056766579701 +/- 4.56e-20] (PREREG: 1.2990, trackv2.py: 1.2990381)
+  rho_NaCl (d=1) = 1           = 1.0000000000000000000 (PREREG: 1,      trackv2.py: 1.0)
+  rho_ZnS  (d=1) = 3*sqrt(3)/8 = [0.64951905283832898507 +/- 2.80e-21] (PREREG: 0.6495, trackv2.py: 0.6495191)
+  d_CsCl / d_NaCl = (3*sqrt(3)/4)^(1/3) = [1.0911236359717214036 +/- 4.00e-20] (PREREG: 1.0911, trackv2.py: 1.0911236)
+  d_NaCl / d_NaCl = 1                   = 1.0000000000000000000 (PREREG: 1,      trackv2.py: 1.0)
+  d_ZnS  / d_NaCl = sqrt(3)/2           = [0.86602540378443864676 +/- 3.73e-21] (PREREG: 0.8660, trackv2.py: 0.8660254)
+
+== Step 2b: Equal-density Yukawa energies at x = 0.3, 2, 8, 20 (plus x = 0, 0.05, 0.1) ==
+x = 0    | E_ZnS = [-0.9457315260214444 +/- 2.29e-17] | E_NaCl = [-0.8737822973165911 +/- 4.69e-18] | E_CsCl = [-0.8077337503101580 +/- 4.68e-17] | ZnS < NaCl < CsCl: True
+x = 0.05 | E_ZnS = [-0.9209537977392814 +/- 3.92e-17] | E_NaCl = [-0.8490212911959533 +/- 4.44e-17] | E_CsCl = [-0.7829927202935073 +/- 7.12e-18] | ZnS < NaCl < CsCl: True
+x = 0.1  | E_ZnS = [-0.8966204833739957 +/- 2.00e-18] | E_NaCl = [-0.8247381147893133 +/- 4.58e-17] | E_CsCl = [-0.7587694282928148 +/- 7.99e-18] | ZnS < NaCl < CsCl: True
+x = 0.3  | E_ZnS = [-0.8037197393149772 +/- 2.98e-17] | E_NaCl = [-0.7323695241484008 +/- 3.36e-18] | E_CsCl = [-0.6670355282177226 +/- 1.71e-17] | ZnS < NaCl < CsCl: True
+         vs trackv2_output.txt: ZnS prod=-8.03720e-01 (diff_exact=2.61e-07, diff_SC7=2.57e-07) | NaCl prod=-7.32370e-01 (diff=4.76e-07) | CsCl prod=-6.67036e-01 (diff_exact=4.72e-07, diff_SC7=4.45e-07)
+x = 2    | E_ZnS = [-0.2765519841011891 +/- 3.14e-17] | E_NaCl = [-0.2262312685741999 +/- 3.14e-17] | E_CsCl = [-0.1845892206069140 +/- 1.85e-17] | ZnS < NaCl < CsCl: True
+         vs trackv2_output.txt: ZnS prod=-2.76552e-01 (diff_exact=1.59e-08, diff_SC7=1.30e-08) | NaCl prod=-2.26231e-01 (diff=2.69e-07) | CsCl prod=-1.84589e-01 (diff_exact=2.21e-07, diff_SC7=2.37e-07)
+x = 8    | E_ZnS = [-0.002217036423399862 +/- 3.14e-20] | E_NaCl = [-0.0009567328602329078 +/- 4.11e-20] | E_CsCl = [-0.0004914870835123591 +/- 1.23e-20] | ZnS < NaCl < CsCl: True
+         vs trackv2_output.txt: ZnS prod=-2.21704e-03 (diff_exact=3.58e-09, diff_SC7=3.50e-09) | NaCl prod=-9.56733e-04 (diff=1.40e-10) | CsCl prod=-4.91487e-04 (diff_exact=8.35e-11, diff_SC7=2.36e-10)
+x = 20   | E_ZnS = [-6.938802956244321e-8 +/- 9.70e-25] | E_NaCl = [-6.181255280324955e-9 +/- 3.45e-25] | E_CsCl = [-1.194137344403044e-9 +/- 3.05e-25] | ZnS < NaCl < CsCl: True
+         vs trackv2_output.txt: ZnS prod=-6.93880e-08 (diff_exact=2.96e-14, diff_SC7=3.51e-14) | NaCl prod=-6.18126e-09 (diff=4.72e-15) | CsCl prod=-1.19414e-09 (diff_exact=2.66e-15, diff_SC7=1.76e-15)
+
+ALL STEP 2 CHECKS PASSED.

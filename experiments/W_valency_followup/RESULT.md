@@ -56,3 +56,15 @@ diagrams of oppositely charged colloids not read.
 A second model family: read the three arguments of W1 and try to break the certificate (wrong tail, wrong dual lattice,
 a box that should fail); recompute W2 with its own Th3P4 coordinates from a crystallographic source; check the exploratory
 argument of W3.
+
+## Addendum, 26 December 2026 — after the cross-family review (`verify_agy/`)
+The text above is unchanged. The review covers W1, W2 and W3; it did not reach the Lean file or the wording.
+- **W1.** The three pieces and the six arguments are confirmed. Two weaknesses of mine: a shell at exactly r = 10 was
+  dropped by a ball comparison (harmless, covered by the tail), and my controls did not test pieces 2–3 or any tail, so two
+  mutants survived. `w1_certificate_v2.py` fixes both: controls C6 and C7 pass, the two mutants fail, and the full run closes
+  again (`w1_v2_output.txt`: [0, 2] and [2, 8] certified, [8, inf) bound 0.215525). Version 2 is not reviewed.
+- **W2.** Confirmed with independently derived coordinates. The reviewer locates the Th3P4/NaCl crossing near x = 9.57.
+- **W3.** 0 of 47 672 confirmed. A tolerance in my `winner()` mislabels 682 pairs at x = 16 (ZnS shown as NaCl): the
+  breakdown printed for x = 16 is wrong by that amount. "Th3P4 never wins for any rho >= 0" must read: it is **never the
+  unique minimum** for rho >= 0, and it is strictly above CsCl or NaCl for rho > 0; at rho = 0 the three can tie.
+No tier is set.
