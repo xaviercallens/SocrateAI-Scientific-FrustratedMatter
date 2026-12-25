@@ -24,7 +24,8 @@ not expected (to be checked, not assumed).
 Uses: T2, T7. Starts from FO F15 track N (running). Kill: a lower-energy periodic configuration, certified [B]: then
 m.c.c. is not the ground state and T1-T2 are lattice-only results; report as a main result.
 
-## P3. Finite temperature
+## P3. Finite temperature — suspended (order of magnitude), 2026-12-25
+Suspended: the gain of m.c.c. is at most 4.0e-20 A1 (table P6-7), about 5e-16 K for A1 = 1 eV (P6-8). Text kept below.
 Goal: does the BCT/m.c.c. phase survive thermal fluctuations, and at what temperature does it melt or transform?
 Uses: P2 outcome; T6 (first-order transitions at T = 0).
 Test: harmonic free energy from the phonon spectrum [X], then Monte Carlo / molecular dynamics with free-energy methods
