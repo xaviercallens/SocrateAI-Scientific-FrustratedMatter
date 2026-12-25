@@ -1,0 +1,46 @@
+$ controls_enclosure.py
+PASS  E1 hull contains point values: 100 points, 0 outside
+PASS  E2 box contains points nacl: 60 points, 0 outside
+PASS  E2 box contains points cscl: 60 points, 0 outside
+PASS  E2 box contains points zns: 57 points, 0 outside
+PASS  E3 Madelung nacl, tight: gap <= [9.36e-18 +/- 3.79e-21] (tolerance 5e-15)
+PASS  E3 Madelung cscl, tight: gap <= [1.60e-15 +/- 2.07e-18] (tolerance 5e-15)
+PASS  E3 Madelung zns, tight: gap <= [5.76e-16 +/- 2.50e-19] (tolerance 5e-15)
+PASS  E4a wrong evaluator (point instead of box) is caught by E1: 100 of 100 points outside
+PASS  E4b wrong evaluator (shells 8 to 60 deleted) is caught by E3: caught for 3 of 3 crystals
+ENCLOSURE CONTROLS AS EXPECTED
+exit=0
+$ controls.py
+PASS  Madelung nacl: -c Z(1/2) = [1.74756459463318219 +/- 6.37e-19]  reference 1.7475645946331822  gap <= [9.36e-18 +/- 3.79e-21]
+PASS  Madelung cscl: -c Z(1/2) = [1.76267477307098840 +/- 2.07e-18]  reference 1.76267477307099  gap <= [1.60e-15 +/- 2.07e-18]
+PASS  Madelung zns: -c Z(1/2) = [1.63805505338878942 +/- 3.76e-18]  reference 1.63805505338879  gap <= [5.76e-16 +/- 2.50e-19]
+PASS  definition nacl: theta formula at 2.4: -4.284253696   direct sum |x|^2 <= 4000: -4.284253806   gap 1.10e-07 (direct tail ~ 4e-3)
+PASS  definition cscl: theta formula at 2.4: -0.324614708   direct sum |x|^2 <= 4000: -0.324614928   gap 2.20e-07 (direct tail ~ 4e-3)
+PASS  definition zns: theta formula at 2.4: -0.239202904   direct sum |x|^2 <= 4000: -0.239202560   gap 3.44e-07 (direct tail ~ 4e-3)
+PASS  flip c_2: Z = -4.284253696, with c_2 flipped in the first sum only: -4.394977332
+PASS  mutant drop_pole: -Z(1/2) without the pole term = [-0.252435405367 +/- 1.83e-13] (must differ from 1.7475...)
+PASS  planted zero: 49 boxes certified negative, 49 certified positive, 6 undecided at width 1e-6, all inside [1.2999983, 1.3000017]
+PASS  planted, away from the zero: 11 boxes certified, 0 undecided
+CONTROLS AS EXPECTED
+exit=0
+$ sign_real_axis.py nacl 0.55 2.24
+crystal nacl  interval [0.55, 2.24]  mutant none  N=60 M=400 P=2  prec=110
+first coefficients a(1..8) = [-6, 12, -8, 6, -24, 24, 0, 12]   truncation tails: [1.3075054797505020155517692008360e-79 +/- 4.26e-111] + [2.6461366114297614855864929379822e-30 +/- 1.80e-62]
+boxes certified negative: 170   undecided at width 1e-6: 0   evaluations: 170
+smallest certified box: 0.00994   largest certified upper bound of Z: [-1.7871422510622392416013477948629 +/- 2.34e-32]
+RESULT: Z < 0 CERTIFIED on the whole interval
+exit=0
+$ sign_real_axis.py cscl 0.55 2.310
+crystal cscl  interval [0.55, 2.310]  mutant none  N=60 M=1600 P=4  prec=110
+first coefficients a(1..8) = [0, 0, -8, 6, 0, 0, 0, 12]   truncation tails: [1.3075054797505020155517692008360e-79 +/- 4.26e-111] + [2.4831857260378005032969519100593e-132 +/- 1.31e-164]
+boxes certified negative: 177   undecided at width 1e-6: 0   evaluations: 177
+smallest certified box: 0.00994   largest certified upper bound of Z: [-0.32823264189119587523720126132627 +/- 6.47e-34]
+RESULT: Z < 0 CERTIFIED on the whole interval
+exit=0
+$ sign_real_axis.py zns 0.55 2.200
+crystal zns  interval [0.55, 2.200]  mutant none  N=60 M=1600 P=4  prec=110
+first coefficients a(1..8) = [0, 0, -4, 0, 0, 0, 0, 12]   truncation tails: [1.3075054797505020155517692008360e-79 +/- 4.26e-111] + [2.4831857260378005032969519100593e-132 +/- 1.31e-164]
+boxes certified negative: 166   undecided at width 1e-6: 0   evaluations: 166
+smallest certified box: 0.00994   largest certified upper bound of Z: [-0.26595331962336389192759641133254 +/- 2.56e-33]
+RESULT: Z < 0 CERTIFIED on the whole interval
+exit=0

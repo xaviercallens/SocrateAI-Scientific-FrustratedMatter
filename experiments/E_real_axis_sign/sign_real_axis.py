@@ -55,6 +55,12 @@ def tables(name, N, M, flip2=False):
     assert not any(Dim), "imaginary parts do not cancel"
     return P, a, D
 
+def hull(x, a):
+    """Enclosure of x^(-a') Gamma(a', x) for every a' in the ball a (increasing in a'). Moved to module level on
+    25 Dec 2026, text unchanged, so that controls_enclosure.py can test it (LOG.md, item 7)."""
+    lo, hi = a.lower(), a.upper()
+    L = (x ** (-lo) * x.gamma_upper(lo)).lower(); U = (x ** (-hi) * x.gamma_upper(hi)).upper()
+    return (L + U) / 2 + arb(0, 1) * (U - L) / 2
 class Zfun:
     def __init__(self, name, mutant=None):
         self.name = name; self.mutant = mutant
@@ -70,10 +76,6 @@ class Zfun:
         ball itself, which loses all precision near a = 0, that is near s = 3/2."""
         assert s.lower() >= arb(1) / 2 and s.upper() <= arb(5) / 2
         pi = arb.pi(); tot = arb(0)
-        def hull(x, a):
-            lo, hi = a.lower(), a.upper()
-            L = (x ** (-lo) * x.gamma_upper(lo)).lower(); U = (x ** (-hi) * x.gamma_upper(hi)).upper()
-            return (L + U) / 2 + arb(0, 1) * (U - L) / 2
         for n in range(1, self.N + 1):
             if self.a[n]: tot += self.a[n] * hull(pi * n, s)
         h = arb(3) / 2 - s; sec = arb(0)

@@ -18,3 +18,12 @@ Deviation from the brief: none on thresholds. The two code amendments (items 4 a
 described above; the failed outputs are kept.
 
 Edit to the archived outputs: the absolute path of the working copy in the Python tracebacks was replaced by `<repo>/`. Nothing else was changed in them.
+
+## 25 December 2026, after the cross-family verification
+7. `hull` moved from inside `Zfun.__call__` to module level, text unchanged, so that it can be tested. The three certificates
+   and `controls.py` were re-run: same boxes, same bounds to every printed digit (`out/run_after_refactor.txt`).
+8. `controls_enclosure.py` added (the enclosure control owed after the verifier's mutants): the box enclosure against point
+   values, Z on boxes against Z at points, Madelung constants at tolerance 5e-15. Its two negative controls reproduce the
+   verifier's mutants 2 and 3 in-process and both are now caught. Limit: in the first of the two, part of the detection is
+   trivial (the point ball does not even contain its own end point after outward rounding); the points inside the box are
+   the meaningful ones. Not re-verified by another model family.
