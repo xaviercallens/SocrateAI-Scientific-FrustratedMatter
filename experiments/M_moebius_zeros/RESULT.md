@@ -58,3 +58,14 @@ python3 -I ../check_exact.py ../out/nacl1e7_b2000.txt                  # exit 0
 ./target/release/moebius_nacl 100000 ../out/flip2 flip2 && python3 -I ../check_exact.py ../out/flip2_b2000.txt   # exit 1 (negative control)
 python3 -I ../zref.py 2.5 1.6                                          # needs mpmath
 ```
+
+## Addendum, 25 December 2026 — after the cross-family verification (`../VERIFY_agy_M_E_2026-12-25/`)
+The text above is unchanged. Corrections:
+- The sentence on Hewitt and Williamson should read: for sigma >= sigma_a(Z), the series of 1/Z converges absolutely on
+  Re s > sigma as soon as |Z| is bounded below by a positive constant on Re s >= sigma; the abscissa is the infimum of such
+  sigma. For NaCl sigma_a(Z) = 3/2, so nothing changes in what follows.
+- In `out/run_nacl_1e7.txt` the slope column is over one decade only from n = 100 on (the grid has 6 points, not 8, in the
+  first decade). The slopes quoted above are at powers of ten and are not affected.
+- The verifier recomputed A(N) up to 1e7 in exact rationals: the printed values agree to 4.3e-13 (relative). The remark
+  above about unbounded rounding of the float sum is settled for this range by that recomputation.
+No tier is set.

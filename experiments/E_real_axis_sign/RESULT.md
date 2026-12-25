@@ -90,3 +90,14 @@ sigma >= 0.55, so the draft P-F2 has no object (see `prereg/DRAFT_P-F2_real_axis
 
 Reproduce: `python3 -I controls.py`, then `python3 -I sign_real_axis.py nacl 0.55 2.24` (and `cscl 0.55 2.310`, `zns 0.55 2.200`)
 with python-flint; about 50 seconds in all on one core.
+
+## Addendum, 25 December 2026 — after the cross-family verification (`../VERIFY_agy_M_E_2026-12-25/`)
+The text above is unchanged. Corrections:
+- Proof 2, displayed step: 1.07 x 16.5 x exp(-pi) = 0.7629, not below 0.76. Read "< 0.77". The bound used by the code,
+  2 (N+1)^(3/2) exp(-pi N), is unaffected.
+- Planted zero: the six undecided boxes lie within 1.8e-6 of 1.3 (not 1.7e-6).
+- When a run is not certified, the line "undecided at width 1e-6" also counts boxes that are certified positive, and
+  "smallest certified box" is meaningless if no box was certified. The exit code and the RESULT line are right.
+- **Limit of the controls** (verifier's mutants): `controls.py` does not test the enclosure on boxes, and its tolerances
+  (1e-9, 5e-3) are far above the ball radius; two wrong versions of the evaluator pass it. An enclosure control is owed.
+No tier is set.
