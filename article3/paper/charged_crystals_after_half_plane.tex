@@ -30,7 +30,7 @@ grow like $N^{1.948}$ up to $N=10^7$; if this exponent is the true one, the cert
 a conjecture.
 (3)~\emph{Floating point, preregistered:} the rule ``the heights of the zeros follow the beat period of the first two
 shells'' was frozen and then tested on five cases that had not served to find it. It is supported for ideal wurtzite
-(11 of 11 zeros) and for perovskite seen from the A site (13 of 16), refuted for cuprite (4 of 9), and undecided for two
+(12 of 12 zeros) and for perovskite seen from the A site (13 of 16), refuted for cuprite (4 of 9), and undecided for two
 cases with too few zeros. A proposed index meant to say in advance which crystals obey the rule could not be tested: too
 few cases.
 Nothing here is claimed to be new physics; several predictions of the authors failed and are reported.
@@ -117,7 +117,7 @@ estimates. The file and its hashes were committed before any scan.
 case & $\rho$ & zeros $n$ & in band & tail & verdict\\\midrule
 zinc blende (control) & 0.700 & 11 & 11 & $2\cdot10^{-8}$ & as F45\\
 CsCl (control) & 4.000 & 9 & 6 & $3\cdot10^{-3}$ & as F45\\\midrule
-ideal wurtzite & 0.080 & 11 & 11 & $2\cdot10^{-8}$ & \textbf{supported}\\
+ideal wurtzite & 0.080 & 12 & 12 & $4\cdot10^{-9}$ & \textbf{supported}\\
 perovskite, from A & 0.306 & 16 & 13 & $2\cdot10^{-7}$ & \textbf{supported}\\
 cuprite, from O & 1.239 & 9 & 4 & $0.086$ & \textbf{refuted}\\
 perovskite, from B & 1.391 & 2 & 2 & --- & undecided ($n<8$)\\
@@ -127,13 +127,19 @@ cases have enough zeros, four were required. The producer's estimates were right
 the two undecided ones and for the index.
 
 \paragraph{Observations made after the run; they prove nothing.} On the three decided cases the fraction in band
-decreases as $\rho$ increases ($1.00$, $0.81$, $0.44$), and the two in-sample crystals fit the same order. Cuprite is the
-only case with equal signs. Wurtzite and zinc blende share $T_2$ and both give 11 of 11. A sufficient condition of Rouch\'e
+decreases as $\rho$ increases ($1.00$, $0.81$, $0.44$); pooled with the two in-sample crystals the order is no longer
+monotone ($1.00$, $0.81$, $1.00$, $0.44$, $0.67$). Cuprite is the only case with equal signs. Wurtzite and zinc blende
+share $T_2$ and give 12 of 12 and 11 of 11. A sufficient condition of Rouch\'e
 type, derived before the run ($\rho\,(n_3/n_1)^{0.1T_2}<0.467$), is \emph{not} satisfied by zinc blende, which is aligned
 all the same: that condition does not explain the data.
 
-\paragraph{Limits.} Floating point; the lists of zeros are not certified complete; one window per case; the index was
-defined the same day by the producer.
+\paragraph{Verification.} The verifier recomputed every zero with its own evaluator (ball arithmetic, 42 digits) and
+counted the zeros of each window by the argument principle in floating point. It found one zero that our first scan had
+missed on the edge of the grid (wurtzite, $1.5537+83.4403\,i$); the table above is the corrected one, obtained by a
+rescan with a margin, and no verdict changed. It also corrected two sentences of our first reading.
+
+\paragraph{Limits.} Floating point; completeness of the lists is checked in floating point, not certified; one window
+per case; the index was defined the same day by the producer.
 
 \section{What is not shown}
 No mechanism for the alignment; no statement on real materials (ideal structures, point charges, no temperature); nothing

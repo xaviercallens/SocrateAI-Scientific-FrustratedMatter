@@ -37,3 +37,17 @@ crystal; the index rho was defined by the producer the same day; a single scanne
 ## Verification requested
 An independent recount of the zeros of the five cases in their windows with another evaluator, and a line-by-line check of
 this file against `ab_output.txt`.
+
+## Addendum of 25 December 2026, late evening — after the cross-family verification (`verify_agy_AB/`)
+The text above is left as written. Corrections:
+1. **Wurtzite has 12 zeros in its window, not 11**: the scan missed 1.55374 + 83.44026 i (grid edge). All seven windows
+   were rescanned with a margin (`scans_padded/`, `ab_output_padded.txt`, same frozen analysis script): wurtzite 12 of 12,
+   tail 4.1e-9, still **supported**; every other count unchanged; prediction A still undecided. The frozen run and its
+   output are kept.
+2. The sentence "the two in-sample crystals fit the same order" is **withdrawn**: pooled, the five fractions are not
+   monotone in rho (1.00, 0.81, 1.00, 0.44, 0.67).
+3. "It is the one that fails" should read: cuprite is the only new case refuted; the control CsCl is refuted as well.
+4. The wrong-period control ignores the phase 1/2 for cuprite; with the phase the verifier finds 5 of 9 (P = 0.02).
+5. "Wurtzite and zinc blende both give 11 of 11" becomes 12 of 12 and 11 of 11.
+Status: zeros, counts and verdicts confirmed by a second model family with its own evaluator; completeness checked by it in
+floating point only. Still proposed tier X; no tier set.

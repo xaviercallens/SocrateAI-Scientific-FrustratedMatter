@@ -1,0 +1,24 @@
+================================================================
+CASE wurtzite (kind=wurtzite, N_prod=450000, N_taper=2200000, terms=160584): first 8 shells: (27, -4) (72, 12) (75, -1) (99, -9) (144, 6) (147, -6) (171, -9) (192, 2)
+  ARGUMENT PRINCIPLE on [1.55, 2.15] x [10.0, 300.0]: total_winding = 12  min_|Z|_on_bdy = 1.1909e-4  max_step_darg = 0.1494 rad
+  Nonzero strips: [30,35]:1 [45,50]:1 [70,75]:1 [80,85]:1 [85,90]:1 [105,110]:1 [125,130]:1 [170,175]:1 [195,200]:1 [205,210]:1 [280,285]:1 [285,290]:1
+  COLLAR [1.535, 1.550] x [10.0, 300.0]: winding = 1 (min_|Z|_on_collar_bdy = 1.1909e-4)
+  FINE GRID (0.01 x 0.01) zeros inside [1.55, 2.15] x [10.0, 300.0]: count = 12 (AP count = 12)
+    zero #01: 1.5907409015 + 32.1491160603i  |Z_taper|=5.55e-17  sq_wind=1  sq_min|Z|=3.253e-5
+    zero #02: 1.6029869857 + 45.4074541661i  |Z_taper|=7.47e-17  sq_wind=1  sq_min|Z|=2.567e-5
+    zero #03: 1.6165049568 + 70.2232508764i  |Z_taper|=2.57e-16  sq_wind=1  sq_min|Z|=2.457e-5
+    zero #04: 1.5537439062 + 83.4402555163i  |Z_taper|=1.03e-16  sq_wind=1  sq_min|Z|=3.121e-5
+    zero #05: 1.6443594141 + 89.9846501384i  |Z_taper|=6.18e-16  sq_wind=1  sq_min|Z|=1.948e-5
+    zero #06: 1.6789435351 + 108.9765945076i  |Z_taper|=8.15e-16  sq_wind=1  sq_min|Z|=1.889e-5
+    zero #07: 1.6286793237 + 127.7269226526i  |Z_taper|=1.35e-15  sq_wind=1  sq_min|Z|=2.148e-5
+    zero #08: 1.6718590961 + 172.4991822902i  |Z_taper|=2.48e-16  sq_wind=1  sq_min|Z|=2.201e-5
+    zero #09: 1.5903927938 + 198.9639683522i  |Z_taper|=4.47e-16  sq_wind=1  sq_min|Z|=3.159e-5
+    zero #10: 1.6646983650 + 205.4958473350i  |Z_taper|=9.23e-16  sq_wind=1  sq_min|Z|=2.040e-5
+    zero #11: 1.5724513229 + 281.6385466024i  |Z_taper|=2.13e-17  sq_wind=1  sq_min|Z|=3.791e-5
+    zero #12: 1.6166527317 + 287.7516065153i  |Z_taper|=2.19e-15  sq_wind=1  sq_min|Z|=2.630e-5
+  Zeros in outer collar (outside window by <= 0.015 in sigma or <= 0.2 in t):
+    collar zero: 1.5423435015 + 262.6842204208i  |Z_taper|=1.42e-16  sq_wind=1
+  TRUNCATION AT sigma=1.55 (t in [10,300], step 0.05):
+    N=450000 : max |Z - Z_N|  = 2.5026e-6 (at t=300.00), RMS = 8.0431e-7  [main.rs heuristic |s|*N^-1.05 at t=300: 3.4774e-4]
+    4N=1800000: max |Z - Z_4N| = 2.5700e-7 (at t=300.00), RMS = 2.1070e-7  [4N filter threshold: 1.0000e-03]
+  [elapsed: 365.65s]
