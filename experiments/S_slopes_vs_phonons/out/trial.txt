@@ -1,0 +1,20 @@
+# trial of 25 Dec 2026 (before the scan): three potentials at r = 1 (b.c.c.), sqrt 2 (f.c.c.), 1.19, grid 8, rcut 8
+1.00 1.514497e-1 6.217e-4 [1, 0, 1] 2108
+1.41 2.109941e0 1.067e-2 [0, 7, 0] 2122
+1.19 4.217556e-1 1.826e-3 [1, 0, 1] 2114
+1.00 -5.433273e0 -8.719e-3 [4, 4, 0] 2108
+1.41 5.717544e0 1.361e-2 [1, 0, 0] 2122
+1.19 6.070818e-1 1.074e-3 [1, 0, 1] 2114
+1.00 2.819104e-2 2.633e-3 [0, 1, 1] 2108
+1.41 8.595418e-2 8.980e-3 [1, 0, 0] 2122
+1.19 2.430493e-2 2.336e-3 [1, 0, 1] 2114
+# independent direct sum (numpy, finite-difference Hessian) at the grid point where Rust found its minimum
+pot 0 r 1.0 t [1, 0, 1]/8 rcut 8.0: points 2108  eigenvalues [ 0.15144982  5.26040421 20.76199404]
+pot 1 r 1.0 t [4, 4, 0]/8 rcut 8.0: points 2108  eigenvalues [ -5.43327554 100.43766553 258.81172389]
+pot 2 r 1.19 t [1, 0, 1]/8 rcut 8.0: points 2114  eigenvalues [0.02430494 0.16191995 0.92122623]
+pot 1 r 1.4142135623730951 t [1, 0, 0]/8 rcut 8.0: points 2122  eigenvalues [ 5.71754451  5.71754784 35.08428271]
+# cut-off sensitivity, potential 0 (slowest decay), r = 1, grid 16
+1.00 3.862259e-2 1.585e-4 [15, 1, 0] 2108
+1.00 3.912929e-2 1.606e-4 [1, 15, 0] 7126
+1.00 3.921205e-2 1.610e-4 [1, 0, 1] 16236
+1.00 3.923771e-2 1.611e-4 [1, 0, 1] 53510
