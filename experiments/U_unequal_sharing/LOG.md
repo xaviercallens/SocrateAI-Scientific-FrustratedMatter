@@ -7,3 +7,5 @@
   Lowensohn et al. PRX 2019; Wang et al. Nano Lett. 2017; Thaner et al. JACS 2016. Not opened: Leunissen et al. Nature 2005;
   the preprint itself by the sub-agent (I read its PDF earlier).
 - PREREG frozen (sha256 in PREREG.sha256) before any code of this track was written.
+- Run: `u_output.txt` (all checks pass), `u_mutant_output.txt` (mutant caught). Lean file compiled at the first attempt.
+- No error to record for this track so far.
