@@ -53,3 +53,18 @@ Before any of these: read the paper (lattices obtained, binary or not, simulatio
 - https://www.sciencedaily.com/releases/2026/11/261104012248.htm
 - https://phys.org/news/2026-11-flexible-connectors-enable-materials-built.html
 - not readable from here: the SciTechDaily page sent by the owner, the Nature Materials page, the ChemRxiv page.
+
+## Addendum, 25 Dec 2026, late evening — the preprint was read (PDF supplied by the owner)
+ChemRxiv v2, main text and SI section 7. What the press texts left open is now known:
+- The system is a mixture of two oppositely charged species (gold cores 11.1 to 25.5 nm, PEG grafts of 3.5 or 10 kDa ending
+  in COOH or NH2), assembled by slow dilution of NaCl (ionic strength of order 1 to 20 mM, Debye length below 10 nm).
+- Lattices: CsCl-, Th3P4- and NaCl-type for equal particles of decreasing core size (coordination 8:8, 8:6, 6:6; equivalent
+  hard-sphere packing 0.68, 0.58, 0.52); with unequal pairs, CaF2 and beta-UH3 types (claimed first realisations in
+  nanoparticle superlattices) and an inverted Th3P4.
+- Mechanism proposed: each contact recruits a fraction f of the chain ends (21 %, 17 %, 11 % in two-particle
+  coarse-grained simulations), so the coordination is capped near 1/f.
+- SI 7 computes Madelung energies of NaCl and CsCl with a screened Coulomb plus brush potential and finds CsCl lower in
+  their conditions: this is exactly a charged lattice sum of the kind studied in this repository.
+So the link with our charged-lattice work, left open above, exists, and it is their own baseline. Track V
+(`experiments/V_spontaneous_valency/`) re-does that baseline with complete sums. The three leads L1 to L3 above are
+superseded by the three leads of that track.
