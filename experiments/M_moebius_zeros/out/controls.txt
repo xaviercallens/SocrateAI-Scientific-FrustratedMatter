@@ -1,0 +1,26 @@
+$ check_exact.py out/nacl1e7_b2000.txt
+  exact b_1887 = 0, float value -1.480e-15
+exact check n <= 2000: 1891 nonzero b_n, worst relative gap 7.731e-15 at n = 936, zero mismatches 0
+b_1..b_6 = -1/6, -1/3, 2/9, -5/6, 2/3, 2/9
+EXACT CHECK PASSED
+exit=0
+
+$ negative control: moebius_nacl 100000 out/flip2 flip2 ; check_exact.py out/flip2_b2000.txt   (must FAIL)
+exact check n <= 2000: 1891 nonzero b_n, worst relative gap 5.775e+02 at n = 936, zero mismatches 1
+b_1..b_6 = -1/6, -1/3, 2/9, -5/6, 2/3, 2/9
+EXACT CHECK FAILED
+exit=1
+
+$ check_exact.py out/flip2_b2000.txt flip2   (same flip on the exact side: must PASS)
+exact check n <= 2000: 1892 nonzero b_n, worst relative gap 2.043e-14 at n = 726, zero mismatches 0
+b_1..b_6 = -1/6, 1/3, 2/9, -5/6, 2/3, -14/9
+EXACT CHECK PASSED
+exit=0
+
+$ zref.py 2.5 1.6 2.24 2.0 1.752
+Z(0.5) = -1.7475645946331821906  gap to -1.7475645946331822: 9.36e-18
+Z(2.5) = -4.3786011499334411029
+Z(1.6) = -3.3719093837703623246
+Z(2.24) = -4.1242794965579389614
+Z(2.0) = -3.8631638071965854864
+Z(1.752) = -3.5666693371796037519
