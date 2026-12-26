@@ -1,0 +1,57 @@
+=== Track B (B2) Independent Verification (50-digit mpmath + independent octant r_3) ===
+
+[1] Building independent r_3(n) table up to N = 100000 and cross-checking...
+  Brute-force 3D check (n <= 2000): mismatches = 0, r_3(1..6) = [6, 12, 8, 6, 24, 24]
+  Mismatches vs <repo>/experiments/B_bohr_frontier/verify_agy/coeffs_1e5.txt: 0
+  Mismatches vs <repo>/experiments/B_bohr_frontier/out/coeffs_1e5.txt: 0
+
+[2] Constants at N = 100000, s0 = 1.9414, r = 0.015 (sl = 1.9264) in 50-digit mpmath:
+  L (mpmath)                  = 32.7763840620335 (producer: 32.776384)
+  T_cube(1e5, 1.9264)         = 0.109846284183514 (producer: 1.098463e-01)
+  T_exact_sphere_int(1e5)     = 0.10952097959118 (strictly <= T_cube: True)
+  arcerr (M = 512)            = 0.00301670060685123 (producer: 3.016701e-03)
+  T_cube(1e4, 1.9264)         = 0.299816177358336 (producer: 2.998162e-01)
+  sum_(1e4 < n <= 1e5)        = 0.181528332175292 (producer: 1.815283e-01)
+  Loaded 9592 prime phases <= 100000 from <repo>/experiments/B_bohr_frontier/out/ref_1e5_best_phases.txt
+
+[3] Centre evaluation Z_N(1.9414 + 0i) (K5c cross-check):
+  mpmath 50-digit: Re = 5.757237789733951e-5, Im = -7.724884427677238e-6, |Z_N| = 5.808831669255908e-5
+  bohr eval (f64): Re = 5.757237789680924e-05, Im = -7.724884427122251e-06, |Z_N| = 5.808831669195971e-05
+  |mpmath - rust_f64| = 7.676e-16
+
+[4] Recomputed Z_N at 6 equispaced circle points s_m = 1.9414 + 0.015 * exp(2*pi*i*m/6), m = 0..5:
+  m=0 (angle 0*pi/3, M=96 sample  0): Z_N = -1.352429296449e-01 +1.800438125228e-02i | |Z_N|_mpmath = 1.364361e-01, |Z_N|_rouche_rerun = 1.364361e-01 (|diff|=5.94e-09, |mp-rust|=6.03e-16)
+  m=1 (angle 1*pi/3, M=96 sample 16): Z_N = -8.602264656061e-02 -1.075960338787e-01i | |Z_N|_mpmath = 1.377563e-01, |Z_N|_rouche_rerun = 1.377563e-01 (|diff|=1.47e-08, |mp-rust|=1.01e-15)
+  m=2 (angle 2*pi/3, M=96 sample 32): Z_N = +5.108237065023e-02 -1.312066788842e-01i | |Z_N|_mpmath = 1.407999e-01, |Z_N|_rouche_rerun = 1.407999e-01 (|diff|=3.79e-08, |mp-rust|=7.50e-16)
+  m=3 (angle 3*pi/3, M=96 sample 48): Z_N = +1.412446745720e-01 -1.909718974647e-02i | |Z_N|_mpmath = 1.425299e-01, |Z_N|_rouche_rerun = 1.425299e-01 (|diff|=4.08e-08, |mp-rust|=6.16e-16)
+  m=4 (angle 4*pi/3, M=96 sample 64): Z_N = +8.412677674505e-02 +1.132116254427e-01i | |Z_N|_mpmath = 1.410468e-01, |Z_N|_rouche_rerun = 1.410468e-01 (|diff|=4.64e-08, |mp-rust|=1.97e-15)
+  m=5 (angle 5*pi/3, M=96 sample 80): Z_N = -5.484280713469e-02 +1.266375460029e-01i | |Z_N|_mpmath = 1.380029e-01, |Z_N|_rouche_rerun = 1.380029e-01 (|diff|=4.14e-09, |mp-rust|=2.37e-15)
+
+[5] Recomputed Z_N at 6 circle points of M = 512 (k = 0, 64, 128, 192, 256, 384) vs producer out/rouche_1e5_r0.015.txt & rerun:
+  k=  0 (angle 0/512*pi): Z_N = -1.352429296449e-01 +1.800438125228e-02i | |Z_N|_mpmath = 1.364361e-01, |Z_N|_rerun = 1.364361e-01, |Z_N|_prod = 1.364361e-01 (max_diff=5.94e-09)
+  k= 64 (angle 128/512*pi): Z_N = -1.101786864033e-01 -8.171684629683e-02i | |Z_N|_mpmath = 1.371750e-01, |Z_N|_rerun = 1.371750e-01, |Z_N|_prod = 1.371750e-01 (max_diff=1.93e-08)
+  k=128 (angle 256/512*pi): Z_N = -2.141162206687e-02 -1.375756051386e-01i | |Z_N|_mpmath = 1.392318e-01, |Z_N|_rerun = 1.392318e-01, |Z_N|_prod = 1.392318e-01 (max_diff=3.79e-08)
+  k=192 (angle 384/512*pi): Z_N = +8.405584813742e-02 -1.138043374149e-01i | |Z_N|_mpmath = 1.414808e-01, |Z_N|_rerun = 1.414808e-01, |Z_N|_prod = 1.414808e-01 (max_diff=1.40e-08)
+  k=256 (angle 512/512*pi): Z_N = +1.412446745720e-01 -1.909718974647e-02i | |Z_N|_mpmath = 1.425299e-01, |Z_N|_rerun = 1.425299e-01, |Z_N|_prod = 1.425299e-01 (max_diff=4.08e-08)
+  k=384 (angle 768/512*pi): Z_N = +1.564661197027e-02 +1.386366636062e-01i | |Z_N|_mpmath = 1.395168e-01, |Z_N|_rerun = 1.395168e-01, |Z_N|_prod = 1.395168e-01 (max_diff=1.25e-08)
+
+  Re-run of rouche_check.py (M=512) matches committed out/rouche_1e5_r0.015.txt line-for-line: True
+
+[6] Check B2 N = 1e6 moments and tail constant (s0 = 1.9419, r = 0.005, sl = 1.9369):
+  N = 1e6: sum r_3 = 4188781436 (producer: 4188781436), sum n*r_3 = 2513265355783392 (producer: 2513265355783392)
+  N = 1e6: T_cube(1e6, 1.9369) = 0.0344991886958 (producer: 3.449919e-02)
+
+[7] Testing two independent mutants of rouche_check.py (written into verify_agy/, original untouched):
+  [Mutant B2-M1: omit /(2*s - 3) in tail(Nc, s)]
+    Mutated tail bound at N/10 = 10000, sl = 1.9264: T10_mut = 0.255683
+    Exact finite partial sum over (10000, 2000000]:          = 0.259951 (> T10_mut: True)
+    Unmutated rouche_check.py at M=48: exit=1 (correctly rejects M=48 since |Z_N|-arcerr = 0.1043 < T_true = 0.1098)
+    Mutant B2-M1 at M=48:              exit=0 -> SURVIVED (passes tail control & falsely CERTIFIED M=48!)
+      tail control: bound at N/10 = 2.556832e-01 >= absolute sum over (N/10, N] = 1.815283e-01 -> PASS
+      CERTIFIED: Z_chi has exactly 1 zero(s) in |s - (1.9414 + 0 i)| < 0.015; real part > 1.926400
+  [Mutant B2-M2: drop `- arcerr` in circle Rouché check]
+    Unmutated rouche_check.py at M=8: exit=1 (correctly rejects coarse M=8 where arcerr=0.193 > |Z_N|=0.136)
+    Mutant B2-M2 at M=8:              exit=0 -> SURVIVED (falsely CERTIFIED M=8!)
+    Mutant B2-M2 on controls K5a (shift exit=3) and K5b (notail exit=1): passes both controls without detection!
+
+Verification failures in producer's B2 claim: []

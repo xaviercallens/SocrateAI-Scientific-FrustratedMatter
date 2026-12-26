@@ -1,0 +1,67 @@
+=== 1. PREREG SHA-256 ===
+PREREG.md: OK
+e8710ddf2d2bfc5d823ec478eba616cee58231bb3a066289ec3c5a2460fb4773  PREREG.md
+=== 2. Git branch & HEAD & status ===
+agora/agy/verify-track-w
+0d06a889c89a69e0c68b5f2dd11aeb4f0e3aaca4
+?? experiments/W_valency_followup/verify_agy/
+=== 3. Git commit history for experiments/W_valency_followup and V_spontaneous_valency ===
+COMMIT 0d06a889c89a69e0c68b5f2dd11aeb4f0e3aaca4 | 2026-12-25 23:34:15 +0100 | Xavier Callens | Track W: Lean 4 file for the ligand-budget model (three theorems; #print axioms: propext, Classical.choice, Quot.sound for each) and an assessment of what a Lean bridge would bring to the paper — no tier promoted
+
+ experiments/W_valency_followup/LEAN_EVALUATION.md  | 40 ++++++++++++++++
+ .../W_valency_followup/lean/BudgetModel.lean       | 55 ++++++++++++++++++++++
+ .../W_valency_followup/lean/build_output.txt       |  7 +++
+ 3 files changed, 102 insertions(+)
+COMMIT 4e7c5d80abefc797ad0c32522f7c2d53dc7fa464 | 2026-12-25 23:26:50 +0100 | Xavier Callens | Track W: result — W1 certificate closes (CsCl below NaCl at every screening, Arb, three pieces); W2-a refuted (Th3P4 above NaCl at x = 6 and 8), W2-b held; W3 held (the minimal ligand-budget model never selects Th3P4) — tiers proposed only, no tier promoted
+
+ experiments/W_valency_followup/RESULT.md         |  58 +++++++++++
+ experiments/W_valency_followup/w1_certificate.py | 121 +++++++++++++++++++++++
+ experiments/W_valency_followup/w1_output.txt     |  27 +++++
+ experiments/W_valency_followup/w23.py            |  93 +++++++++++++++++
+ experiments/W_valency_followup/w23_output.txt    |  41 ++++++++
+ 5 files changed, 340 insertions(+)
+COMMIT 63672ac2fec66e33d649c55fa0ccaa53725caec5 | 2026-12-25 23:17:04 +0100 | Xavier Callens | Track W: PREREG frozen — certified CsCl/NaCl baseline (W1), Th3P4 and fluorite (W2), minimal ligand-budget model (W3) — no tier promoted
+
+ experiments/W_valency_followup/PREREG.md     | 69 ++++++++++++++++++++++++++++
+ experiments/W_valency_followup/PREREG.sha256 |  1 +
+ 2 files changed, 70 insertions(+)
+COMMIT fbf673fea550d9e7b57c3f929c0a8b364a6b7f79 | 2026-12-25 22:37:25 +0100 | Xavier Callens | Track V: result — CsCl below NaCl at every screening at equal contact (my window prediction refuted), order reversed at equal density (held), the paper's 4 mM statement reproduced, its low-salt crossing not reproduced at 0.2 mM (exploratory: three-shell cut); reading note completed from the PDF — tier X proposed, no tier promoted
+
+ experiments/V_spontaneous_valency/RESULT.md        |  65 ++++++++++
+ .../V_spontaneous_valency/explore_three_shells.py  |  25 ++++
+ .../explore_three_shells_output.txt                |   4 +
+ experiments/V_spontaneous_valency/trackv2.py       | 139 +++++++++++++++++++++
+ .../V_spontaneous_valency/trackv2_half_output.txt  |   7 ++
+ .../V_spontaneous_valency/trackv2_output.txt       |  65 ++++++++++
+ 6 files changed, 305 insertions(+)
+COMMIT e12022ef52103933d504d347d5cfae6f44f30e33 | 2026-12-25 22:20:59 +0100 | Xavier Callens | Track V: first round stopped on its control (my thresholds were wrong: first-order screening term, CsCl second shell); failed output kept; dated addendum with corrected controls before the second run — no tier promoted
+
+ .../V_spontaneous_valency/ADDENDUM_2026-12-25.md   |  27 +++++
+ experiments/V_spontaneous_valency/PREREG.sha256    |   1 +
+ experiments/V_spontaneous_valency/trackv.py        | 110 +++++++++++++++++++++
+ .../V_spontaneous_valency/trackv_output.txt        |  17 ++++
+ .../trackv_output_round1_failed.txt                |  17 ++++
+ 5 files changed, 172 insertions(+)
+COMMIT 5a6f07a62ac26f71fb42195f102fce93b9102ca6 | 2026-12-25 22:17:35 +0100 | Xavier Callens | Track V: PREREG frozen — three leads next to Sbalbi et al. (isotropic Yukawa baseline at equal contact, their SI 7 with complete sums, equal density) — no tier promoted
+
+ experiments/V_spontaneous_valency/PREREG.md     | 74 +++++++++++++++++++++++++
+ experiments/V_spontaneous_valency/PREREG.sha256 |  1 +
+ 2 files changed, 75 insertions(+)
+=== 4. Lean toolchain version ===
+Lean (version 4.34.0-rc2, x86_64-unknown-linux-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)
+=== 5. List files in V_spontaneous_valency ===
+total 80
+drwxrwxr-x  2 <user> <user> 4096 Dec 25 23:52 .
+drwxrwxr-x 13 <user> <user> 4096 Dec 25 23:52 ..
+-rw-rw-r--  1 <user> <user> 2167 Dec 25 23:52 ADDENDUM_2026-12-25.md
+-rw-rw-r--  1 <user> <user> 6276 Dec 25 23:52 PREREG.md
+-rw-rw-r--  1 <user> <user>  165 Dec 25 23:52 PREREG.sha256
+-rw-rw-r--  1 <user> <user> 5306 Dec 25 23:52 RESULT.md
+-rw-rw-r--  1 <user> <user> 1694 Dec 25 23:52 explore_three_shells.py
+-rw-rw-r--  1 <user> <user>  874 Dec 25 23:52 explore_three_shells_output.txt
+-rw-rw-r--  1 <user> <user> 7982 Dec 25 23:52 trackv.py
+-rw-rw-r--  1 <user> <user> 9216 Dec 25 23:52 trackv2.py
+-rw-rw-r--  1 <user> <user>  629 Dec 25 23:52 trackv2_half_output.txt
+-rw-rw-r--  1 <user> <user> 4561 Dec 25 23:52 trackv2_output.txt
+-rw-rw-r--  1 <user> <user>  954 Dec 25 23:52 trackv_output.txt
+-rw-rw-r--  1 <user> <user>  954 Dec 25 23:52 trackv_output_round1_failed.txt

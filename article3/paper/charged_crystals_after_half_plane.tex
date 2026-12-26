@@ -1,0 +1,196 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{fontspec}
+\setmonofont{DejaVu Sans Mono}[Scale=0.78]
+\usepackage{amsmath,amssymb,booktabs,enumitem,tabularx}
+\usepackage{xurl}
+\emergencystretch=3em
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newcommand{\ABstatus}{\input{ab_status.tex}}
+
+\title{\textbf{Charged crystals after the zero-free half-plane}\\[0.3em]
+\large The sign of the lattice sum on the real axis, the M\"obius inversion of rock salt,\\
+and an out-of-sample test of the two-shell rule for the heights of the zeros}
+\author{Xavier Callens (SocrateAI Lab)\\[0.2em]
+\small Prepared with AI assistance: Claude Code (Anthropic) as producer,\\ \small agy (Google Gemini) as cross-family verifier.\\
+\small Repository: \texttt{SocrateAI-Scientific-FrustratedMatter}, folders \texttt{experiments/} and \texttt{article3/}}
+\date{Version 1.0, 26 December 2026 --- not peer reviewed --- no epistemic tier set\\[0.2em]
+\small \href{https://doi.org/10.5281/zenodo.25661957}{doi:10.5281/zenodo.25661957}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent For an ionic crystal, let $Z(s)=\sum_{x\neq0}q(x)\,|x|^{-2s}$ be the charge-signed lattice sum seen from one ion,
+continued analytically; $-Z(1/2)$ is the Madelung constant. A first article gave half-planes without zeros for rock
+salt, CsCl and zinc blende. This sequel reports three things, each with its limits.
+(1)~\emph{Certified:} $Z$ is negative on the whole real interval from $0.501$ to the edge of the zero-free half-plane, for
+the three crystals (interval arithmetic, every box decided).
+(2)~\emph{Floating point:} the Dirichlet inverse of the rock-salt sum has coefficients whose partial sums of absolute values
+grow like $N^{1.948}$ up to $N=10^7$; if this exponent is the true one, the certified half-plane $2.24$ is not sharp. This
+was a conjecture; a follow-up now encloses the supremum of the real parts of the zeros between $1.9369$ and $1.97625$
+(ball arithmetic for the lower bound, double precision with a stated allowance for the upper one; reviewed by a second
+model family, no tier set).
+(3)~\emph{Floating point, preregistered:} the rule ``the heights of the zeros follow the beat period of the first two
+shells'' was frozen and then tested on five cases that had not served to find it. It is supported for ideal wurtzite
+(12 of 12 zeros) and for perovskite seen from the A site (13 of 16), refuted for cuprite (4 of 9), and undecided for two
+cases with too few zeros. A proposed index meant to say in advance which crystals obey the rule could not be tested: too
+few cases.
+Nothing here is claimed to be new physics; several predictions of the authors failed and are reported.
+\end{abstract}
+
+\section{Status of this text}
+The computations were produced by Claude Code and cross-checked by a verifier of another model family (agy) working in an
+isolated copy with its own code. Sections~\ref{sec:E} and~\ref{sec:M}: cross-checked on 25 December 2026; the verifier's
+report and the producer's reading of its seven findings are in \texttt{experiments/VERIFY\_agy\_M\_E\_2026-12-25/}.
+The follow-up paragraph of Section~\ref{sec:M}: produced and cross-checked on 26 December 2026
+(\texttt{experiments/B\_bohr\_frontier/verify\_agy/}); the review covers the bounds quoted, not our reading of~\cite{HW}.
+Section~\ref{sec:AB}: \ABstatus\
+No epistemic tier is set; that decision is the owner's. No third party was contacted.
+
+\section{Setting}
+Coordinates are integers; $a(n)$ is the total charge on the shell $|x|^2=n$, so that $Z(s)=\sum_n a(n)\,n^{-s}$ where this
+converges, and elsewhere by the usual theta--Mellin continuation. The first article \cite{A1} certifies that $Z$ has no zero
+for $\mathrm{Re}\,s\ge 2.24$ (rock salt), $2.31$ (CsCl), $2.20$ (zinc blende), and later rounds of the same programme give
+such abscissas for cuprite, perovskite and ideal wurtzite.
+
+\section{The sign on the real axis (certified)}\label{sec:E}
+\begin{center}\small\begin{tabular}{lllr}\toprule
+crystal & interval & boxes & largest upper bound of $Z$\\\midrule
+rock salt & $[0.55,\,2.24]$ & 170 & $-1.7871$\\
+CsCl & $[0.55,\,2.310]$ & 177 & $-0.3282$\\
+zinc blende & $[0.55,\,2.200]$ & 166 & $-0.2660$\\\bottomrule\end{tabular}\end{center}
+Both predictions (no real zero) were frozen beforehand and held. Outside the preregistration, $[0.501,0.55]$ is certified
+negative as well, and the value at $1/2$ is a ball that excludes $0$; the open piece $]1/2,\,0.501[$ is not covered.
+CsCl and zinc blende are written in doubled coordinates: the values depend on that scale, the sign does not.
+
+\paragraph{Method.} With $E(a,x)=x^{-a}\Gamma(a,x)$,
+\[\pi^{-s}\Gamma(s)Z(s)=\sum_{n\ge1}a(n)E(s,\pi n)+P^{-3}\sum_{m\ge1}D(m)\,E\!\left(\tfrac32-s,\tfrac{\pi m}{P^2}\right)-\frac1s,\]
+$D(m)$ being the structure-factor sum of the cell of side $P$. Three short arguments carry the certificate: $E(a,x)$ is
+increasing in $a$, which encloses it on a box by its values at the two ends; and two explicit tail bounds. They are written
+in full in \texttt{experiments/E\_real\_axis\_sign/RESULT.md}; the verifier re-ran the three certificates (same boxes, same bounds), recomputed 61 points per crystal by two other
+methods (largest gap $1.3\cdot10^{-26}$), and found one displayed arithmetic step false as printed ($0.76294$, not below $0.76$);
+the bound actually used is larger and is not affected.
+
+\paragraph{Controls.} The Madelung constants are recovered to $10^{-15}$ or better; a planted zero is not certified away;
+a dropped pole term is caught. The first run had failed (undecided boxes next to $3/2$, a loss of precision of the tool,
+not a zero); the enclosure was corrected, thresholds unchanged, the failed output kept. After the verifier showed two wrong
+evaluators that the first controls let through, a control of the enclosure itself was added; it catches both. That added
+control has not been re-read by the verifier.
+
+\paragraph{Limit.} A sign certificate does not see every mistake: flipping the sign of the second shell changes the value
+but not the sign. Only the value controls see it.
+
+\section{The M\"obius inversion of rock salt (floating point; a conjecture)}\label{sec:M}
+Let $b$ be the Dirichlet inverse of $a$ for rock salt and $A(N)=\sum_{n\le N}|b_n|$. The local slope
+$p(N)=\log_{10}\bigl(A(N)/A(N/10)\bigr)$ is
+\begin{center}\small\begin{tabular}{lccccc}\toprule
+$N$ & $10^3$ & $10^4$ & $10^5$ & $10^6$ & $10^7$\\\midrule
+$p(N)$ & 1.9389 & 1.9633 & 1.9505 & 1.9484 & 1.9484\\\bottomrule\end{tabular}\end{center}
+Three frozen predictions held (the slope lies in $[1.70,2.24]$; the product $Z(2.5)\sum b_n n^{-2.5}$ is $1$ to
+$4\cdot10^{-6}$; the partial products at $s=1.6$ do not settle). A fourth, on the order of the slopes of three crystals,
+\emph{could not be run as written}: for CsCl and zinc blende the first coefficient is zero and the inverse is not an
+ordinary Dirichlet series. Nothing was substituted.
+
+\paragraph{Reading.} By a theorem of Hewitt and Williamson \cite{HW} (read by us in a secondary source only), the abscissa
+of absolute convergence of $1/Z$ is the infimum of the $\sigma\ge\sigma_a(Z)$ such that $|Z|$ is bounded below by a positive constant on $\mathrm{Re}\,s\ge\sigma$.
+If the slope converges to about $1.95$ --- which a finite computation cannot establish --- then $|Z|$ is bounded below to
+the right of $1.95$ and not to the left: the certified half-plane $2.24$ would not be sharp, and $Z$ would come arbitrarily
+close to zero near $\mathrm{Re}\,s=1.95$, although the right-most zero known below height 200 has real part $1.7521$.
+In physical terms, for a pair interaction with a tail $r^{-m}$ the inversion converges absolutely for $m\ge4.48$ and cannot
+for $m\le3.50$ (both follow from \cite{A1} and \cite{HW}); the computation suggests a threshold near $m=3.90$.
+For an exponential tail the inversion always converges, so the statement says nothing about the short-range potentials
+used in practice.
+
+\paragraph{Limits.} A local slope is not a limit. Double precision was checked against exact rationals for $n\le2000$
+only by the producer; the verifier recomputed $A(N)$ up to $10^7$ in exact rationals (largest relative gap with the printed values $4.3\cdot10^{-13}$).
+The reference values of $Z$ come from numerical quadrature without a rigorous error bound.
+
+\section{Do the first two shells order the zeros? An out-of-sample test}\label{sec:AB}
+\paragraph{The rule.} A sum reduced to its first two shells, $a_1n_1^{-s}+a_2n_2^{-s}$, vanishes exactly on one vertical
+line, at heights $kT_2$ if $a_1a_2<0$ and $(k+\tfrac12)T_2$ if $a_1a_2>0$, with $T_2=2\pi/\ln(n_2/n_1)$. An earlier round
+(F45) found, on certified counts, that the zeros of zinc blende stay within $0.1\,T_2$ of these heights (11 of 11) while
+those of CsCl do so less (6 of 9, hypothesis refuted by its own threshold).
+
+\paragraph{What was frozen.} For five cases not used so far --- cuprite seen from O, perovskite $ABO_3$ seen from A, B and O,
+ideal wurtzite seen from Zn --- the period, the phase, the window (real part from $1.55$ to the certified zero-free
+abscissa, heights 10 to 300), the criterion of F45 (supported if the binomial tail with band probability $0.2$ is below
+$10^{-3}$; undecided below 8 zeros), an index $\rho$ computed from the first three shells, and the producer's own
+estimates. The file and its hashes were committed before any scan.
+
+\begin{center}\small\begin{tabular}{lrrrrl}\toprule
+case & $\rho$ & zeros $n$ & in band & tail & verdict\\\midrule
+zinc blende (control) & 0.700 & 11 & 11 & $2\cdot10^{-8}$ & as F45\\
+CsCl (control) & 4.000 & 9 & 6 & $3\cdot10^{-3}$ & as F45\\\midrule
+ideal wurtzite & 0.080 & 12 & 12 & $4\cdot10^{-9}$ & \textbf{supported}\\
+perovskite, from A & 0.306 & 16 & 13 & $2\cdot10^{-7}$ & \textbf{supported}\\
+cuprite, from O & 1.239 & 9 & 4 & $0.086$ & \textbf{refuted}\\
+perovskite, from B & 1.391 & 2 & 2 & --- & undecided ($n<8$)\\
+perovskite, from O & 1.500 & 3 & 3 & --- & undecided ($n<8$)\\\bottomrule\end{tabular}\end{center}
+The prediction that $\rho$ orders the cases (rank correlation below $-0.5$) is \textbf{undecided by its own rule}: three
+cases have enough zeros, four were required. The producer's estimates were right for the three decided cases and wrong for
+the two undecided ones and for the index.
+
+\paragraph{Observations made after the run; they prove nothing.} On the three decided cases the fraction in band
+decreases as $\rho$ increases ($1.00$, $0.81$, $0.44$); pooled with the two in-sample crystals the order is no longer
+monotone ($1.00$, $0.81$, $1.00$, $0.44$, $0.67$). Cuprite is the only case with equal signs. Wurtzite and zinc blende
+share $T_2$ and give 12 of 12 and 11 of 11. A sufficient condition of Rouch\'e
+type, derived before the run ($\rho\,(n_3/n_1)^{0.1T_2}<0.467$), is \emph{not} satisfied by zinc blende, which is aligned
+all the same: that condition does not explain the data.
+
+\paragraph{Verification.} The verifier recomputed every zero with its own evaluator (ball arithmetic, 42 digits) and
+counted the zeros of each window by the argument principle in floating point. It found one zero that our first scan had
+missed on the edge of the grid (wurtzite, $1.5537+83.4403\,i$); the table above is the corrected one, obtained by a
+rescan with a margin, and no verdict changed. It also corrected two sentences of our first reading.
+
+\paragraph{Limits.} Floating point; completeness of the lists is checked in floating point, not certified; one window
+per case; the index was defined the same day by the producer.
+
+\paragraph{Follow-up of 26 December 2026: a certified enclosure.} Let $\sigma^*$ be the supremum of the real parts of
+the zeros of $Z$. A later round (repository, track~B; preregistered) gives
+\[1.9369\ <\ \sigma^*\ \le\ 1.97625 .\]
+\emph{Lower bound.} A numerical search over the phases $\chi(p)$ of the primes up to $10^6$ finds a completely
+multiplicative unimodular $\chi$ for which $Z_\chi(s)=\sum(-1)^n r_3(n)\chi(n)n^{-s}$ nearly vanishes at $s=1.9419$; a
+Rouch\'e argument in ball arithmetic (256 points of a circle, a Lipschitz bound on the arcs, a rigorous tail) then proves
+that $Z_\chi$ has exactly one zero in $|s-1.9419|<0.005$. By Bohr's equivalence theorem \cite{Ap}, $Z$ and $Z_\chi$ take the
+same values in every open half-plane to the right of $3/2$, so $Z$ has zeros of real part above $1.9369$. They are not
+located. \emph{Upper bound.} Writing $n=km$ with $m$ of the form $2^a3^b5^c$ and $k$ prime to $30$, and bounding each
+group of terms with the same $k$ by its modulus, gives a lower bound of $|Z_\chi(\sigma)|$ that depends on three phases
+only; a branch and bound on the 3-torus proves it positive (at least $1.4\cdot10^{-8}$) for every $\chi$ and every
+$\sigma\in[1.97625,2.30]$, and the first shell dominates beyond. The boxes are evaluated in double precision with a stated
+rounding allowance, the constants in ball arithmetic.
+A second model family reviewed both arguments, recomputed samples with its own code and found no error in them; it found
+three weaknesses in our controls, corrected since; it did not recompute the circle at $N=10^6$.
+So the half-plane $2.24$ of \cite{A1} was not sharp, and the right-most zeros are not those seen at low height ($1.7521$).
+In our reading of \cite{HW} (not reviewed), the same two facts say that the inversion converges absolutely for
+$\mathrm{Re}\,s>1.97625$ and does not for $\mathrm{Re}\,s<1.9369$, that is, for tails $r^{-m}$ with $m>3.9525$ and
+$m<3.8738$; the slope $1.9484$ read above lies inside. The value of $\sigma^*$ is not determined: the search settles near
+$1.942$ at $N=10^6$ in a single basin, the slope is $1.948$ at $N=10^7$, and we cannot say which is closer.
+No statement is made on any other function; zeros in the half-plane of absolute convergence are expected for a series
+without Euler product.
+The method is not ours: for a function of Davenport--Heilbronn type the supremum is known in closed form \cite{BG}, and
+a paper on Epstein zeta functions of binary forms of class number two \cite{BM}, which we could not obtain, is reported
+to evaluate it numerically. What we did not find in the literature is a value, or an enclosure, for a
+three-dimensional lattice sum; we claim no priority beyond that, and none before \cite{BM} has been read.
+
+\section{What is not shown}
+No mechanism for the alignment; no statement on real materials (ideal structures, point charges, no temperature); the sharp
+abscissa of rock salt is enclosed, not determined, and nothing is said on that of the other sums. Three further leads are recorded and not started: a stability radius by
+Rouch\'e with a proved constant, the polytypes of silicon carbide, and taller windows for the two undecided cases.
+
+\paragraph{AI declaration.} Computations and text by Claude Code (Anthropic) under the direction of X.~Callens; cross-checks
+by agy (Google Gemini). The owner is responsible for the content.
+
+\begin{thebibliography}{9}\small
+\bibitem{A1} X.~Callens, \emph{Zero-free half-planes of charged lattice sums and beat-aligned zeros of rock salt} (article 1 of this programme), Zenodo,
+\href{https://doi.org/10.5281/zenodo.25485659}{10.5281/zenodo.25485659}.
+\bibitem{Ap} T.~M.~Apostol, \emph{Modular Functions and Dirichlet Series in Number Theory}, 2nd ed., Springer, 1990,
+ch.~8 (Bohr's equivalence theorem).
+\bibitem{HW} E.~Hewitt, J.~H.~Williamson, \emph{Note on absolutely convergent Dirichlet series}, Proc. Amer. Math. Soc. 8
+(1957) (not accessed; statement taken from a secondary source listed in \texttt{docs/LITERATURE\_2026-12-23.md}).
+\bibitem{BG} E.~Bombieri, A.~Ghosh, \emph{Around the Davenport--Heilbronn function}, Russian Math. Surveys 66 (2011) 221
+(read in the Russian original).
+\bibitem{BM} E.~Bombieri, J.~Mueller, \emph{On the zeros of certain Epstein zeta functions}, Forum Math. 20 (2008) 359
+(not obtained; known second-hand).
+\end{thebibliography}
+\end{document}

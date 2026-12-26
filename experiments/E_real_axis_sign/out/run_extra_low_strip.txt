@@ -1,0 +1,23 @@
+# extra, outside the preregistered intervals: the strip between 0.501 and 0.55 (the tail bound of the second sum needs s >= 1/2,
+# and outward rounding of a box starting at 0.5 falls below 1/2, see the assertion failure in run_all.txt)
+
+$ sign_real_axis.py nacl 0.501 0.55
+crystal nacl  interval [0.501, 0.55]  mutant none  N=60 M=400 P=2  prec=110
+boxes certified negative: 5   undecided at width 1e-6: 0   evaluations: 5
+smallest certified box: 0.0098   largest certified upper bound of Z: [-1.7100908745375252460913669118637 +/- 1.61e-32]
+RESULT: Z < 0 CERTIFIED on the whole interval
+exit=0
+
+$ sign_real_axis.py cscl 0.501 0.55
+crystal cscl  interval [0.501, 0.55]  mutant none  N=60 M=1600 P=4  prec=110
+boxes certified negative: 5   undecided at width 1e-6: 0   evaluations: 5
+smallest certified box: 0.0098   largest certified upper bound of Z: [-0.97139163822064920459270846138824 +/- 1.59e-33]
+RESULT: Z < 0 CERTIFIED on the whole interval
+exit=0
+
+$ sign_real_axis.py zns 0.501 0.55
+crystal zns  interval [0.501, 0.55]  mutant none  N=60 M=1600 P=4  prec=110
+boxes certified negative: 5   undecided at width 1e-6: 0   evaluations: 5
+smallest certified box: 0.0098   largest certified upper bound of Z: [-0.89471165879038158140555739542495 +/- 3.26e-33]
+RESULT: Z < 0 CERTIFIED on the whole interval
+exit=0

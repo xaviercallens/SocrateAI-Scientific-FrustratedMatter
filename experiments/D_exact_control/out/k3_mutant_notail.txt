@@ -1,0 +1,3 @@
+tail control N0 = 10000: bound 0.000000e+00 >= absolute sum over (N0, N] + lower bound beyond N = 3.978676e-06, and within 10 % -> FAIL
+tail control N0 = 50000: bound 0.000000e+00 >= absolute sum over (N0, N] + lower bound beyond N = 4.320555e-07, and within 10 % -> FAIL
+exit 1

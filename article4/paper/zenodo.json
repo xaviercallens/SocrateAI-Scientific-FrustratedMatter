@@ -1,0 +1,43 @@
+{
+  "metadata": {
+    "title": "The isotropic baseline behind \"spontaneous valency\": screened-Coulomb lattice sums for CsCl, NaCl and Th3P4, complete and certified, and a ligand-budget model that cannot produce the intermediate phase",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "description": "<p>Preprint, not peer reviewed, in English. Prepared with AI assistance (Claude Code as producer, agy / Gemini as cross-family verifier); the author is responsible for the content. A reading note on Sbalbi et al., \"Breaking symmetry in nanoparticle superlattices via spontaneous valency\" (ChemRxiv 10.26434/chemrxiv.15000576); no contact with its authors.</p><p>Results, each with its limits: (1) for equal and opposite point charges with a screened Coulomb interaction at equal contact distance, CsCl is below NaCl at every screening length (interval arithmetic and an elementary inequality); (2) with the formulas and the 4 mM parameters of the preprint, CsCl is lower at 4 mM as stated there, and a three-shell truncation is not safe at low salt; (3) at equal density the order is reversed; (4) Th3P4 lies between CsCl and NaCl at strong screening and above both at weak screening; (5) a ligand budget shared equally among contacts never has Th3P4 as its unique minimum (two-line inequality, checked in Lean 4).</p><p>Limits: point charges and ideal lattices, zero temperature, three or four structures only; the preprint's salt-dependent potentials were not used; several predictions of the author failed and are reported; no epistemic tier is set.</p><p><strong>Version 1.1 (26 December 2026):</strong> prior art added. The first result (CsCl below NaCl at every screening, for touching spheres at zero temperature) is already stated in the colloid literature (Hynninen, PhD thesis, Utrecht 2005, section 8.4; Leunissen et al., Nature 437, 235, Fig. 5a); what this text adds to it is the interval-arithmetic certificate and complete sums. Qualifiers from that literature (unequal charges, finite temperature, compression) are now listed. No equal-density comparison and no treatment of Th3P4 were found in what was read; two sources could not be obtained.</p>",
+    "creators": [
+      {
+        "name": "Callens, Xavier",
+        "affiliation": "SocrateAI Lab"
+      }
+    ],
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "nanoparticle superlattices",
+      "screened Coulomb",
+      "Yukawa",
+      "Madelung energy",
+      "CsCl",
+      "NaCl",
+      "Th3P4",
+      "interval arithmetic",
+      "Lean 4",
+      "preregistration"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.26434/chemrxiv.15000576",
+        "relation": "references",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "https://github.com/xaviercallens/SocrateAI-Scientific-FrustratedMatter",
+        "relation": "isSupplementedBy",
+        "scheme": "url"
+      }
+    ],
+    "language": "eng",
+    "version": "1.1",
+    "publication_date": "2026-12-26"
+  }
+}

@@ -1,0 +1,16 @@
+tail control N0 = 10000: bound 3.574915e-06 >= absolute sum over (N0, N] + lower bound beyond N = 3.572421e-06, and within 10 % -> PASS
+tail control N0 = 50000: bound 3.812905e-07 >= absolute sum over (N0, N] + lower bound beyond N = 3.812274e-07, and within 10 % -> PASS
+N = 100000, primes with a phase: 9592, centre 2.39228611 + 0 i, radius 0.002, M = 64
+L = 1.105991, tail T = 1.454481e-07, arc term L r pi/M = 1.085805e-04
+  sample 0: |Z_N| = 1.104289e-02
+  sample 8: |Z_N| = 1.061196e-02
+  sample 16: |Z_N| = 9.489576e-03
+  sample 24: |Z_N| = 8.211649e-03
+  sample 32: |Z_N| = 7.618718e-03
+  sample 40: |Z_N| = 8.212033e-03
+  sample 48: |Z_N| = 9.490202e-03
+  sample 56: |Z_N| = 1.061245e-02
+least |Z_N| on the samples = 7.618718e-03; margin least - arc - tail >= 7.509992e-03
+winding number of Z_N = 0
+NO ZERO in this disc (winding number 0)
+exit 3

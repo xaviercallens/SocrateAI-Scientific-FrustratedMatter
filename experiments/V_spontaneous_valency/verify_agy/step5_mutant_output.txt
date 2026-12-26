@@ -1,0 +1,8 @@
+== Step 5: Verifier Mutant Test (Omitting Yukawa self-energy `-kappa*erfc(kappa/(2*eta))` term) ==
+1. At x = 0 (Madelung control): |E_mut(0) - E_exact(0)| = 1.902e-58 (survives x=0 control!)
+2. Equal-contact D(1) at common eta=1.35: |D_mut(1) - D_exact(1)| = 2.518e-58 (cancels out of D(x)!)
+3. Individual energy corruption at x = 1: E_exact = -0.467341563884 vs E_mut(eta=1.35) = -0.767556372501 (err = -0.300215)
+4. Equal-density (E_NaCl - E_CsCl) at x = 1: exact = -0.05860992 vs mutant = -0.07499835 (corrupted by -0.016388 because eta = eta_0 / d_scale differs!)
+5. Two-eta invariance gate (eta=1.35 vs eta=1.85): |E_mut(1.35) - E_mut(1.85)| = 5.093433e-02, Arb overlap = False -> MUTANT KILLED: True
+
+STEP 5 MUTANT TEST PASSED (MUTANT KILLED).

@@ -1,0 +1,8 @@
+PASS good disc certified
+PASS planted: 8 samples are refused (arc term active)
+PASS shifted disc has winding number 0
+PASS mutant without tail refused
+
+real	3m57.591s
+user	3m56.370s
+sys	0m1.199s

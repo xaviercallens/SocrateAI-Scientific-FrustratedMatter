@@ -1,0 +1,5 @@
+# dens N = 10000 sigma = 1.6 lattice = nacl M = 2000 thin = 5 r_final = 0.14677660800390657 ; mean |F| at level 0 = 7.33883
+level    1 threshold 2.817065e0 log10 P = -1.0000 acceptance 0.999 (primes 2/3/5/7: 0.92/0.98/0.97/0.96)
+level    2 threshold 7.839337e-1 log10 P = -2.0000 acceptance 0.997 (primes 2/3/5/7: 0.86/0.97/0.93/0.91)
+level    3 threshold 2.474615e-1 log10 P = -3.0000 acceptance 0.993 (primes 2/3/5/7: 0.80/0.96/0.90/0.84)
+FINAL sigma = 1.6 N = 10000 level = 3 : log10 P(|F| < 0.14677660800390657) = -3.4510 (samples below: 708), E[|F'|^2 | |F| < r] = 47.78487, log10 rho = -0.6022

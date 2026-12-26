@@ -1,0 +1,40 @@
+coefficients: sum r_3 = 4188781436 (lattice count 4188781436), sum n r_3 = 2513265355783392 -> PASS
+tail control N0 = 100000: bound 9.501028e-02 >= absolute sum over (N0, N] + lower bound beyond N = 9.392578e-02, and within 10 % -> PASS
+tail control N0 = 500000: bound 4.676428e-02 >= absolute sum over (N0, N] + lower bound beyond N = 4.643853e-02, and within 10 % -> PASS
+N = 1000000, primes with a phase: 78498, centre 1.9419 + 0 i, radius 0.005, M = 256
+L = 32.089044, tail T = 3.449919e-02, arc term L r pi/M = 1.968959e-03
+  sample 0: |Z_N| = 4.598793e-02
+  sample 8: |Z_N| = 4.599820e-02
+  sample 16: |Z_N| = 4.603423e-02
+  sample 24: |Z_N| = 4.609470e-02
+  sample 32: |Z_N| = 4.617737e-02
+  sample 40: |Z_N| = 4.627918e-02
+  sample 48: |Z_N| = 4.639635e-02
+  sample 56: |Z_N| = 4.652448e-02
+  sample 64: |Z_N| = 4.665871e-02
+  sample 72: |Z_N| = 4.679391e-02
+  sample 80: |Z_N| = 4.692488e-02
+  sample 88: |Z_N| = 4.704651e-02
+  sample 96: |Z_N| = 4.715402e-02
+  sample 104: |Z_N| = 4.724317e-02
+  sample 112: |Z_N| = 4.731040e-02
+  sample 120: |Z_N| = 4.735301e-02
+  sample 128: |Z_N| = 4.736931e-02
+  sample 136: |Z_N| = 4.735863e-02
+  sample 144: |Z_N| = 4.732142e-02
+  sample 152: |Z_N| = 4.725916e-02
+  sample 160: |Z_N| = 4.717436e-02
+  sample 168: |Z_N| = 4.707041e-02
+  sample 176: |Z_N| = 4.695142e-02
+  sample 184: |Z_N| = 4.682207e-02
+  sample 192: |Z_N| = 4.668739e-02
+  sample 200: |Z_N| = 4.655259e-02
+  sample 208: |Z_N| = 4.642281e-02
+  sample 216: |Z_N| = 4.630298e-02
+  sample 224: |Z_N| = 4.619759e-02
+  sample 232: |Z_N| = 4.611058e-02
+  sample 240: |Z_N| = 4.604517e-02
+  sample 248: |Z_N| = 4.600378e-02
+least |Z_N| on the samples = 4.598778e-02; margin least - arc - tail >= 9.519634e-03
+winding number of Z_N = 1
+CERTIFIED: Z_chi has exactly 1 zero(s) in |s - (1.9419 + 0 i)| < 0.005; real part > 1.936900

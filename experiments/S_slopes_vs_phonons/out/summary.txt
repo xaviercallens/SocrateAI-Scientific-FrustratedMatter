@@ -1,0 +1,4 @@
+# generated from out/scan_pot*.txt: r in [0.60, 2.20] step 0.01, 4095 wave vectors, cut-off 16
+|x|^-6           values of r scanned: 161   ranges where the smallest eigenvalue is positive: [[0.99, 1.56]]
+|x|^-12          values of r scanned: 161   ranges where the smallest eigenvalue is positive: [[1.16, 1.59]]
+exp(-pi |x|^2)   values of r scanned: 161   ranges where the smallest eigenvalue is positive: [[0.94, 1.51]]

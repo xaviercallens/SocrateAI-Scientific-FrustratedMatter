@@ -1,0 +1,7 @@
+lattice fcc; coefficients: sum r_3 = 374656122 (lattice count 374656122), sum n r_3 = 44958681919392 -> PASS
+tail control N0 = 10000: bound 1.322784e+01 >= absolute sum over (N0, N] + lower bound beyond N = 1.292834e+01, and within 10 % -> PASS
+tail control N0 = 50000: bound 1.013972e+01 >= absolute sum over (N0, N] + lower bound beyond N = 1.000243e+01, and within 10 % -> PASS
+N = 100000, primes with a phase: 9592, centre 1.6887 + 0 i, radius 0.03, M = 256
+L = 191.154263, tail T = 9.061176e+00, arc term L r pi/M = 7.037447e-02
+FAIL at sample 0: |Z_N| = 9.744667e-01 does not exceed arc term + tail
+exit 1

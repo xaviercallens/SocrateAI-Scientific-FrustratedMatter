@@ -59,7 +59,7 @@ Its lattice ground state at that density is m.c.c., neither FCC nor BCC.
 ## What is open
 
 - Non-lattice competitors: periodic configurations with several particles per cell. This is the first prerequisite.
-- Finite temperature.
+- Finite temperature. Order of magnitude first: the largest gain of m.c.c. found is 4.0e-20 A1 (table P6-7), so no measurable consequence is known; the m.c.c. result is a statement of lattice geometry.
 - The phase diagram away from the self-dual line.
 - Which real soft-matter systems fall in this regime: microgels, star polymers, coated colloids, Rydberg-dressed atoms.
 

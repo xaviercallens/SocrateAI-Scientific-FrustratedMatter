@@ -1,0 +1,67 @@
+[C-M1 sc M=256 r=0.03]
+lattice sc; coefficients: sum r_3 = 132459676 (lattice count 132459676), sum n r_3 = 7947520716780 -> PASS
+tail control N0 = 10000: bound 3.161520e-01 >= absolute sum over (N0, N] + lower bound beyond N = 3.049654e-01, and within 10 % -> PASS
+tail control N0 = 50000: bound 1.574999e-01 >= absolute sum over (N0, N] + lower bound beyond N = 1.540951e-01, and within 10 % -> PASS
+N = 100000, primes with a phase: 9592, centre 1.8918 + 0 i, radius 0.03, M = 256
+L = 33.431695, tail T = 1.170777e-01, arc term L r pi/M = 1.230806e-02
+least |Z_N| on the samples = 3.089624e-01; margin least - arc - tail >= 1.795767e-01
+winding number of Z_N = 1
+CERTIFIED: Z_chi has exactly 1 zero(s) in |s - (1.8918 + 0 i)| < 0.03; real part > 1.861800
+[C-M1 sc M=8 r=0.03 (planted 8-sample control)]
+lattice sc; coefficients: sum r_3 = 132459676 (lattice count 132459676), sum n r_3 = 7947520716780 -> PASS
+tail control N0 = 10000: bound 3.161520e-01 >= absolute sum over (N0, N] + lower bound beyond N = 3.049654e-01, and within 10 % -> PASS
+tail control N0 = 50000: bound 1.574999e-01 >= absolute sum over (N0, N] + lower bound beyond N = 1.540951e-01, and within 10 % -> PASS
+N = 100000, primes with a phase: 9592, centre 1.8918 + 0 i, radius 0.03, M = 8
+L = 33.431695, tail T = 1.170777e-01, arc term L r pi/M = 3.938579e-01
+FAIL at sample 0: |Z_N| = 3.089709e-01 does not exceed arc term + tail
+EXIT=1
+[Baseline sc M=256 r=0.045 (should FAIL: true left-edge tail > |Z_N|)]
+lattice sc; coefficients: sum r_3 = 132459676 (lattice count 132459676), sum n r_3 = 7947520716780 -> PASS
+tail control N0 = 10000: bound 7.652179e-01 >= absolute sum over (N0, N] + lower bound beyond N = 7.398112e-01, and within 10 % -> PASS
+tail control N0 = 50000: bound 4.307488e-01 >= absolute sum over (N0, N] + lower bound beyond N = 4.220304e-01, and within 10 % -> PASS
+N = 100000, primes with a phase: 9592, centre 1.8918 + 0 i, radius 0.045, M = 256
+L = 47.149896, tail T = 3.373990e-01, arc term L r pi/M = 2.603773e-02
+  sample 0: |Z_N| = 4.523719e-01
+  sample 8: |Z_N| = 4.531713e-01
+  sample 16: |Z_N| = 4.551398e-01
+  sample 24: |Z_N| = 4.582493e-01
+  sample 32: |Z_N| = 4.624491e-01
+  sample 40: |Z_N| = 4.676611e-01
+  sample 48: |Z_N| = 4.737728e-01
+  sample 56: |Z_N| = 4.806306e-01
+  sample 64: |Z_N| = 4.880339e-01
+  sample 72: |Z_N| = 4.957307e-01
+  sample 80: |Z_N| = 5.034193e-01
+  sample 88: |Z_N| = 5.107556e-01
+  sample 96: |Z_N| = 5.173705e-01
+  sample 104: |Z_N| = 5.228960e-01
+  sample 112: |Z_N| = 5.269979e-01
+  sample 120: |Z_N| = 5.294126e-01
+  sample 128: |Z_N| = 5.299785e-01
+  sample 136: |Z_N| = 5.286576e-01
+  sample 144: |Z_N| = 5.255408e-01
+  sample 152: |Z_N| = 5.208359e-01
+  sample 160: |Z_N| = 5.148408e-01
+  sample 168: |Z_N| = 5.079086e-01
+  sample 176: |Z_N| = 5.004114e-01
+  sample 184: |Z_N| = 4.927087e-01
+  sample 192: |Z_N| = 4.851256e-01
+  sample 200: |Z_N| = 4.779399e-01
+  sample 208: |Z_N| = 4.713776e-01
+  sample 216: |Z_N| = 4.656162e-01
+  sample 224: |Z_N| = 4.607893e-01
+  sample 232: |Z_N| = 4.569945e-01
+  sample 240: |Z_N| = 4.543001e-01
+  sample 248: |Z_N| = 4.527508e-01
+least |Z_N| on the samples = 4.523548e-01; margin least - arc - tail >= 8.891815e-02
+winding number of Z_N = 1
+CERTIFIED: Z_chi has exactly 1 zero(s) in |s - (1.8918 + 0 i)| < 0.045; real part > 1.846800
+[C-M1 sc M=256 r=0.045 (FALSE CERTIFICATION by surviving mutant!)]
+lattice sc; coefficients: sum r_3 = 132459676 (lattice count 132459676), sum n r_3 = 7947520716780 -> PASS
+tail control N0 = 10000: bound 2.660403e-01 >= absolute sum over (N0, N] + lower bound beyond N = 2.565109e-01, and within 10 % -> PASS
+tail control N0 = 50000: bound 1.293365e-01 >= absolute sum over (N0, N] + lower bound beyond N = 1.265055e-01, and within 10 % -> PASS
+N = 100000, primes with a phase: 9592, centre 1.8918 + 0 i, radius 0.045, M = 256
+L = 31.358175, tail T = 9.514140e-02, arc term L r pi/M = 1.731702e-02
+least |Z_N| on the samples = 4.523548e-01; margin least - arc - tail >= 3.398964e-01
+winding number of Z_N = 1
+CERTIFIED: Z_chi has exactly 1 zero(s) in |s - (1.8918 + 0 i)| < 0.045; real part > 1.846800

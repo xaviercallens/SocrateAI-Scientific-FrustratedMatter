@@ -1,0 +1,44 @@
+{
+  "metadata": {
+    "title": "Charged crystals after the zero-free half-plane: the sign of the lattice sum on the real axis, the Möbius inversion of rock salt, and an out-of-sample test of the two-shell rule for the heights of the zeros",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "description": "<p>Preprint, not peer reviewed, in English. Prepared with AI assistance (Claude Code as producer, agy / Gemini as cross-family verifier); the author is responsible for the content.</p><p>Sequel to the article on zero-free half-planes of charged lattice sums. Three results, each with its limits: (1) certified by interval arithmetic: the charge-signed lattice sum is negative on the whole real interval from 0.501 to the edge of the zero-free half-plane for rock salt, CsCl and zinc blende; (2) floating point, a conjecture: the Dirichlet inverse of the rock-salt sum grows with exponent about 1.948 up to ten million, which would mean that the certified half-plane 2.24 is not sharp; a follow-up encloses the supremum of the real parts of the zeros of the rock-salt sum between 1.9369 and 1.97625 (certified lower bound by Rouché and Bohr equivalence; upper bound by a branch and bound in double precision with a stated rounding allowance); (3) floating point, preregistered: the rule that the heights of the zeros follow the beat period of the first two shells, tested on five cases not used to find it, is supported for ideal wurtzite (12 of 12) and perovskite seen from the A site (13 of 16), refuted for cuprite (4 of 9), undecided for two cases with too few zeros.</p><p>Limits: ideal structures and point charges; zero lists not certified complete; no epistemic tier is set; several predictions of the authors failed and are reported.</p>",
+    "creators": [
+      {
+        "name": "Callens, Xavier",
+        "affiliation": "SocrateAI Lab"
+      }
+    ],
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "Madelung constant",
+      "ionic crystals",
+      "lattice sums",
+      "Epstein zeta function",
+      "zeros",
+      "interval arithmetic",
+      "Möbius inversion",
+      "preregistration",
+      "wurtzite",
+      "perovskite",
+      "cuprite"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.25485659",
+        "relation": "continues",
+        "scheme": "doi"
+      },
+      {
+        "identifier": "https://github.com/xaviercallens/SocrateAI-Scientific-FrustratedMatter",
+        "relation": "isSupplementedBy",
+        "scheme": "url"
+      }
+    ],
+    "language": "eng",
+    "version": "1.0",
+    "publication_date": "2026-12-26"
+  }
+}

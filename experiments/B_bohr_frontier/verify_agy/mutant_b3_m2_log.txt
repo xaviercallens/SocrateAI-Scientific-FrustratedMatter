@@ -1,0 +1,4 @@
+strip [1.976250, 1.976875] N = 100000 K0 = 2000: 18892 grouped terms, C <= 0.157373, E <= 0.007876, T <= 0.055431, delta <= 5.69e-10, L = 8.1913 4.3325 2.1029
+strip [1.976250, 1.976875] N = 100000 K0 = 2000: leaves 1, covered fraction of the torus 0.000122070312, undecided 0, least lower bound 2.469892e-2, slack C+E+T+delta = 0.220681 -> CERTIFIED
+strip [1.920000, 1.945000] N = 100000 K0 = 2000: 18892 grouped terms, C <= 0.267598, E <= 0.389489, T <= 0.120039, delta <= 6.10e-10, L = 9.0743 4.9516 2.4049
+strip [1.920000, 1.945000] N = 100000 K0 = 2000: leaves 1, covered fraction of the torus 0.000015258789, undecided 0, least lower bound 4.603152e-2, slack C+E+T+delta = 0.777125 -> CERTIFIED

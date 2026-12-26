@@ -1,0 +1,8 @@
+FAIL good disc
+PASS planted: 8 samples are refused (arc term active)
+FAIL shift
+PASS mutant without tail refused
+
+real	0m8.876s
+user	0m8.678s
+sys	0m0.193s

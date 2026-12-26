@@ -1,0 +1,81 @@
+== Internal Control 0: Madelung constants at x = 0 (E(0) = -M/2) and eta-invariance ==
+  nacl: E(0) = [-0.87378229731659109531810601777219870 +/- 1.75e-36] | -2*E(0) = [1.7475645946331821906362120355444 +/- 2.60e-33] | eta1^eta2 overlap=True
+  cscl: E(0) = [-0.88133738653549419896783666031932215 +/- 4.42e-36] | -2*E(0) = [1.7626747730709883979356733206386 +/- 4.43e-32] | eta1^eta2 overlap=True
+  zns: E(0) = [-0.81902752669439471187501738817930973 +/- 2.69e-36] | -2*E(0) = [1.6380550533887894237500347763586 +/- 1.95e-32] | eta1^eta2 overlap=True
+
+== Internal Control 1: Arb ball vs explicit mpmath full-loop cross-check ==
+  x=0.05 nacl: |Arb(eta=1.50) - mpmath(eta=1.60)| <= 4.095e-46 [PASS]
+  x=0.05 cscl: |Arb(eta=1.50) - mpmath(eta=1.60)| <= 2.199e-46 [PASS]
+  x=0.05 zns : |Arb(eta=1.50) - mpmath(eta=1.60)| <= 6.548e-47 [PASS]
+  x=2.7  nacl: |Arb(eta=1.50) - mpmath(eta=1.60)| <= 3.815e-46 [PASS]
+  x=2.7  cscl: |Arb(eta=1.50) - mpmath(eta=1.60)| <= 2.294e-46 [PASS]
+  x=2.7  zns : |Arb(eta=1.50) - mpmath(eta=1.60)| <= 6.406e-47 [PASS]
+
+== Step 1a: Certified E_NaCl, E_CsCl, E_ZnS (Arb balls, verified at eta=1.35 and eta=1.85) ==
+x = 0.05 | E_nacl = [-0.8490212911959532556646 +/- 4.35e-23] (rad=5.90e-64) | E_cscl = [-0.8565747314789736567885 +/- 2.75e-23] (rad=6.41e-64) | E_zns = [-0.7942841798115408948022 +/- 1.38e-24] (rad=4.33e-64)
+x = 0.1  | E_nacl = [-0.8247381147893132542424 +/- 3.09e-23] (rad=5.89e-64) | E_cscl = [-0.8322866108360093377439 +/- 1.11e-23] (rad=6.43e-64) | E_zns = [-0.7700539397794206863945 +/- 7.22e-25] (rad=4.34e-64)
+x = 0.3  | E_nacl = [-0.7323695241484007966449 +/- 4.80e-23] (rad=5.88e-64) | E_cscl = [-0.7398655207716666449295 +/- 1.16e-23] (rad=6.40e-64) | E_zns = [-0.6782461670548619362079 +/- 3.37e-23] (rad=4.34e-64)
+x = 1    | E_nacl = [-0.4673415638843108944986 +/- 4.00e-23] (rad=5.86e-64) | E_cscl = [-0.4742699235217891065409 +/- 4.16e-23] (rad=6.42e-64) | E_zns = [-0.4191328387173540243345 +/- 3.21e-23] (rad=4.28e-64)
+x = 2.7  | E_nacl = [-0.1294957774339851497515 +/- 2.81e-23] (rad=5.17e-64) | E_cscl = [-0.1336323859881671600745 +/- 3.26e-24] (rad=3.25e-64) | E_zns = [-0.1063656657666421844384 +/- 4.84e-23] (rad=2.05e-64)
+x = 5    | E_nacl = [-0.01699368836184762999636 +/- 4.41e-24] (rad=1.26e-64) | E_cscl = [-0.01816517401728201301649 +/- 4.67e-24] (rad=6.84e-65) | E_zns = [-0.01264185685254570114538 +/- 5.34e-25] (rad=6.23e-65)
+x = 12   | E_nacl = [-1.825387352914168356808e-5 +/- 2.30e-27] (rad=2.42e-67) | E_cscl = [-2.207211726676009774849e-5 +/- 3.75e-27] (rad=6.20e-68) | E_zns = [-1.227740825811768361143e-5 +/- 4.74e-27] (rad=5.88e-68)
+
+== Step 1b: D(x) = E_NaCl(x) - E_CsCl(x) including x = 0, 0.05, 0.1 ==
+x = 0    | D(0)    = [0.007555089218903103649731 +/- 3.58e-25] | D > 0: True
+x = 0.05 | D(0.05) = [0.007553440283020401123971 +/- 8.44e-26] (rad=1.23e-63) | D > 0: True
+x = 0.1  | D(0.1 ) = [0.007548496046696083501520 +/- 2.02e-25] (rad=1.23e-63) | D > 0: True
+x = 0.3  | D(0.3 ) = [0.007495996623265848284541 +/- 4.66e-25] (rad=1.23e-63) | D > 0: True
+x = 1    | D(1   ) = [0.006928359637478212042382 +/- 4.40e-25] (rad=1.23e-63) | D > 0: True
+x = 2.7  | D(2.7 ) = [0.004136608554182010322969 +/- 2.72e-25] (rad=8.42e-64) | D > 0: True
+x = 5    | D(5   ) = [0.001171485655434383020130 +/- 2.56e-25] (rad=1.94e-64) | D > 0: True
+x = 12   | D(12  ) = [3.818243737618414180411e-6 +/- 4.49e-28] (rad=3.04e-67) | D > 0: True
+
+== Step 1c: Comparison with <repo>/experiments/V_spontaneous_valency/trackv2_output.txt and trackv2_half_output.txt ==
+-- Comparison vs trackv2_half_output.txt (12 decimal digits printed) --
+  x=0.3  nacl: producer_half=-0.732369523951 | verifier=-0.732369524148401 | |diff|=1.97e-10
+  x=0.3  cscl: producer_half=-0.739865520799 | verifier=-0.739865520771667 | |diff|=2.73e-11
+  x=0.3  zns : producer_half=-0.678246167031 | verifier=-0.678246167054862 | |diff|=2.39e-11
+  x=1    nacl: producer_half=-0.467341563884 | verifier=-0.467341563884311 | |diff|=3.11e-13
+  x=1    cscl: producer_half=-0.474269923522 | verifier=-0.474269923521789 | |diff|=2.11e-13
+  x=1    zns : producer_half=-0.419132838717 | verifier=-0.419132838717354 | |diff|=3.54e-13
+  x=2.7  nacl: producer_half=-0.129495777434 | verifier=-0.129495777433985 | |diff|=1.48e-14
+  x=2.7  cscl: producer_half=-0.133632385988 | verifier=-0.133632385988167 | |diff|=1.67e-13
+  x=2.7  zns : producer_half=-0.106365665767 | verifier=-0.106365665766642 | |diff|=3.58e-13
+  x=12   nacl: producer_half=-0.000018253874 | verifier=-0.000018253873529 | |diff|=4.71e-13
+  x=12   cscl: producer_half=-0.000022072117 | verifier=-0.000022072117267 | |diff|=2.67e-13
+  x=12   zns : producer_half=-0.000012277408 | verifier=-0.000012277408258 | |diff|=2.58e-13
+
+-- Comparison vs trackv2_output.txt E_L(x) entries --
+  x=0.3  nacl: producer=-0.732370         (K3 (6 dp) & V3 (-7.32370e-01)) | verifier=-7.323695241484008e-01 | |diff|=4.76e-07 <= 1e-06: True
+  x=0.3  cscl: producer=-0.739866         (K3 (6 dp)) | verifier=-7.398655207716667e-01 | |diff|=4.79e-07 <= 1e-06: True
+  x=0.3  zns : producer=-0.678246         (K3 (6 dp)) | verifier=-6.782461670548620e-01 | |diff|=1.67e-07 <= 1e-06: True
+  x=1    nacl: producer=-0.4673415638843  (K1 (13 dp)) | verifier=-4.673415638843109e-01 | |diff|=1.09e-14 <= 1e-13: True
+  x=1    cscl: producer=-0.4742699235218  (K1 shell sum (13 dp)) | verifier=-4.742699235217891e-01 | |diff|=1.09e-14 <= 1e-13: True
+  x=1    zns : producer=-0.4191328387174  (K1 shell sum (13 dp)) | verifier=-4.191328387173540e-01 | |diff|=4.60e-14 <= 1e-13: True
+  x=2.7  nacl: producer=-0.1294957774340  (K1 (13 dp)) | verifier=-1.294957774339852e-01 | |diff|=1.48e-14 <= 1e-13: True
+  x=2.7  cscl: producer=-0.1336323859882  (K1 (13 dp)) | verifier=-1.336323859881672e-01 | |diff|=3.28e-14 <= 1e-13: True
+  x=2.7  zns : producer=-0.1063656657666  (K1 (13 dp)) | verifier=-1.063656657666422e-01 | |diff|=4.22e-14 <= 1e-13: True
+  x=5    nacl: producer=-1.69937e-02      (V3 scale=1 (-1.69937e-02)) | verifier=-1.699368836184763e-02 | |diff|=1.16e-08 <= 1e-07: True
+  x=12   nacl: producer=-1.825387e-05     (K4 (-1.825387e-05)) | verifier=-1.825387352914168e-05 | |diff|=3.53e-12 <= 1e-11: True
+  x=12   cscl: producer=-2.207212e-05     (K4 (-2.207212e-05)) | verifier=-2.207211726676010e-05 | |diff|=2.73e-12 <= 1e-11: True
+  x=12   zns : producer=-1.227741e-05     (K4 (-1.227741e-05)) | verifier=-1.227740825811768e-05 | |diff|=1.74e-12 <= 1e-11: True
+
+-- Comparison vs trackv2_output.txt D(x) entries --
+  x=0.3 : producer D=+7.496e-03 | verifier D=+7.495996623265848e-03 | |diff|=3.38e-09
+  x=1   : producer D=+6.928e-03 | verifier D=+6.928359637478212e-03 | |diff|=3.60e-07
+  x=2.7 : producer D=+4.137e-03 | verifier D=+4.136608554182010e-03 | |diff|=3.91e-07
+  x=5   : producer D=+1.171e-03 | verifier D=+1.171485655434383e-03 | |diff|=4.86e-07
+  x=12  : producer D=+3.818e-06 | verifier D=+3.818243737618414e-06 | |diff|=2.44e-10
+
+-- Bonus check: Round-1 spherical cut at x = 0.05 (trackv_output_round1_failed.txt) vs exact Ewald --
+  x=0.05 nacl: round1_shell=-0.847094 | exact_ewald=-0.849021291196 | (-M/2+0.025)=-0.848782 | shell_err=+0.001927 | exact_minus_asymp=-2.387912e-04
+  x=0.05 cscl: round1_shell=-0.858028 | exact_ewald=-0.856574731479 | (-M/2+0.025)=-0.856337 | shell_err=-0.001453 | exact_minus_asymp=-2.372315e-04
+  x=0.05 zns : round1_shell=-0.794750 | exact_ewald=-0.794284179812 | (-M/2+0.025)=-0.794027 | shell_err=-0.000466 | exact_minus_asymp=-2.566798e-04
+
+-- V1-d check: 3-shell / exact Ewald at x = 12 and x = 2.7 --
+  x=12  nacl: e3/full = [1.00000249526 +/- 6.12e-13]
+  x=12  cscl: e3/full = [0.999973689526 +/- 3.21e-13]
+  x=2.7 nacl: e3/full = [1.00340651823 +/- 3.29e-12]
+  x=2.7 cscl: e3/full = [0.816652304502 +/- 4.14e-13]
+
+ALL STEP 1 CHECKS PASSED.

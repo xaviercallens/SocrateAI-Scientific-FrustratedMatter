@@ -1,0 +1,2 @@
+result lines read: 22; accepted as certified: 15; chain from 2.3 down to 1.976250 uses 15 strips, 2018648 boxes, least lower bound 1.424e-08
+COVERED: [1.976250, 2.3]

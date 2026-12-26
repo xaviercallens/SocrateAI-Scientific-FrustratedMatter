@@ -1,0 +1,41 @@
+== controls ==
+[PASS] generic code against track V at x = 12: NaCl -1.825387e-05, CsCl -2.207212e-05, ZnS -1.227741e-05
+[PASS] Th3P4 coordinates: 12 Th with Z in [8], 16 P with Z in [6]
+[PASS] fluorite coordination 8:4: [8]:[4]
+[PASS] alb2 c/a=1.08 coordination 12:6: [12]:[6]; like neighbours closer than contact: 3
+[PASS] alb2 c/a=1.0 coordination 12:6: [12]:[6]; like neighbours closer than contact: 3
+[PASS] alb2 c/a=0.9 coordination 12:6: [12]:[6]; like neighbours closer than contact: 3
+[PASS] mutant: Th3P4 with u = 0.10 loses the 8:6 coordination: Z [4]:[3]
+
+== W2: energy per particle at equal contact ==
+x                  cscl              nacl               zns             th3p4              caf2     alb2 c/a=1.08      alb2 c/a=1.0      alb2 c/a=0.9
+6         -7.216351e-03     -6.627762e-03     -4.784705e-03     -6.395576e-03     -4.742370e-03     +8.714255e-03     +5.600034e-03     +2.579471e-03
+8         -1.082400e-03     -9.567329e-04     -6.638230e-04     -9.461497e-04     -7.189985e-04     +2.745007e-03     +1.879302e-03     +1.058289e-03
+10        -1.562182e-04     -1.332066e-04     -9.051762e-05     -1.347047e-04     -1.040463e-04     +7.490661e-04     +5.146339e-04     +3.014168e-04
+12        -2.207212e-05     -1.825387e-05     -1.227741e-05     -1.882072e-05     -1.471096e-05     +1.900514e-04     +1.279467e-04     +7.425741e-05
+14        -3.077992e-06     -2.483962e-06     -1.662632e-06     -2.603337e-06     -2.051850e-06     +4.637995e-05     +3.023411e-05     +1.701600e-05
+16        -4.255224e-07     -3.369757e-07     -2.250540e-07     -3.580097e-07     -2.836761e-07     +1.107752e-05     +6.944772e-06     +3.745432e-06
+W2-a (CsCl < Th3P4 < NaCl at every x): refuted
+W2-b with alb2 c/a=1.08 (CaF2 < AlB2 at every x): held
+W2-b with alb2 c/a=1.0 (CaF2 < AlB2 at every x): held
+W2-b with alb2 c/a=0.9 (CaF2 < AlB2 at every x): held
+
+== W3: ligand-budget model ==
+measured f = 0.11, 0.17, 0.21, x = 12: pairs reproducing (CsCl, Th3P4, NaCl): 0 of 47672 | like parts: cscl 2.505e-06, th3p4 2.248e-06, nacl 1.809e-07, zns 1.135e-08
+      most frequent sequences on a coarse grid: cscl-cscl-cscl (791); cscl-nacl-zns (644); cscl-nacl-nacl (483); cscl-cscl-nacl (437)
+measured f = 0.11, 0.17, 0.21, x = 8: pairs reproducing (CsCl, Th3P4, NaCl): 0 of 47672 | like parts: cscl 2.609e-04, th3p4 2.066e-04, nacl 5.196e-05, zns 7.803e-06
+      most frequent sequences on a coarse grid: cscl-cscl-cscl (789); cscl-nacl-zns (644); cscl-nacl-nacl (486); cscl-cscl-nacl (432)
+measured f = 0.11, 0.17, 0.21, x = 16: pairs reproducing (CsCl, Th3P4, NaCl): 0 of 47672 | like parts: cscl 2.462e-08, th3p4 2.783e-08, nacl 6.320e-10, zns 1.652e-11
+      most frequent sequences on a coarse grid: cscl-cscl-cscl (791); cscl-nacl-zns (616); cscl-nacl-nacl (514); cscl-cscl-nacl (437)
+variant f = 1/8, 1/7, 1/6, x = 12: pairs reproducing (CsCl, Th3P4, NaCl): 0 of 47672 | like parts: cscl 2.505e-06, th3p4 2.248e-06, nacl 1.809e-07, zns 1.135e-08
+      most frequent sequences on a coarse grid: cscl-cscl-cscl (1251); cscl-cscl-nacl (391); cscl-nacl-nacl (391); nacl-nacl-nacl (368)
+variant f = 1/8, 1/7, 1/6, x = 8: pairs reproducing (CsCl, Th3P4, NaCl): 0 of 47672 | like parts: cscl 2.609e-04, th3p4 2.066e-04, nacl 5.196e-05, zns 7.803e-06
+      most frequent sequences on a coarse grid: cscl-cscl-cscl (1251); cscl-cscl-nacl (390); cscl-nacl-nacl (389); nacl-nacl-nacl (371)
+variant f = 1/8, 1/7, 1/6, x = 16: pairs reproducing (CsCl, Th3P4, NaCl): 0 of 47672 | like parts: cscl 2.462e-08, th3p4 2.783e-08, nacl 6.320e-10, zns 1.652e-11
+      most frequent sequences on a coarse grid: cscl-cscl-cscl (1251); cscl-cscl-nacl (391); cscl-nacl-nacl (391); nacl-nacl-nacl (369)
+
+failed checks: none
+
+real	1m55.503s
+user	1m45.549s
+sys	0m0.081s

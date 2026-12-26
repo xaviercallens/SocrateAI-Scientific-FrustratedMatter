@@ -1,0 +1,23 @@
+terms: NaCl real 85, CsCl real 101, NaCl dual 20, CsCl dual 21; shells to r = 40: 1335, 1602
+Ewald tail bound (eta = 1): 3.3685e-15
+[PASS] Ewald against track V at x = 0.3: 0.00749599662326585 vs 0.007495996848
+[PASS] Ewald against track V at x = 1: 0.00692835963747821 vs 0.0069283596375
+[PASS] Ewald against track V at x = 2.7: 0.00413660855418201 vs 0.0041366085542
+[PASS] D(0) against the Madelung constants: 0.00755508921890 vs 0.0075550 (constants known to 7 digits only)
+[PASS] eta 1.0 against 1.3 at x = 0: difference 1.21e-44
+[PASS] eta 1.0 against 1.3 at x = 1: difference 9.45e-45
+[PASS] eta 1.0 against 1.3 at x = 2: difference 4.50e-45
+[PASS] mutant: without the reciprocal sums the comparison with track V fails: 0.0069082962
+[PASS] mutant: planted sign change (D - D(1)) is NOT certified on [0.9, 1.1]: 1005 boxes undecided after 3 bisections, 399 certified
+
+== piece 1: [0, 2], Ewald ==
+boxes certified 2000, deepest bisection 0, smallest lower bound of D 5.1001e-03, undecided 0 []
+
+== piece 2: [2, 8], shell sums of g(x) = exp(x) D(x) ==
+shell tail bound at x = 2 (decreasing in x): 8.3355e-29
+boxes certified 6000, deepest bisection 0, smallest lower bound of g 3.6351e-02, undecided 0 []
+
+== piece 3: [8, inf) ==
+g(x) >= 1 - (negative terms with r > 1 at x = 8)/2 - tail(8) = 1 - 0.784475 - 1.04e-120 >= 0.215525
+
+W1-P: held — the certificate closes on [0, 2], [2, 8] and [8, inf)

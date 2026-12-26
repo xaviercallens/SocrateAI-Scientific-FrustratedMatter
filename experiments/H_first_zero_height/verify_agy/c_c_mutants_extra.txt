@@ -1,0 +1,35 @@
+[C-M1 nacl M=8 r=0.015 (K4 planted 8-sample control)]
+lattice nacl; coefficients: sum r_3 = 132459676 (lattice count 132459676), sum n r_3 = 7947520716780 -> PASS
+tail control N0 = 10000: bound 2.127071e-01 >= absolute sum over (N0, N] + lower bound beyond N = 2.049667e-01, and within 10 % -> PASS
+tail control N0 = 50000: bound 1.001592e-01 >= absolute sum over (N0, N] + lower bound beyond N = 9.793173e-02, and within 10 % -> PASS
+N = 100000, primes with a phase: 9592, centre 1.9414 + 0 i, radius 0.015, M = 8
+L = 28.905847, tail T = 7.267751e-02, arc term L r pi/M = 1.702695e-01
+FAIL at sample 0: |Z_N| = 1.364361e-01 does not exceed arc term + tail
+EXIT=1
+[C-M2 nacl M=8 r=0.015 (K4 planted 8-sample control)]
+lattice nacl; coefficients: sum r_3 = 132459676 (lattice count 132459676), sum n r_3 = 7947520716780 -> PASS
+tail control N0 = 10000: bound 2.998162e-01 >= absolute sum over (N0, N] + lower bound beyond N = 2.891676e-01, and within 10 % -> PASS
+tail control N0 = 50000: bound 1.482469e-01 >= absolute sum over (N0, N] + lower bound beyond N = 1.450297e-01, and within 10 % -> PASS
+N = 100000, primes with a phase: 9592, centre 1.9414 + 0 i, radius 0.015, M = 8
+L = 32.776384, tail T = 1.098463e-01, arc term L r pi/M = 2.413360e-02
+  sample 0: |Z_N| = 1.364361e-01
+least |Z_N| on the samples = 1.364361e-01; margin least - arc - tail >= 2.456205e-03
+winding number of Z_N = 1
+CERTIFIED: Z_chi has exactly 1 zero(s) in |s - (1.9414 + 0 i)| < 0.015; real part > 1.926400
+[Baseline sc M=64 r=0.025 (must FAIL)]
+lattice sc; coefficients: sum r_3 = 132459676 (lattice count 132459676), sum n r_3 = 7947520716780 -> PASS
+tail control N0 = 10000: bound 6.021968e-01 >= absolute sum over (N0, N] + lower bound beyond N = 5.818522e-01, and within 10 % -> PASS
+tail control N0 = 50000: bound 3.281176e-01 >= absolute sum over (N0, N] + lower bound beyond N = 3.213544e-01, and within 10 % -> PASS
+N = 100000, primes with a phase: 9592, centre 1.8918 + 0 i, radius 0.025, M = 64
+L = 42.847211, tail T = 2.534480e-01, arc term L r pi/M = 5.258144e-02
+FAIL at sample 0: |Z_N| = 2.595782e-01 does not exceed arc term + tail
+EXIT=1
+[C-M1 sc M=64 r=0.025 (surviving mutant FALSELY CERTIFIES)]
+lattice sc; coefficients: sum r_3 = 132459676 (lattice count 132459676), sum n r_3 = 7947520716780 -> PASS
+tail control N0 = 10000: bound 3.349646e-01 >= absolute sum over (N0, N] + lower bound beyond N = 3.231611e-01, and within 10 % -> PASS
+tail control N0 = 50000: bound 1.682365e-01 >= absolute sum over (N0, N] + lower bound beyond N = 1.646148e-01, and within 10 % -> PASS
+N = 100000, primes with a phase: 9592, centre 1.8918 + 0 i, radius 0.025, M = 64
+L = 34.164424, tail T = 1.254958e-01, arc term L r pi/M = 4.192606e-02
+least |Z_N| on the samples = 2.595782e-01; margin least - arc - tail >= 9.215636e-02
+winding number of Z_N = 1
+CERTIFIED: Z_chi has exactly 1 zero(s) in |s - (1.8918 + 0 i)| < 0.025; real part > 1.866800

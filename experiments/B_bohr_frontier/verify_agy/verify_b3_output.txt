@@ -1,0 +1,55 @@
+=== Track B (B3) Independent Verification ===
+
+[1] Regenerating strip [1.976250, 1.976875] (N=100000, K0=2000, q=12) into verify_agy/...
+  g3_prepare: strip [1.976250, 1.976875] N = 100000 K0 = 2000: 18892 grouped terms, C <= 0.157373, E <= 0.007876, T <= 0.055431, delta <= 5.69e-10, L = 8.1913 4.3325 2.1029
+  bohr g3cert: strip [1.976250, 1.976875] N = 100000 K0 = 2000: leaves 483008, covered fraction of the torus 1.000000000000, undecided 0, least lower bound 1.423870e-8, slack C+E+T+delta = 0.220681 -> CERTIFIED
+  Exact match with committed out/strips_1e5.txt: True
+
+[2] Task 2(c) — Independent recomputation of constants & leaf lower bounds (128-bit Arb on all 400 leaves + 50-digit mpmath on 25 leaves):
+  Grouped term count = 18892; strip-file upper constants strictly dominate 128-bit Arb balls: True
+    C: file=0.157373492, Arb=0.157373492
+    E: file=0.007876193, Arb=0.007876193
+    T: file=0.055431341, Arb=0.055431341
+    delta: file=5.692358e-10, Arb=5.692358e-10 (W=16.932474)
+    L: file=(8.191349, 4.332489, 2.102885), Arb=(8.191349, 4.332489, 2.102885)
+  Sampled leaves written by bohr g3cert: 400
+    Leaf   0 ix=[31, 31, 7] dp=[5, 5, 3]: rust_lb=2.469892e-02, Arb_lb=2.469912e-02, Arb_lower - rust_lb = +2.061e-07
+    Leaf   5 ix=[253, 177, 73] dp=[8, 8, 7]: rust_lb=3.592087e-02, Arb_lb=3.592090e-02, Arb_lower - rust_lb = +2.110e-08
+    Leaf  10 ix=[510, 163, 71] dp=[9, 8, 7]: rust_lb=2.485705e-02, Arb_lb=2.485707e-02, Arb_lower - rust_lb = +1.607e-08
+    Leaf  15 ix=[507, 369, 126] dp=[9, 9, 8]: rust_lb=1.864373e-02, Arb_lb=1.864374e-02, Arb_lower - rust_lb = +1.083e-08
+    Leaf  20 ix=[1021, 702, 122] dp=[10, 10, 8]: rust_lb=3.207590e-03, Arb_lb=3.207597e-03, Arb_lower - rust_lb = +6.992e-09
+  All 80 evaluated leaves (out of 400 sampled) positive in 128-bit Arb: 80/80 (min Arb_lb = 1.618515e-04)
+  Conservative check (Arb_true_lb - rust_lb) across 80 leaves: min = +3.136e-09, max = +2.061e-07
+  20-leaf 50-digit mpmath vs 128-bit Arb max |diff|: 0.000e+00
+
+[3] Task 2(c) — G(theta) = |A(theta)| - sum_{1<k<=K0} |B_k(theta)| at 5 random theta vs direct sums (sigma_m = 1.9765625):
+  Random theta #1 (4.8458, 5.6167, 3.7382): G = +5.029586685, |G - G_direct| = 1.07e-50, |assembly - direct_Z_N| = 1.80e-48, |Z_N(chi_rand)| = 7.017966 >= G - C = 4.872213 (True)
+  Random theta #2 (1.9914, 5.2950, 2.0021): G = +5.437936354, |G - G_direct| = 1.07e-50, |assembly - direct_Z_N| = 1.04e-48, |Z_N(chi_rand)| = 7.315133 >= G - C = 5.280563 (True)
+  Random theta #3 (4.2606, 5.0431, 0.4019): G = +7.081239435, |G - G_direct| = 0.00e+00, |assembly - direct_Z_N| = 2.22e-48, |Z_N(chi_rand)| = 8.768207 >= G - C = 6.923866 (True)
+  Random theta #4 (2.2630, 1.1420, 5.8229): G = +7.444484665, |G - G_direct| = 0.00e+00, |assembly - direct_Z_N| = 2.08e-48, |Z_N(chi_rand)| = 9.734061 >= G - C = 7.287111 (True)
+  Random theta #5 (5.1513, 3.0910, 4.9595): G = +3.763951717, |G - G_direct| = 5.35e-51, |assembly - direct_Z_N| = 1.72e-48, |Z_N(chi_rand)| = 5.811611 >= G - C = 3.606578 (True)
+
+[4] Task 2(d) — Independent global+local minimisation of G(theta) - C - T over T^3 at sigma = 1.99 (N=1e5, K0=2000):
+  GRID_MIN (32^3 = 32768 pts): +0.200553306
+  NELDER_MEAD_MIN (12 starts):    +0.173343580 at theta/(2*pi) = (0.009774, 0.687049, 0.473668)
+  COMPONENTS at sigma=1.99: G_min = +0.357634015, C = 0.138295512, T = 0.045994923, G_min - C - T = +0.173343580
+  Producer `bohr g3 100000 2000 1.99 48`: sigma = 1.9900 N = 100000 K0 = 2000 grouped terms = 18892 : min over theta of |A| - sum|B_k| - const = +0.219339 (|A| = 1.4887, const part = 0.1383, plain non-smooth sum = 3.2349), tail = 0.0460, margin = +0.173344, argmin/2pi = -0.0098 0.3130 0.5263
+
+[5] Task 2(e) — Audit strips_cover.py on out/strips_1e5.txt + Arb dominance check for sigma >= 2.30:
+  strips_cover.py: certified strips read: 15; chain from 2.3 down to 1.976250 uses 15 strips, 2018648 leaves, least lower bound 1.424e-08
+  strips_cover.py: COVERED: [1.976250, 2.3]
+  Strict exact-Fraction chain (requiring vol==1, undecided==0, least_lb>0): [1.976250, 2.300000] (1581/800 == 1581/800: True), 15 strips, 2018648 leaves
+  Arb dominance margin for all Re(s) >= 2.30: 6 - sum_{2<=n<=1e5} r_3(n) n^(-2.30) - T(1e5, 2.30) >= 0.101610 > 0 (True)
+
+[6] Task 2(f) — Testing two independent B3 mutants against g3_controls.py and strips_cover.py:
+  [Mutant B3-M1: halve E = (s2-s1)/4 * Esum in g3_prepare.py]
+    g3_controls.py exit code: 1 -> CAUGHT
+      [FAIL] K6c constants of the strip file dominate the Arb values: C 0.157373 >= 0.157373, E 0.003938, T 0.055431
+      failed: ['K6c constants of the strip file dominate the Arb values']
+  [Mutant B3-M2: omit second child 2*ix[j]+1 in bohr g3cert branch-and-bound]
+    Mutant g3cert on [1.976250, 1.976875]: strip [1.976250, 1.976875] N = 100000 K0 = 2000: leaves 1, covered fraction of the torus 0.000122070312, undecided 0, least lower bound 2.469892e-2, slack C+E+T+delta = 0.220681 -> CERTIFIED
+    g3_controls.py exit code: 0 -> SURVIVED (NOT CAUGHT)
+    Mutant g3cert on impossible strip [1.920000, 1.945000] (contains certified zero!): strip [1.920000, 1.945000] N = 100000 K0 = 2000: leaves 1, covered fraction of the torus 0.000015258789, undecided 0, least lower bound 4.603152e-2, slack C+E+T+delta = 0.777125 -> CERTIFIED
+    strips_cover.py on impossible strip: COVERED: [1.920000, 1.945] (ignores covered fraction < 1!)
+
+Verification failures in producer's B3 claim: []

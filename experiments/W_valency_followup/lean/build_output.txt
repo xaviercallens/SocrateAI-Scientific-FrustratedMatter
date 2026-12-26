@@ -1,0 +1,7 @@
+'BudgetModel.th3p4_never_strictly_lowest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BudgetModel.th3p4_strictly_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BudgetModel.contacts_le_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	2m19.690s
+user	0m17.474s
+sys	0m32.394s
