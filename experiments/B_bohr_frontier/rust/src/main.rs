@@ -90,6 +90,15 @@ impl St {
             return true; } }
         false
     }
+    /// track H: value of F if the phase of prime j is rotated by d (chi(p) -> chi(p) e^{-i d}); no change of state
+    fn trial(&self, j: usize, d: f64, f: (f64, f64)) -> (f64, f64) {
+        let p = self.primes[j] as usize; let n = self.n; let (mut a, mut b) = f; let mut m = p;
+        while m <= n { if self.w[m] != 0.0 { let mut k = 0; let mut q = m; while q % p == 0 { q /= p; k += 1; } let (x, y) = (self.w[m] * self.er[m], self.w[m] * self.ei[m]);
+            let (cs, sn) = if k == 1 { (d.cos(), d.sin()) } else { ((k as f64 * d).cos(), (k as f64 * d).sin()) }; a += x * cs + y * sn - x; b += y * cs - x * sn - y; } m += p; }
+        (a, b) }
+    fn rotate(&mut self, j: usize, d: f64) { let p = self.primes[j] as usize; let n = self.n; let (cs, sn) = (d.cos(), d.sin()); let (x, y) = (self.zr[j], self.zi[j]); self.zr[j] = x * cs + y * sn; self.zi[j] = y * cs - x * sn;
+        let mut m = p; while m <= n { let mut k = 0; let mut q = m; while q % p == 0 { q /= p; k += 1; } let (ck, sk) = ((k as f64 * d).cos(), (k as f64 * d).sin()); let (a, b) = (self.er[m], self.ei[m]); self.er[m] = a * ck + b * sk; self.ei[m] = b * ck - a * sk; m += p; } }
+    fn fprime2(&self) -> f64 { let (mut a, mut b) = (0.0, 0.0); for i in 2..=self.n { let l = (i as f64).ln(); a += self.w[i] * l * self.er[i]; b += self.w[i] * l * self.ei[i]; } a * a + b * b }
     fn theta(&self, j: usize) -> f64 { let t = -(self.zi[j].atan2(self.zr[j])); if t < 0.0 { t + 2.0 * PI } else { t } }
 }
 /// coefficient table; lattice chosen by the environment variable BOHR_LATTICE: unset or "nacl" (rock salt, (-1)^n r_3(n)), "sc" (r_3(n)), "fcc" (r_3(2n)). Added for track C.
@@ -97,6 +106,7 @@ fn rock_salt(n: usize) -> (Vec<f64>, Vec<u32>) { let lat = std::env::var("BOHR_L
     let c: Vec<f64> = match lat.as_str() { "nacl" => { let r3 = r3_table(n); (0..=n).map(|i| if i % 2 == 0 { r3[i] as f64 } else { -(r3[i] as f64) }).collect() }
         "sc" => { let r3 = r3_table(n); (0..=n).map(|i| r3[i] as f64).collect() }
         "fcc" => { let r3 = r3_table(2 * n); (0..=n).map(|i| r3[2 * i] as f64).collect() }
+        "toy" => { let mut c = vec![0.0; n + 1]; c[1] = 1.0; c[2] = 0.9; c[3] = 0.8; if n >= 5 { c[5] = 0.5; } c }
         _ => panic!("unknown BOHR_LATTICE") }; (c, spf_table(n)) }
 fn envf(k: &str, d: f64) -> f64 { std::env::var(k).ok().and_then(|v| v.parse().ok()).unwrap_or(d) }
 /// largest sigma (bisection, warm start) at which the minimiser reaches |F| < tol from the given start
@@ -122,6 +132,27 @@ fn main() {
         "k4s" => { let n: usize = a[2].parse().unwrap(); let sg: f64 = a[3].parse().unwrap(); let (c, spf) = rock_salt(n); let mut worst = f64::INFINITY;
             for s in 0..8 { let mut st = St::new(c.clone(), spf.clone()); for j in 0..3 { let th = 2.0 * PI * ((s * (j + 3) * 7 + j) % 8) as f64 / 8.0; st.zr[j] = th.cos(); st.zi[j] = -th.sin(); } st.set_sigma(sg); st.rebuild(); let (v, _) = st.minimise(300, 1e-9); if v < worst { worst = v; } }
             println!("K3 N = {}: least |F| reached at sigma = {} over 8 starts = {:.6e} -> {}", n, sg, worst, if worst > 1e-9 { "PASS" } else { "FAIL" }); if worst <= 1e-9 { std::process::exit(1); } }
+        "dens" => { // track H, subset simulation of P(|F_sigma| < r) over uniform phases: bohr dens N sigma M thin rfinal seed
+            let n: usize = a[2].parse().unwrap(); let sg: f64 = a[3].parse().unwrap(); let mm: usize = a[4].parse().unwrap(); let thin: usize = a[5].parse().unwrap(); let rfin: f64 = a[6].parse().unwrap(); let mut seed: u64 = a[7].parse::<u64>().unwrap().wrapping_mul(0x9E3779B97F4A7C15) | 1;
+            let mut rnd = move || -> f64 { seed ^= seed << 13; seed ^= seed >> 7; seed ^= seed << 17; (seed >> 11) as f64 / (1u64 << 53) as f64 };
+            let (c, spf) = rock_salt(n); let mut st = St::new(c, spf); st.set_sigma(sg); let np = st.primes.len(); let p0 = 0.1f64;
+            let sens: Vec<f64> = (0..np).map(|j| { let p = st.primes[j] as usize; let mut t = 0.0; let mut m = p; while m <= n { t += st.w[m].abs() * { let mut k = 0; let mut q = m; while q % p == 0 { q /= p; k += 1; } k as f64 }; m += p; } t }).collect();
+            let set = |st: &mut St, ph: &Vec<f64>| { for j in 0..np { st.zr[j] = ph[j].cos(); st.zi[j] = -ph[j].sin(); } st.rebuild(); };
+            // level 0: plain Monte Carlo
+            let mut pop: Vec<(f64, Vec<f64>)> = Vec::with_capacity(mm); for _ in 0..mm { let ph: Vec<f64> = (0..np).map(|_| 2.0 * PI * rnd()).collect(); set(&mut st, &ph); let f = st.f(); pop.push(((f.0 * f.0 + f.1 * f.1).sqrt(), ph)); }
+            let mean0 = pop.iter().map(|x| x.0).sum::<f64>() / mm as f64; println!("# dens N = {} sigma = {} lattice = {} M = {} thin = {} r_final = {} ; mean |F| at level 0 = {:.5}", n, sg, std::env::var("BOHR_LATTICE").unwrap_or("nacl".into()), mm, thin, rfin, mean0);
+            let mut logp = 0.0f64; let mut kappa = 1.0f64; let mut level = 0usize;
+            loop { pop.sort_by(|x, y| x.0.partial_cmp(&y.0).unwrap()); let nseed = ((mm as f64) * p0).round() as usize; let thr = pop[nseed].0;
+                if thr <= rfin || level > 2000 { let cnt = pop.iter().filter(|x| x.0 < rfin).count(); let lp = logp + ((cnt.max(1)) as f64 / mm as f64).log10();
+                    let mut f2 = 0.0; let mut k2 = 0usize; for x in pop.iter().filter(|x| x.0 < rfin) { set(&mut st, &x.1); f2 += st.fprime2(); k2 += 1; } let ef2 = if k2 > 0 { f2 / k2 as f64 } else { f64::NAN };
+                    let dens = 10f64.powf(lp) / (PI * rfin * rfin) * ef2; println!("FINAL sigma = {} N = {} level = {} : log10 P(|F| < {}) = {:.4} (samples below: {}), E[|F'|^2 | |F| < r] = {:.5}, log10 rho = {:.4}", sg, n, level, rfin, lp, cnt, ef2, dens.log10()); break; }
+                logp += (nseed as f64 / mm as f64).log10(); level += 1; let per = mm / nseed; let mut newpop: Vec<(f64, Vec<f64>)> = Vec::with_capacity(mm); let (mut acc, mut tot) = (0u64, 0u64);
+                for sidx in 0..nseed { let mut ph = pop[sidx].1.clone(); set(&mut st, &ph); let mut f = st.f();
+                    for rep in 0..per { if rep > 0 { for _ in 0..thin { for j in 0..np { let step = (kappa * thr / sens[j].max(1e-300)).min(PI); let d = step * (2.0 * rnd() - 1.0); let g = st.trial(j, d, f); tot += 1;
+                                if g.0 * g.0 + g.1 * g.1 < thr * thr { st.rotate(j, d); ph[j] += d; f = g; acc += 1; } } f = st.f(); } }
+                        newpop.push(((f.0 * f.0 + f.1 * f.1).sqrt(), ph.clone())); } }
+                let ar = acc as f64 / tot.max(1) as f64; if ar < 0.25 { kappa *= 0.7; } else if ar > 0.5 { kappa *= 1.4; }
+                println!("level {:4} threshold {:.6e} log10 P = {:.4} acceptance {:.3} kappa {:.3}", level, thr, logp, ar, kappa); pop = newpop; } }
         "k2" => { let (sg, t) = (1.75209738616538f64, 9.41645709877172f64);
             for &n in &[100000usize, 1000000] { let (c, spf) = rock_salt(n); let mut st = St::new(c, spf); for j in 0..st.primes.len() { let th = t * (st.primes[j] as f64).ln(); st.zr[j] = th.cos(); st.zi[j] = -th.sin(); }
                 st.set_sigma(sg); st.rebuild(); let f = st.f(); let af = (f.0 * f.0 + f.1 * f.1).sqrt(); let tl = tail(n, sg); println!("K2 N = {}: |F_N| at the certified zero = {:.6e}, tail bound = {:.6e} -> {}", n, af, tl, if af <= tl { "PASS" } else { "FAIL" }); if af > tl { std::process::exit(1); } } }
