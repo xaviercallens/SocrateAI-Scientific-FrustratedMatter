@@ -47,3 +47,4 @@
   says "exact volume full". Both were written from memory and are wrong: the strip has 483 426 boxes and was run by the
   binary built before the exact-volume counter existed; what it prints is the coverage fraction 1.000000000000 (an exact
   sum of powers of two, see strips_cover.py). The count in RESULT.md is now the one printed by strips_cover.py.
+- B3 at N = 1e6: strips [1.9675, 1.96875] and [1.967188, 1.9675] certified with the exact-volume binary, after failures at larger widths (all in out/strips_1e6.txt). The driver writes abscissae with 6 decimals, so 1.9671875 appears as 1.967188 in the strip file and in the claim (rounded up, the safe side). N = 1e7 refinement still running after 2 h.

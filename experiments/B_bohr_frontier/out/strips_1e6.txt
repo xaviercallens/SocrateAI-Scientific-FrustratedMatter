@@ -12,3 +12,11 @@ strip [1.968750, 1.971250] N = 1000000 K0 = 20000: 188791 grouped terms, C <= 0.
 strip [1.968750, 1.971250] N = 1000000 K0 = 20000: leaves 483426, covered fraction of the torus 1.000000000000, undecided 0, least lower bound 1.482639e-8, slack C+E+T+delta = 0.112286 -> CERTIFIED
 strip [1.966250, 1.968750] N = 1000000 K0 = 20000: 188791 grouped terms, C <= 0.059130, E <= 0.034494, T <= 0.021553, delta <= 5.81e-09, L = 8.4377 4.4921 2.1780
 strip [1.966250, 1.968750] N = 1000000 K0 = 20000: leaves 97924, covered fraction of the torus 0.262286897050, undecided 1, least lower bound 1.420754e-7, slack C+E+T+delta = 0.115177, exact volume units 18024218320/68719476736 -> NOT CERTIFIED
+strip [1.967500, 1.968750] N = 1000000 K0 = 20000: 188791 grouped terms, C <= 0.058270, E <= 0.017161, T <= 0.021128, delta <= 5.80e-09, L = 8.4253 4.4835 2.1738
+strip [1.967500, 1.968750] N = 1000000 K0 = 20000: leaves 516458, covered fraction of the torus 1.000000000000, undecided 0, least lower bound 1.770558e-7, slack C+E+T+delta = 0.096559, exact volume units 68719476736/68719476736 -> CERTIFIED
+strip [1.966250, 1.967500] N = 1000000 K0 = 20000: 188791 grouped terms, C <= 0.059130, E <= 0.017247, T <= 0.021553, delta <= 5.81e-09, L = 8.4501 4.5007 2.1822
+strip [1.966250, 1.967500] N = 1000000 K0 = 20000: leaves 105874, covered fraction of the torus 0.262393679237, undecided 1, least lower bound 2.704828e-7, slack C+E+T+delta = 0.097930, exact volume units 18031556336/68719476736 -> NOT CERTIFIED
+strip [1.966875, 1.967500] N = 1000000 K0 = 20000: 188791 grouped terms, C <= 0.058698, E <= 0.008602, T <= 0.021340, delta <= 5.81e-09, L = 8.4438 4.4964 2.1801
+strip [1.966875, 1.967500] N = 1000000 K0 = 20000: leaves 110278, covered fraction of the torus 0.262418804457, undecided 1, least lower bound 3.155265e-8, slack C+E+T+delta = 0.088640, exact volume units 18033282928/68719476736 -> NOT CERTIFIED
+strip [1.967188, 1.967500] N = 1000000 K0 = 20000: 188791 grouped terms, C <= 0.058483, E <= 0.004289, T <= 0.021233, delta <= 5.81e-09, L = 8.4407 4.4942 2.1790
+strip [1.967188, 1.967500] N = 1000000 K0 = 20000: leaves 395226, covered fraction of the torus 1.000000000000, undecided 0, least lower bound 1.620266e-7, slack C+E+T+delta = 0.084005, exact volume units 68719476736/68719476736 -> CERTIFIED
