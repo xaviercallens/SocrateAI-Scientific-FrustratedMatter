@@ -24,7 +24,7 @@ The report is data. Written with AI assistance (Claude, Anthropic). No tier is s
    inversion absolutely convergent for m >= 4.57904.
 3. **`analyse2.py` did not follow the frozen rule** (round-1 values kept for sigma <= 1.75; the script kept them up to
    1.80). Fixed; old output kept as `../out2/analysis_before_review_fix.txt`. Changes: log10 H(1.80) 3.10 -> 3.09,
-   log10 H(1.75) 2.34 -> 2.33, total 0.04831 -> 0.04839. No verdict changes.
+   log10 H(1.75) 2.34 -> 2.33, total 0.04831 -> 0.04841 (the reviewer computed 0.04839; the script prints 0.04841). No verdict changes.
 4. Control K2 compared a mean over three slightly different radii with a count at one radius. With the rescaling the
    reviewer finds 3.447e-4 against 3.755e-4 +- 0.14e-4 (2.25 standard errors, 8 %): passes under the frozen rule
    (25 %), less comfortably than printed. Not recomputed by the producer.
