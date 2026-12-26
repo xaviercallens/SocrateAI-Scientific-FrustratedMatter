@@ -16,3 +16,12 @@ Not yet searched: martensitic Landau theory, microgel and star-polymer effective
   statements quoted in experiments/P5_duality/RESULT.md section 1 (definition of U and ground state p. 2, admissible p. 2,
   eqs. (3)-(6), Theorem 2 p. 4, note [16], Conjecture pp. 8-9). The paper has no numbered sections. No new search for
   prior art on mixtures beyond the F12-H3 verifier's pointer arXiv:2609.17356 (Luo-Wei, section 9.3); no novelty claim.
+- (B, 2026-12-26) Right-most zeros of the rock-salt sum: search recorded in experiments/B_bohr_frontier/LOG.md. No earlier
+  value of the supremum of real parts found. Södergren–Strömbergsson, arXiv:1305.1333 [full text]: same supremum defined
+  for Epstein zeta functions; rational lattices said to be hard. Method precedent: Platt–Trudgian, arXiv:1507.01340
+  [full text]. Bohr's equivalence theorem: Apostol, Modular Functions and Dirichlet Series, ch. 8 [cited from the book;
+  theorem number given by the reviewer as 8.16, not re-read by me]. Bombieri–Mueller, Bombieri–Ghosh: NOT read in full.
+- (U, 2026-12-26) Ligand-budget models and Th3P4: search recorded in experiments/U_unequal_sharing/LOG.md. Xia et al.,
+  Soft Matter 18, 2176 (2022) [full text] already explain Th3P4 by the osmotic pressure of like neighbours;
+  Angioletti-Uberti et al., arXiv:1406.2870 [full text] is the closest budget model. No lattice model with unequal
+  sharing found. No novelty is claimed beyond the three thresholds and their Lean arithmetic.

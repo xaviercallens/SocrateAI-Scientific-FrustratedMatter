@@ -64,3 +64,12 @@ An independent verifier (another model family, then the owner) is asked to: reco
 method (linear programming rather than flow); re-derive the Th3P4 contact graph; read the six Lean statements against the
 sentences above; try a non-uniform assignment that beats the thresholds; and judge whether "free sharing" is a fair
 reading of the preprint's mechanism. No tier is set by me.
+
+## Addendum, 26 Dec 2026 — cross-family review
+A second model family reviewed this track together with track B; its report and scripts are in
+`../B_bohr_frontier/verify_agy/` (section 5 of `REPORT.md`, `verify_protocol_and_u.py`, `lean_compile_output.txt`).
+It rebuilt Th3P4 from the generators of the space group, recovered the three thresholds 1/8, 7/48, 1/6 by its own linear
+programme and by an exact flow, found no assignment beating 7/48 on a 2×2×2 supercell (768 free variables), confirmed U1
+for caps 0 to 10, and compiled the Lean file (standard axioms). It found no error. It did not judge whether "free
+sharing" is a fair reading of the preprint's mechanism: that question stays open and is for the owner, as is the tier.
+Written with AI assistance (Claude, Anthropic).
