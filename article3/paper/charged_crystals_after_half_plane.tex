@@ -26,8 +26,10 @@ salt, CsCl and zinc blende. This sequel reports three things, each with its limi
 (1)~\emph{Certified:} $Z$ is negative on the whole real interval from $0.501$ to the edge of the zero-free half-plane, for
 the three crystals (interval arithmetic, every box decided).
 (2)~\emph{Floating point:} the Dirichlet inverse of the rock-salt sum has coefficients whose partial sums of absolute values
-grow like $N^{1.948}$ up to $N=10^7$; if this exponent is the true one, the certified half-plane $2.24$ is not sharp. This is
-a conjecture.
+grow like $N^{1.948}$ up to $N=10^7$; if this exponent is the true one, the certified half-plane $2.24$ is not sharp. This
+was a conjecture; a follow-up now encloses the supremum of the real parts of the zeros between $1.9369$ and $1.97625$
+(ball arithmetic for the lower bound, double precision with a stated allowance for the upper one; reviewed by a second
+model family, no tier set).
 (3)~\emph{Floating point, preregistered:} the rule ``the heights of the zeros follow the beat period of the first two
 shells'' was frozen and then tested on five cases that had not served to find it. It is supported for ideal wurtzite
 (12 of 12 zeros) and for perovskite seen from the A site (13 of 16), refuted for cuprite (4 of 9), and undecided for two
@@ -40,6 +42,8 @@ Nothing here is claimed to be new physics; several predictions of the authors fa
 The computations were produced by Claude Code and cross-checked by a verifier of another model family (agy) working in an
 isolated copy with its own code. Sections~\ref{sec:E} and~\ref{sec:M}: cross-checked on 25 December 2026; the verifier's
 report and the producer's reading of its seven findings are in \texttt{experiments/VERIFY\_agy\_M\_E\_2026-12-25/}.
+The follow-up paragraph of Section~\ref{sec:M}: produced and cross-checked on 26 December 2026
+(\texttt{experiments/B\_bohr\_frontier/verify\_agy/}); the review covers the bounds quoted, not our reading of~\cite{HW}.
 Section~\ref{sec:AB}: \ABstatus\
 No epistemic tier is set; that decision is the owner's. No third party was contacted.
 
@@ -141,9 +145,32 @@ rescan with a margin, and no verdict changed. It also corrected two sentences of
 \paragraph{Limits.} Floating point; completeness of the lists is checked in floating point, not certified; one window
 per case; the index was defined the same day by the producer.
 
+\paragraph{Follow-up of 26 December 2026: a certified enclosure.} Let $\sigma^*$ be the supremum of the real parts of
+the zeros of $Z$. A later round (repository, track~B; preregistered) gives
+\[1.9369\ <\ \sigma^*\ \le\ 1.97625 .\]
+\emph{Lower bound.} A numerical search over the phases $\chi(p)$ of the primes up to $10^6$ finds a completely
+multiplicative unimodular $\chi$ for which $Z_\chi(s)=\sum(-1)^n r_3(n)\chi(n)n^{-s}$ nearly vanishes at $s=1.9419$; a
+Rouch\'e argument in ball arithmetic (256 points of a circle, a Lipschitz bound on the arcs, a rigorous tail) then proves
+that $Z_\chi$ has exactly one zero in $|s-1.9419|<0.005$. By Bohr's equivalence theorem \cite{Ap}, $Z$ and $Z_\chi$ take the
+same values in every open half-plane to the right of $3/2$, so $Z$ has zeros of real part above $1.9369$. They are not
+located. \emph{Upper bound.} Writing $n=km$ with $m$ of the form $2^a3^b5^c$ and $k$ prime to $30$, and bounding each
+group of terms with the same $k$ by its modulus, gives a lower bound of $|Z_\chi(\sigma)|$ that depends on three phases
+only; a branch and bound on the 3-torus proves it positive (at least $1.4\cdot10^{-8}$) for every $\chi$ and every
+$\sigma\in[1.97625,2.30]$, and the first shell dominates beyond. The boxes are evaluated in double precision with a stated
+rounding allowance, the constants in ball arithmetic.
+A second model family reviewed both arguments, recomputed samples with its own code and found no error in them; it found
+three weaknesses in our controls, corrected since; it did not recompute the circle at $N=10^6$.
+So the half-plane $2.24$ of \cite{A1} was not sharp, and the right-most zeros are not those seen at low height ($1.7521$).
+In our reading of \cite{HW} (not reviewed), the same two facts say that the inversion converges absolutely for
+$\mathrm{Re}\,s>1.97625$ and does not for $\mathrm{Re}\,s<1.9369$, that is, for tails $r^{-m}$ with $m>3.9525$ and
+$m<3.8738$; the slope $1.9484$ read above lies inside. The value of $\sigma^*$ is not determined: the search settles near
+$1.942$ at $N=10^6$ in a single basin, the slope is $1.948$ at $N=10^7$, and we cannot say which is closer.
+No statement is made on any other function; zeros in the half-plane of absolute convergence are expected for a series
+without Euler product.
+
 \section{What is not shown}
-No mechanism for the alignment; no statement on real materials (ideal structures, point charges, no temperature); nothing
-on the sharp abscissa of any of these sums. Three further leads are recorded and not started: a stability radius by
+No mechanism for the alignment; no statement on real materials (ideal structures, point charges, no temperature); the sharp
+abscissa of rock salt is enclosed, not determined, and nothing is said on that of the other sums. Three further leads are recorded and not started: a stability radius by
 Rouch\'e with a proved constant, the polytypes of silicon carbide, and taller windows for the two undecided cases.
 
 \paragraph{AI declaration.} Computations and text by Claude Code (Anthropic) under the direction of X.~Callens; cross-checks
@@ -152,6 +179,8 @@ by agy (Google Gemini). The owner is responsible for the content.
 \begin{thebibliography}{9}\small
 \bibitem{A1} X.~Callens, \emph{Zero-free half-planes of charged lattice sums and beat-aligned zeros of rock salt} (article 1 of this programme), Zenodo,
 \href{https://doi.org/10.5281/zenodo.25485659}{10.5281/zenodo.25485659}.
+\bibitem{Ap} T.~M.~Apostol, \emph{Modular Functions and Dirichlet Series in Number Theory}, 2nd ed., Springer, 1990,
+ch.~8 (Bohr's equivalence theorem).
 \bibitem{HW} E.~Hewitt, J.~H.~Williamson, \emph{Note on absolutely convergent Dirichlet series}, Proc. Amer. Math. Soc. 8
 (1957) (not accessed; statement taken from a secondary source listed in \texttt{docs/LITERATURE\_2026-12-23.md}).
 \end{thebibliography}
