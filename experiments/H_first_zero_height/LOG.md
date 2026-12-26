@@ -25,3 +25,6 @@
   estimates of the true scale. H3 at 1.80 (slope 2.1 to 2.2, inside the tolerance): 10^3.06, HELD.
   Design error of mine: the radius should have been tied to the distance to the frontier. Correction = a new
   preregistered round (prereg/H_first_zero_height_round2.md), not a re-run under the old text.
+- Round 2 run (run_round2.sh, 15 minutes). Outcome in out2/analysis.txt: R2-a, R2-b, R2-c HELD; K7 PASS; K3' fails at 1.92
+  only (one seed at 2.33). My round-1 guess for 1.90 (above 10^12) would be missed with the valid value 10^11.30; its
+  frozen status stays "no verdict".
