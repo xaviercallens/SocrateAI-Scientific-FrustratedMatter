@@ -42,3 +42,4 @@
   the strip [1.97125, 1.97625] was certified by the earlier binary and prints full coverage.
 - B1 at N = 1e7: no value from the bracket [1.944, 1.956] (my bracket assumed a larger increase); second bracket running.
 - B3 at N = 1e6: [1.97125, 1.97625] certified (420 408 boxes); the next strip failed at width 0.005; narrower widths running.
+- B3 at N = 1e6: [1.96875, 1.97125] certified (480 512 boxes, exact volume full); [1.96625, 1.96875] not certified at width 0.0025; narrower widths running.
