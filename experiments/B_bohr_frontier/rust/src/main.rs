@@ -92,7 +92,13 @@ impl St {
     }
     fn theta(&self, j: usize) -> f64 { let t = -(self.zi[j].atan2(self.zr[j])); if t < 0.0 { t + 2.0 * PI } else { t } }
 }
-fn rock_salt(n: usize) -> (Vec<f64>, Vec<u32>) { let r3 = r3_table(n); let c = (0..=n).map(|i| if i % 2 == 0 { r3[i] as f64 } else { -(r3[i] as f64) }).collect(); (c, spf_table(n)) }
+/// coefficient table; lattice chosen by the environment variable BOHR_LATTICE: unset or "nacl" (rock salt, (-1)^n r_3(n)), "sc" (r_3(n)), "fcc" (r_3(2n)). Added for track C.
+fn rock_salt(n: usize) -> (Vec<f64>, Vec<u32>) { let lat = std::env::var("BOHR_LATTICE").unwrap_or("nacl".into());
+    let c: Vec<f64> = match lat.as_str() { "nacl" => { let r3 = r3_table(n); (0..=n).map(|i| if i % 2 == 0 { r3[i] as f64 } else { -(r3[i] as f64) }).collect() }
+        "sc" => { let r3 = r3_table(n); (0..=n).map(|i| r3[i] as f64).collect() }
+        "fcc" => { let r3 = r3_table(2 * n); (0..=n).map(|i| r3[2 * i] as f64).collect() }
+        _ => panic!("unknown BOHR_LATTICE") }; (c, spf_table(n)) }
+fn envf(k: &str, d: f64) -> f64 { std::env::var(k).ok().and_then(|v| v.parse().ok()).unwrap_or(d) }
 /// largest sigma (bisection, warm start) at which the minimiser reaches |F| < tol from the given start
 fn sup_sigma(st: &mut St, lo0: f64, hi0: f64, steps: usize, maxsweep: usize, tol: f64) -> (f64, St) {
     st.set_sigma(lo0); st.rebuild(); let (a, _) = st.minimise(maxsweep, tol); if a >= tol { return (f64::NAN, st.clone()); }
@@ -110,6 +116,12 @@ fn main() {
         "k1" => { let n = 2000; let r3 = r3_table(n); let m = 45i64; let mut bf = vec![0u32; n + 1];
             for x in -m..=m { for y in -m..=m { for z in -m..=m { let s = (x * x + y * y + z * z) as usize; if s <= n { bf[s] += 1; } } } }
             let bad = (1..=n).filter(|&i| bf[i] != r3[i]).count(); println!("K1 r_3(1..6) = {:?}; mismatches against brute force for n <= {}: {} -> {}", &r3[1..7], n, bad, if bad == 0 && r3[1..7] == [6, 12, 8, 6, 24, 24] { "PASS" } else { "FAIL" }); if bad != 0 { std::process::exit(1); } }
+        "k1c" => { let n = 2000usize; let (c, _) = rock_salt(n); let lat = std::env::var("BOHR_LATTICE").unwrap_or("nacl".into()); let m = 64i64; let mut bf = vec![0f64; n + 1];
+            for x in -m..=m { for y in -m..=m { for z in -m..=m { let s = (x * x + y * y + z * z) as usize; match lat.as_str() { "fcc" => { if s % 2 == 0 && s / 2 <= n { bf[s / 2] += 1.0; } } "sc" => { if s <= n { bf[s] += 1.0; } } _ => { if s <= n { bf[s] += if s % 2 == 0 { 1.0 } else { -1.0 }; } } } } } }
+            let bad = (1..=n).filter(|&i| bf[i] != c[i]).count(); println!("K1 lattice {}: first coefficients {:?}; mismatches against brute force for n <= {}: {} -> {}", lat, &c[1..4], n, bad, if bad == 0 { "PASS" } else { "FAIL" }); if bad != 0 { std::process::exit(1); } }
+        "k4s" => { let n: usize = a[2].parse().unwrap(); let sg: f64 = a[3].parse().unwrap(); let (c, spf) = rock_salt(n); let mut worst = f64::INFINITY;
+            for s in 0..8 { let mut st = St::new(c.clone(), spf.clone()); for j in 0..3 { let th = 2.0 * PI * ((s * (j + 3) * 7 + j) % 8) as f64 / 8.0; st.zr[j] = th.cos(); st.zi[j] = -th.sin(); } st.set_sigma(sg); st.rebuild(); let (v, _) = st.minimise(300, 1e-9); if v < worst { worst = v; } }
+            println!("K3 N = {}: least |F| reached at sigma = {} over 8 starts = {:.6e} -> {}", n, sg, worst, if worst > 1e-9 { "PASS" } else { "FAIL" }); if worst <= 1e-9 { std::process::exit(1); } }
         "k2" => { let (sg, t) = (1.75209738616538f64, 9.41645709877172f64);
             for &n in &[100000usize, 1000000] { let (c, spf) = rock_salt(n); let mut st = St::new(c, spf); for j in 0..st.primes.len() { let th = t * (st.primes[j] as f64).ln(); st.zr[j] = th.cos(); st.zi[j] = -th.sin(); }
                 st.set_sigma(sg); st.rebuild(); let f = st.f(); let af = (f.0 * f.0 + f.1 * f.1).sqrt(); let tl = tail(n, sg); println!("K2 N = {}: |F_N| at the certified zero = {:.6e}, tail bound = {:.6e} -> {}", n, af, tl, if af <= tl { "PASS" } else { "FAIL" }); if af > tl { std::process::exit(1); } } }
@@ -124,10 +136,10 @@ fn main() {
             let res = std::sync::Mutex::new(Vec::<(f64, usize, Vec<f64>, Vec<f64>, Vec<f64>)>::new()); let next = std::sync::atomic::AtomicUsize::new(0);
             std::thread::scope(|sc| { for _ in 0..nth { sc.spawn(|| loop { let i = next.fetch_add(1, std::sync::atomic::Ordering::SeqCst); if i >= starts.len() { break; }
                 let mut st = base.clone(); let s = starts[i]; for (j, v) in [s.0, s.1, s.2].iter().enumerate() { let th = 2.0 * PI * (*v as f64) / g as f64; st.zr[j] = th.cos(); st.zi[j] = -th.sin(); }
-                let (sig, good) = sup_sigma(&mut st, 1.80, 2.30, steps, 400, 1e-9); let th: Vec<f64> = (0..10.min(good.primes.len())).map(|j| good.theta(j) / (2.0 * PI)).collect();
+                let (sig, good) = sup_sigma(&mut st, envf("BOHR_LO", 1.80), envf("BOHR_HI", 2.30), steps, 400, 1e-9); let th: Vec<f64> = (0..10.min(good.primes.len())).map(|j| good.theta(j) / (2.0 * PI)).collect();
                 eprintln!("start {} ({},{},{}): sigma_opt = {:.6}", i, s.0, s.1, s.2, sig); res.lock().unwrap().push((sig, i, th, good.zr.clone(), good.zi.clone())); }); } });
             let mut r = res.into_inner().unwrap(); r.sort_by(|x, y| y.0.partial_cmp(&x.0).unwrap_or(std::cmp::Ordering::Less).then(x.1.cmp(&y.1)));
-            let ok = r.iter().filter(|x| !x.0.is_nan()).count(); println!("N = {}, starts = {}, reached a zero at sigma = 1.80: {}", n, r.len(), ok);
+            let ok = r.iter().filter(|x| !x.0.is_nan()).count(); println!("N = {}, starts = {}, reached a zero at the lower end of the bracket ({}): {}", n, r.len(), envf("BOHR_LO", 1.80), ok);
             let mut sorted: Vec<f64> = r.iter().filter(|x| !x.0.is_nan()).map(|x| x.0).collect(); sorted.sort_by(|a, b| b.partial_cmp(a).unwrap());
             println!("sigma_opt: best {:.6}, 10th {:.6}, median {:.6}, worst {:.6}", sorted[0], sorted[9.min(sorted.len() - 1)], sorted[sorted.len() / 2], sorted[sorted.len() - 1]);
             for x in r.iter().take(12) { println!("start {:4}  sigma_opt {:.6}  theta_p/2pi (p = 2,3,5,7,11,13,17,19,23,29): {}", x.1, x.0, x.2.iter().map(|t| format!("{:.4}", t)).collect::<Vec<_>>().join(" ")); }
