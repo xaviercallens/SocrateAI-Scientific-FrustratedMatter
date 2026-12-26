@@ -9,16 +9,16 @@ Z(s) = sum_n (-1)^n r_3(n) n^(-s). sigma* = supremum of the real parts of its ze
 1.7521 <= sigma* <= 2.24 (article 1), and a conjecture from track M that sigma* is near 1.95.
 
 ## What is claimed now
-**1.9369 < sigma* <= 1.967188.** (Reviewed by the second family: 1.9369 and 1.97625. The strips below 1.97625 are mine only.)
+**1.9369 < sigma* <= 1.966875.** (Reviewed by the second family: 1.9369 and 1.97625. The strips below 1.97625 are mine only.)
 
 | Id | Frozen prediction | Measured | Outcome | Tier proposed |
 |---|---|---|---|---|
-| B1 | float optimum of the Bohr torus function at N = 1e6 in [1.92 ; 1.98]; "supported" if within 0.01 of 1.948 | 1.93986 (N = 1e4, 64 starts, spread 7e-4), 1.94141 (1e5), **1.94194 (1e6)** | **held**; counted as supporting the conjecture by the frozen rule (distance 0.006) | X |
+| B1 | float optimum of the Bohr torus function at N = 1e6 in [1.92 ; 1.98]; "supported" if within 0.01 of 1.948 | 1.93986 (N = 1e4, 64 starts, spread 7e-4), 1.94141 (1e5), **1.94194 (1e6)**, 1.94216 (1e7) | **held**; counted as supporting the conjecture by the frozen rule (distance 0.006) | X |
 | B2 | a zero of a Bohr-equivalent series certified with left edge of the disc >= 1.90 | discs centred 1.9419, radius 0.005: exactly one zero, **real part > 1.9369** | **held** | B (pure Arb) |
-| B3 | grouped bound certifies Re s >= 2.10 | certified on [1.967188, 2.30]  19 strips, 3 834 166 boxes (15 at N = 1e5 down to 1.97625, reviewed; 4 at N = 1e6, K0 = 20000, not reviewed) | **held, with room** | B* (f64 with a stated rounding allowance; constants from Arb) |
+| B3 | grouped bound certifies Re s >= 2.10 | certified on [1.966875, 2.30], 20 strips, 4 296 098 boxes (15 at N = 1e5 down to 1.97625, reviewed; 5 at N = 1e6, K0 = 20000, not reviewed; the next strip fails at width 0.0003 and the run stops there) | **held, with room** | B* (f64 with a stated rounding allowance; constants from Arb) |
 
 At N = 1e7 my first bracket [1.944, 1.956] returned no value (the optimum of this basin is below 1.944); a second run
-with the bracket [1.940, 1.946] was started afterwards (`out/refine_1e7_second_bracket.txt`).
+with the bracket [1.940, 1.946] gives 1.9421563 (`out/refine_1e7_second_bracket.txt`; phases not committed, 664 579 primes).
 The frozen text of B1 asked for 200 starts at N = 1e6; I replaced this, before knowing the number, by 64 starts at N = 1e4 and
 a warm-start refinement (LOG.md). So the N = 1e6 value explores one basin.
 
@@ -58,8 +58,8 @@ all pass (`out/b2_controls.txt`, `out/b3_controls.txt`). The N = 1e6 disc was re
 
 ## What this says about the conjecture
 The certified half-plane of article 1 (2.24) was indeed not sharp, and the frontier is not at the right-most zero known at
-low height (1.752): both are now proved, within the tiers above. sigma* lies in an interval of width 0.030 that contains
-1.948, the slope of track M. The float optimum (1.9419 at N = 1e6, increments 1.6e-3 then 5e-4 per decade, so a limit near
+low height (1.752): both are now proved, within the tiers above. sigma* lies in an interval of width 0.030 (1.9369 to 1.9669) that contains
+1.948, the slope of track M. The float optimum (1.9419 at N = 1e6, 1.9422 at N = 1e7; increments 1.6e-3, 5e-4, 2e-4 per decade, so a limit near
 1.942) is 0.006 below the Möbius slope at N = 1e7. I cannot say which is closer to sigma*: the optimiser may sit in a
 non-global basin, and a local slope is not a limit. Both are inside the certified interval.
 
@@ -82,7 +82,7 @@ sh ../run_refine.sh                                                  # N = 1e5, 
 ./target/release/bohr coeffs 1000000 ../scratch/coeffs_1e6.txt
 python3 -I ../rouche_check.py ../scratch/coeffs_1e6.txt ../out/ref_1e6_best_phases.txt 1000000 1.9419 0 0.005 256   # python-flint, 25 min
 python3 -I ../run_strips.py ../out/coeffs_1e5.txt 100000 2000 2.30 0.0005 ../out/strips_new.txt                   # python-flint + Rust
-python3 -I ../strips_cover.py 1.967188 2.30 ../out/strips_1e5.txt ../out/strips_1e6.txt
+python3 -I ../strips_cover.py 1.966875 2.30 ../out/strips_1e5.txt ../out/strips_1e6.txt
 sh ../run_b2_controls.sh; sh ../run_b3_controls.sh
 ```
 

@@ -48,3 +48,4 @@
   binary built before the exact-volume counter existed; what it prints is the coverage fraction 1.000000000000 (an exact
   sum of powers of two, see strips_cover.py). The count in RESULT.md is now the one printed by strips_cover.py.
 - B3 at N = 1e6: strips [1.9675, 1.96875] and [1.967188, 1.9675] certified with the exact-volume binary, after failures at larger widths (all in out/strips_1e6.txt). The driver writes abscissae with 6 decimals, so 1.9671875 appears as 1.967188 in the strip file and in the claim (rounded up, the safe side). N = 1e7 refinement still running after 2 h.
+- Final state of the night: B3 stops at 1.966875 (N = 1e6, K0 = 20000; next strip not certified at width 0.0003125). B1 at N = 1e7, second bracket: 1.9421563 (distance to 1.948: 0.0058; the frozen rule still reads 'supported'; the sequence 1.93986, 1.94141, 1.94194, 1.94216 points to about 1.942, said in RESULT.md).

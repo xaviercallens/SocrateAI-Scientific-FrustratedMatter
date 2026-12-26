@@ -20,3 +20,9 @@ strip [1.966875, 1.967500] N = 1000000 K0 = 20000: 188791 grouped terms, C <= 0.
 strip [1.966875, 1.967500] N = 1000000 K0 = 20000: leaves 110278, covered fraction of the torus 0.262418804457, undecided 1, least lower bound 3.155265e-8, slack C+E+T+delta = 0.088640, exact volume units 18033282928/68719476736 -> NOT CERTIFIED
 strip [1.967188, 1.967500] N = 1000000 K0 = 20000: 188791 grouped terms, C <= 0.058483, E <= 0.004289, T <= 0.021233, delta <= 5.81e-09, L = 8.4407 4.4942 2.1790
 strip [1.967188, 1.967500] N = 1000000 K0 = 20000: leaves 395226, covered fraction of the torus 1.000000000000, undecided 0, least lower bound 1.620266e-7, slack C+E+T+delta = 0.084005, exact volume units 68719476736/68719476736 -> CERTIFIED
+strip [1.966875, 1.967188] N = 1000000 K0 = 20000: 188791 grouped terms, C <= 0.058698, E <= 0.004308, T <= 0.021340, delta <= 5.81e-09, L = 8.4469 4.4985 2.1811
+strip [1.966875, 1.967188] N = 1000000 K0 = 20000: leaves 461932, covered fraction of the torus 1.000000000000, undecided 0, least lower bound 1.340738e-7, slack C+E+T+delta = 0.084346, exact volume units 68719476736/68719476736 -> CERTIFIED
+strip [1.966562, 1.966875] N = 1000000 K0 = 20000: 188791 grouped terms, C <= 0.058914, E <= 0.004313, T <= 0.021446, delta <= 5.82e-09, L = 8.4532 4.5028 2.1832
+strip [1.966562, 1.966875] N = 1000000 K0 = 20000: leaves 96195, covered fraction of the torus 0.262412510114, undecided 1, least lower bound 3.953926e-7, slack C+E+T+delta = 0.084674, exact volume units 18032850384/68719476736 -> NOT CERTIFIED
+STOP: strip below 1.966875 not certified at width 0.000313
+LOWEST CERTIFIED ABSCISSA with N = 1000000, K0 = 20000: 1.966875
