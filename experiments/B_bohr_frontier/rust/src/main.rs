@@ -67,11 +67,12 @@ impl St {
     }
     /// minimise |F| at the current sigma; returns final |F| and number of sweeps
     fn minimise(&mut self, maxsweep: usize, tol: f64) -> (f64, usize) {
+        let maxsweep = maxsweep * envf("BOHR_SWEEPMUL", 1.0) as usize; let stall = envf("BOHR_STALL", 1e-11);
         let mut prev = f64::INFINITY; let mut f = self.f();
         for s in 0..maxsweep { for j in 0..self.primes.len() { f = self.step(j, f); }
             f = self.f(); let mut a = (f.0 * f.0 + f.1 * f.1).sqrt(); if a < tol { return (a, s + 1); }
             if self.pair_solve(f) { f = self.f(); a = (f.0 * f.0 + f.1 * f.1).sqrt(); if a < tol { return (a, s + 1); } }
-            if prev - a < 1e-11 { return (a, s + 1); } prev = a; }
+            if stall > 0.0 && prev - a < stall { return (a, s + 1); } prev = a; }
         (prev, maxsweep)
     }
     /// exact two-prime solve: primes p, q > sqrt(N) (no common multiple <= N, first powers only); true if F was set to 0
