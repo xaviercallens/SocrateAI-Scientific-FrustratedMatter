@@ -1,0 +1,8 @@
+FINAL sigma = 0.75 N = 5 level = 4 : log10 P(|F| < 0.01) = -4.2069 (samples below: 2484), E[|F'|^2 | |F| < r] = 0.91270, log10 rho = -0.7437
+FINAL sigma = 0.75 N = 5 level = 4 : log10 P(|F| < 0.01) = -4.3744 (samples below: 1689), E[|F'|^2 | |F| < r] = 0.91362, log10 rho = -0.9108
+FINAL sigma = 0.75 N = 5 level = 4 : log10 P(|F| < 0.01) = -4.3427 (samples below: 1817), E[|F'|^2 | |F| < r] = 0.91411, log10 rho = -0.8789
+exact sigma = 0.75 r = 0.01 grid = 6000: P = 4.983265e-05, log10 P = -4.3025
+FINAL sigma = 0.78 N = 5 level = 4 : log10 P(|F| < 0.01) = -4.2800 (samples below: 2099), E[|F'|^2 | |F| < r] = 0.91640, log10 rho = -0.8151
+FINAL sigma = 0.78 N = 5 level = 4 : log10 P(|F| < 0.01) = -4.3799 (samples below: 1668), E[|F'|^2 | |F| < r] = 0.91518, log10 rho = -0.9155
+FINAL sigma = 0.78 N = 5 level = 4 : log10 P(|F| < 0.01) = -4.4064 (samples below: 1569), E[|F'|^2 | |F| < r] = 0.91529, log10 rho = -0.9420
+exact sigma = 0.78 r = 0.01 grid = 6000: P = 4.378077e-05, log10 P = -4.3587

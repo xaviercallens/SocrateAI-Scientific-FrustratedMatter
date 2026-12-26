@@ -1,0 +1,1 @@
+MC sigma = 1.6 N = 10000 K = 2000000 r = 0.1402: count 751 P = 3.755000e-4 log10 P = -3.4254 standard error 1.37e-5
