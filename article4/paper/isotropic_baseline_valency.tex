@@ -1,0 +1,154 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{fontspec}
+\setmonofont{DejaVu Sans Mono}[Scale=0.78]
+\usepackage{amsmath,amssymb,booktabs,enumitem}
+\usepackage{xurl}
+\emergencystretch=3em
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+
+\title{\textbf{The isotropic baseline behind ``spontaneous valency''}\\[0.3em]
+\large Complete and certified screened lattice sums for CsCl, NaCl, Th$_3$P$_4$ and fluorite,\\
+and what a minimal ligand-budget model cannot do}
+\author{Xavier Callens (SocrateAI Lab)\\[0.2em]
+\small Prepared with AI assistance: Claude Code (Anthropic) as producer,\\ \small agy (Google Gemini) as cross-family verifier.\\
+\small Repository: \texttt{SocrateAI-Scientific-FrustratedMatter}, folders \texttt{experiments/V\_spontaneous\_valency}
+and \texttt{W\_valency\_followup}}
+\date{Draft of 26 December 2026 --- not peer reviewed --- no epistemic tier set}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Sbalbi \emph{et al.}~\cite{S} assemble oppositely charged, polymer-grafted gold nanoparticles into CsCl-,
+Th$_3$P$_4$- and NaCl-type superlattices as the particles get softer, and argue that no spherically symmetric pair
+potential explains the lower coordinations: the ligands rearrange and cap the number of contacts. Their argument uses a
+baseline, the screened-Coulomb lattice energy of NaCl against CsCl, computed with three shells of neighbours.
+We redo that baseline with complete sums. (1)~For point charges at equal contact distance, CsCl lies below NaCl
+\emph{at every screening length}; this is certified by interval arithmetic on $[0,8]$ and by an elementary inequality
+beyond. The baseline claim of~\cite{S} is therefore stronger than stated. (2)~With their formulas and parameters, CsCl is
+below NaCl at 4~mM as they say, and stays so down to about 0.04~mM when the 4~mM potentials are kept fixed and the sums are complete; a three-shell
+truncation moves the crossing to about 0.43~mM. Their own low-salt potentials (their Fig.~S8) were not used, so this is
+not a statement about their crossing at ``0.2~mM or below''. (3)~At equal \emph{density} the order
+is reversed at every screening examined. (4)~Th$_3$P$_4$ lies between CsCl and NaCl in their conditions but above both
+at weaker screening; fluorite lies far below AlB$_2$ for point charges. (5)~A minimal model in which each particle
+shares a fixed budget of chain ends equally among its contacts, plus an isotropic repulsion, never has Th$_3$P$_4$ as its
+unique minimum; the
+obstruction is a two-line inequality, checked in Lean~4. Nothing here contradicts the conclusion of~\cite{S}; several of
+our own predictions failed and are reported.
+\end{abstract}
+
+\section{Status of this text}
+\input{status.tex}
+No epistemic tier is set; that decision is the owner's. The authors of~\cite{S} were not contacted. We did not have
+their code; the assumptions we had to add are listed in Section~\ref{sec:si}. We have not read the earlier literature
+on phase diagrams of oppositely charged colloids with screened Coulomb interactions (Leunissen \emph{et al.}, Hynninen
+\emph{et al.}, cited in~\cite{S}); items (1), (3) and (4) may well be contained in it.
+
+\section{Setting}
+Point particles of charge $\pm1$; pair energy $q q' e^{-\kappa r}/r$; $d$ the distance between nearest opposite
+neighbours, $x=\kappa d$; $E_L(x)$ the energy per particle of lattice $L$ at $d=1$. For stoichiometries other than 1:1
+every particle of a species still carries the same charge (the salt compensates), and the sums converge for $x>0$.
+
+\section{CsCl is below NaCl at every screening (equal contact)}\label{sec:cert}
+Let $D(x)=E_{\mathrm{NaCl}}(x)-E_{\mathrm{CsCl}}(x)$.
+\begin{center}\small\begin{tabular}{lll}\toprule
+range of $x$ & method & outcome\\\midrule
+$[0,2]$ & Ewald splitting, 2000 boxes of width $10^{-3}$ & $D\ge5.10\cdot10^{-3}$ on every box\\
+$[2,8]$ & shell sums of $e^{x}D(x)$ to $r=40$, 6000 boxes & $e^{x}D\ge3.64\cdot10^{-2}$ on every box\\
+$[8,\infty)$ & first shell against all the rest & $e^{x}D\ge 1-0.7845-10^{-120}\ge0.2155$\\\bottomrule\end{tabular}\end{center}
+Three arguments carry the certificate. \emph{Monotonicity:} with
+$e^{-\kappa r}/r=\pi^{-1/2}\int_0^\infty t^{-1/2}e^{-r^2t-\kappa^2/(4t)}\,dt$ split at $t=\eta^2$, every real-space term
+and every reciprocal term is positive and decreasing in $\kappa$, so a lower bound on a box is obtained by taking the
+terms that enter positively at its right end and the others at its left end; the self terms of the two lattices are equal
+and cancel. \emph{Tails:} for a lattice of cell volume $v$ and cell diameter $\delta$ and a decreasing $h$,
+$\sum_{|p|>R}h(|p|)\le v^{-1}\int_{|y|>R-\delta}h(|y|-\delta)\,dy$. \emph{Large $x$:} $e^{x}D(x)=1+\tfrac12(\text{positive
+terms})-\tfrac12(\text{negative terms with }r>1)$, and the last group decreases in $x$.
+Controls: agreement with direct shell sums ($3\cdot10^{-8}$ to $10^{-13}$ relative), $D(0)=0.0075551$ from the Madelung
+constants, independence of $\eta$, and two mutants (no reciprocal sum; a planted sign change, which is not certified).
+At $x=0$ the difference is the classical one between the Madelung constants $1.762675$ and $1.747565$.
+
+\section{The baseline of the SI of~\cite{S}, with complete sums}\label{sec:si}
+We use their pair potential (screened Coulomb with charges at the edge of the corona, plus the Alexander--de Gennes brush
+term) and their parameters for the 16.8~nm core with 10~kDa grafts: $\psi_\pm=12.3,\,-14.5$~mV, $L=23$~nm,
+$\sigma=0.7$~nm$^{-2}$. \emph{Assumed by us:} $T=298$~K, Bjerrum length $0.7135$~nm, Debye length $0.304/\sqrt{I}$~nm,
+core radius $8.4$~nm, potentials kept at their 4~mM values at every salt concentration (they vary in reality).
+Our pair potential has its minimum $-7.93\,kT$ at $60.8$~nm; they report about $-8\,kT$ at $60.4$~nm.
+\begin{center}\small\begin{tabular}{lrrrrrr}\toprule
+salt [mM] & 4 & 0.6 & 0.4 & 0.2 & 0.05 & 0.03\\\midrule
+complete sums, $E_{\mathrm{NaCl}}-E_{\mathrm{CsCl}}$ [$kT$] & $+4.72$ & $+0.92$ & $+0.61$ & $+0.30$ & $+0.02$ & $-0.05$\\
+three shells only & $+4.72$ & $+0.58$ & $-0.11$ & $-1.63$ & $-5.83$ & $-6.33$\\\bottomrule\end{tabular}\end{center}
+Each lattice is taken at its own best distance. At 4~mM the two rows agree and CsCl is lower, as in~\cite{S}; three
+shells do give 99.9\,\% of the sum there. At low salt they do not (84.8\,\% of the complete CsCl energy at 0.2~mM), and the
+truncated sum makes NaCl appear lower from about 0.43~mM down. With complete sums the sign changes only near 0.042~mM.
+This residual crossing needs two things together: the slight mismatch of the two potentials (like-charge terms weigh
+1.36\,\% more than opposite-charge terms) and weak screening, which amplifies it. With equal potentials ($\pm13.4$~mV) and
+complete sums the difference stays positive ($+0.15$, $+0.12$, $+0.08\,kT$ at 0.05, 0.03, 0.01~mM), as
+Section~\ref{sec:cert} requires. The three-shell row and the equal-potential test are exploratory computations made
+after the frozen verdicts; at 0.03~mM the three-shell entry sits on the edge of our distance grid (the reviewer finds
+$-6.31$ at a larger spacing).
+\emph{What this says about~\cite{S}:} their statement at the 4~mM condition is reproduced. Where their own model
+crosses at low salt cannot be said from here, because their potentials vary with salt; what can be said is that a
+three-shell cut is not safe there. For equal and opposite point charges at equal contact, CsCl is lower at every screening.
+
+\section{Equal density reverses the order}
+At equal number density the contact distances are in the ratios $1.0911:1:0.8660$ for CsCl, NaCl and zinc blende, and
+for $x\in[0.3,20]$ (measured with the NaCl contact) the energies are ordered ZnS $<$ NaCl $<$ CsCl everywhere (floating
+point). The isotropic baseline thus depends entirely on what is held fixed. In~\cite{S} the corona fixes the contact
+distance, which is the case of Section~\ref{sec:cert}.
+
+\section{Th$_3$P$_4$ and fluorite}
+Floating point, $x\in\{6,8,10,12,14,16\}$; Th$_3$P$_4$ with the internal coordinate $1/12$ (coordination $8{:}6$
+verified on the 28 sites of the cell).
+\begin{center}\small\begin{tabular}{lrrrr}\toprule
+$x$ & CsCl & Th$_3$P$_4$ & NaCl & fluorite\\\midrule
+6 & $-7.216\cdot10^{-3}$ & $-6.396\cdot10^{-3}$ & $-6.628\cdot10^{-3}$ & $-4.742\cdot10^{-3}$\\
+8 & $-1.082\cdot10^{-3}$ & $-9.461\cdot10^{-4}$ & $-9.567\cdot10^{-4}$ & $-7.190\cdot10^{-4}$\\
+12 & $-2.207\cdot10^{-5}$ & $-1.882\cdot10^{-5}$ & $-1.825\cdot10^{-5}$ & $-1.471\cdot10^{-5}$\\
+16 & $-4.255\cdot10^{-7}$ & $-3.580\cdot10^{-7}$ & $-3.370\cdot10^{-7}$ & $-2.837\cdot10^{-7}$\\\bottomrule\end{tabular}\end{center}
+Near the conditions of~\cite{S} ($x$ about 11 to 13) the baseline orders the three 1:1-like lattices by coordination;
+at $x=6$ and $8$ Th$_3$P$_4$ is above NaCl (our prediction of a uniform order was wrong). For point charges AlB$_2$ has a
+\emph{positive} energy at every $x$ of the list for $c/a=0.9$, $1.0$, $1.08$ (three like neighbours closer than the
+contact distance), fluorite a negative one; this ignores the size difference of the two species and should not be read
+as an explanation of the fluorite phase of~\cite{S}.
+
+\section{A minimal ligand-budget model cannot produce the 8, 7, 6 sequence}
+Model: each particle has a budget 1 of chain ends, shared equally among its $Z$ contacts; a contact saturates at the
+fraction $\lambda f$ from each side ($f=0.11$, $0.17$, $0.21$ from the two-particle simulations of~\cite{S}); energy per
+particle $-\langle\min(1,Z\lambda f)\rangle+\rho\,r_L(x)$, $r_L$ the like-charge part of the screened sum.
+A grid search over $(\lambda,\rho)$ finds no pair giving (CsCl, Th$_3$P$_4$, NaCl), at $x=8$, 12, 16, nor with $f$
+replaced by $1/8,1/7,1/6$. The reason does not depend on the grid: the bonding term of Th$_3$P$_4$ is exactly the $3{:}4$
+mean of those of CsCl and NaCl, so
+\[E_{\mathrm{Th_3P_4}}\ \ge\ \min\bigl(E_{\mathrm{CsCl}},E_{\mathrm{NaCl}}\bigr)\quad\text{whenever}\quad
+r_{\mathrm{Th_3P_4}}\ \ge\ \tfrac37\,r_{\mathrm{CsCl}}+\tfrac47\,r_{\mathrm{NaCl}},\ \rho\ge0,\]
+and the hypothesis holds numerically at the three $x$ (e.g.\ $2.25\cdot10^{-6}$ against $1.18\cdot10^{-6}$ at $x=12$).
+The implication is proved in Lean~4 with Mathlib (\texttt{lean/BudgetModel.lean}, standard axioms only); the three
+numbers are hypotheses of that theorem, not proved. So an equally shared budget with an isotropic repulsion yields CsCl,
+NaCl or zinc blende, never the intermediate phase as unique minimum (for $\rho=0$ the three can tie): Th$_3$P$_4$ needs unequal sharing between the two kinds of site, a
+cost per interface, or the geometry of the corona, in line with the remark of~\cite{S} that multi-body geometric
+constraints are required.
+
+\section{Would a proof assistant help such a paper?}
+Only at the margin. The experiment and the simulations cannot be formalised. The cap $Z\le n_{\mathrm{tot}}/n_{\mathrm{int}}$
+is one line; the large-screening half of Section~\ref{sec:cert} is an elementary inequality within reach of Lean; the
+range $[0,8]$ needs verified interval arithmetic and is not realistic today. The tool that changed something here is the
+complete, certified lattice sum; Lean was useful once, to state exactly what the budget model cannot do.
+
+\section{Predictions of ours that failed}
+A window of screening where NaCl would lie below CsCl at equal contact (refuted); a uniform order CsCl $<$ Th$_3$P$_4$ $<$
+NaCl (refuted at $x=6$, 8); the first control of the first round (wrong thresholds: the round was stopped and restarted
+under a dated addendum); the range of the repulsion weight in the grid search (badly scaled at $x=12$ and 16).
+
+\paragraph{Limits.} Point charges, pairwise additivity, zero temperature: exactly the model that~\cite{S} shows to be
+insufficient. Sections 5 to 7 are in floating point. $\beta$-UH$_3$ is not treated.
+
+\paragraph{AI declaration.} Computations and text by Claude Code (Anthropic) under the direction of X.~Callens;
+cross-checks by agy (Google Gemini). The owner is responsible for the content.
+
+\begin{thebibliography}{9}\small
+\bibitem{S} N.~Sbalbi, S.~Kronenberger, H.~Shinzawa, M.~Ye, A.~Jayaraman, R.~J.~Macfarlane, \emph{Breaking symmetry in
+nanoparticle superlattices via spontaneous valency}, ChemRxiv (2026), \href{https://doi.org/10.26434/chemrxiv.15000576}{10.26434/chemrxiv.15000576}
+(v2, read in full: main text and SI section~7); published version in Nature Materials (2026),
+doi:10.1038/s41563-026-02787-0 (not read).
+\end{thebibliography}
+\end{document}
