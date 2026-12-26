@@ -1,0 +1,19 @@
+coefficients: sum r_3 = 132459676 (lattice count 132459676), sum n r_3 = 7947520716780 -> PASS
+tail control: bound at N/10 = 1.146045e-01 >= absolute sum over (N/10, N] = 7.655089e-02 -> PASS
+N = 100000, primes with a phase: 9592, centre 1.9414 + 0 i, radius 0.03, M = 96
+L = 23.296663, tail T = 3.445461e-02, arc term L r pi/M = 2.287144e-02
+  sample 0: |Z_N| = 1.021531e+00
+  sample 8: |Z_N| = 1.000323e+00
+  sample 16: |Z_N| = 9.406160e-01
+  sample 24: |Z_N| = 8.477409e-01
+  sample 32: |Z_N| = 7.355580e-01
+  sample 40: |Z_N| = 6.344846e-01
+  sample 48: |Z_N| = 5.918717e-01
+  sample 56: |Z_N| = 6.358887e-01
+  sample 64: |Z_N| = 7.384039e-01
+  sample 72: |Z_N| = 8.515681e-01
+  sample 80: |Z_N| = 9.443237e-01
+  sample 88: |Z_N| = 1.002609e+00
+least |Z_N| on the samples = 5.918717e-01; margin least - arc - tail >= 5.345456e-01
+winding number of Z_N = 0
+NO ZERO in this disc (winding number 0)

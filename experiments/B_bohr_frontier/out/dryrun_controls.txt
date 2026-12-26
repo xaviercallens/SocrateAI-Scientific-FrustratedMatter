@@ -1,0 +1,5 @@
+K1 r_3(1..6) = [6, 12, 8, 6, 24, 24]; mismatches against brute force for n <= 2000: 0 -> PASS
+K2 N = 100000: |F_N| at the certified zero = 9.813773e-6, tail bound = 1.379481e0 -> PASS
+K2 N = 1000000: |F_N| at the certified zero = 1.070169e-7, tail bound = 7.676443e-1 -> PASS
+K3 toy: optimiser 0.78643332, exact root 0.78643332 -> PASS
+K4 N = 100000: least |F| reached at sigma = 2.30 over 8 starts = 2.175277e0 -> PASS

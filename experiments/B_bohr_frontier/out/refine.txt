@@ -1,0 +1,2 @@
+refine N = 100000: sigma_opt = 1.9414062; tail bound at sigma_opt = 8.9290e-2
+refine N = 1000000: sigma_opt = 1.9419375; tail bound at sigma_opt = 3.1814e-2
