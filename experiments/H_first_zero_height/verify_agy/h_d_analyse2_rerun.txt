@@ -1,0 +1,17 @@
+sigma | levels | log10 P(|F| < 0.002), 3 seeds | spread | local slope | log10 rho mean +- half-range | K3'
+1.80 | 7 | -7.868 -7.981 -7.989 | 0.015 | 2.02 1.87 2.02 | -1.346 +- 0.055 | holds
+1.85 | 9 | -9.139 -9.226 -9.045 | 0.020 | 1.99 1.94 2.11 | -2.497 +- 0.097 | holds
+1.88 | 11 | -11.068 -11.113 -11.090 | 0.004 | 1.86 2.10 1.89 | -4.408 +- 0.023 | holds
+1.90 | 14 | -14.893 -14.779 -14.937 | 0.011 | 2.02 1.96 2.00 | -8.153 +- 0.080 | holds
+1.92 | 26 | -26.981 -27.016 -27.271 | 0.011 | 2.33 2.04 2.12 | -20.328 +- 0.145 | FAILS (one-sided only)
+K7: log10 rho at 1.80: round 2 -1.346, round 1 -1.367 -> PASS
+total over [1.55, 1.93] with round-2 values above 1.80: 0.04831 (F35: 0.05141)
+sigma_0 = 1.75: R = 4.606e-03 per unit height, log10 H = 2.34 (range 2.27 to 2.41)  [one-sided: at least]
+sigma_0 = 1.80: R = 7.856e-04 per unit height, log10 H = 3.10 (range 3.04 to 3.17)  [one-sided: at least]
+sigma_0 = 1.85: R = 2.153e-05 per unit height, log10 H = 4.67 (range 4.59 to 4.75)  [one-sided: at least]
+sigma_0 = 1.88: R = 9.071e-08 per unit height, log10 H = 7.04 (range 7.01 to 7.07)  [one-sided: at least]
+sigma_0 = 1.90: R = 5.016e-12 per unit height, log10 H = 11.30 (range 11.22 to 11.38)  [one-sided: at least]
+sigma_0 = 1.92: R = 3.354e-24 per unit height, log10 H = 23.47 (range 23.33 to 23.62)  [one-sided: at least]
+R2-a: K3' holds at 1.85: True, at 1.88: True, fails at 1.92: True
+R2-b: log10 H(1.90) = 11.30; K3' at 1.90: True -> HELD
+R2-c: log10 H(1.85) = 4.67 (4.4 to 6 predicted) -> HELD

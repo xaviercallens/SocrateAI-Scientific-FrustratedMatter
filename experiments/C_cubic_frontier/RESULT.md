@@ -43,3 +43,11 @@ of track B with the same margin 2.356955e-2, and refuses 8 samples): all pass (`
 ## Verification requested
 Cross-family review of: the generalised checker `rouche_lattice.py` (fcc tail formula with cells of volume 2 and covering
 radius 1; signs), the sc certificate, and the reading for lattice inversion. No tier is set by me.
+
+## Addendum after the cross-family review (26 Dec 2026, `../H_first_zero_height/verify_agy/`)
+- The simple cubic certificate (real part > 1.8618) is reproduced and its six sampled values recomputed independently.
+- Correction: the dominance abscissa is 2.289517; read "sigma*_sc <= 2.28952" and "m >= 4.57904" wherever 2.2895 and
+  4.579 appear above (rounded in the wrong direction by 1.7e-5).
+- A mutant (L and tail taken at the right edge of the disc) survived all controls. New control K5: the disc of radius
+  0.025 with 64 samples must be refused; it is (`out/k5_planted_r0.025_M64.txt`), and the mutant certifies it.
+- Track D (exact control): the float optima are lower estimates; see `../D_exact_control/RESULT.md`.

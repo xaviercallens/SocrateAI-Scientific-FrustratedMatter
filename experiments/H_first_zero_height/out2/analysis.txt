@@ -5,9 +5,9 @@ sigma | levels | log10 P(|F| < 0.002), 3 seeds | spread | local slope | log10 rh
 1.90 | 14 | -14.893 -14.779 -14.937 | 0.011 | 2.02 1.96 2.00 | -8.153 +- 0.080 | holds
 1.92 | 26 | -26.981 -27.016 -27.271 | 0.011 | 2.33 2.04 2.12 | -20.328 +- 0.145 | FAILS (one-sided only)
 K7: log10 rho at 1.80: round 2 -1.346, round 1 -1.367 -> PASS
-total over [1.55, 1.93] with round-2 values above 1.80: 0.04831 (F35: 0.05141)
-sigma_0 = 1.75: R = 4.606e-03 per unit height, log10 H = 2.34 (range 2.27 to 2.41)  [one-sided: at least]
-sigma_0 = 1.80: R = 7.856e-04 per unit height, log10 H = 3.10 (range 3.04 to 3.17)  [one-sided: at least]
+total over [1.55, 1.93] with round-2 values above 1.80: 0.04841 (F35: 0.05141)
+sigma_0 = 1.75: R = 4.708e-03 per unit height, log10 H = 2.33 (range 2.25 to 2.40)  [one-sided: at least]
+sigma_0 = 1.80: R = 8.113e-04 per unit height, log10 H = 3.09 (range 3.02 to 3.16)  [one-sided: at least]
 sigma_0 = 1.85: R = 2.153e-05 per unit height, log10 H = 4.67 (range 4.59 to 4.75)  [one-sided: at least]
 sigma_0 = 1.88: R = 9.071e-08 per unit height, log10 H = 7.04 (range 7.01 to 7.07)  [one-sided: at least]
 sigma_0 = 1.90: R = 5.016e-12 per unit height, log10 H = 11.30 (range 11.22 to 11.38)  [one-sided: at least]

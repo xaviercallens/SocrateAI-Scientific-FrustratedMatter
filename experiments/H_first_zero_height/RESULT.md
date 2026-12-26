@@ -60,3 +60,13 @@ K5 seeds: pass everywhere (spread at most 5.4 %). K6 negative control at sigma =
 A second model family: re-derive the Kac–Rice density for an almost periodic function and its link with the Jessen
 function; recompute P(|F| < r) at 1.85 by an independent method (e.g. plain Monte Carlo with 1e9 samples in Rust, or
 importance sampling); attack the sampler with mutants. The owner decides the tier.
+
+## Addendum after the cross-family review (26 Dec 2026, `verify_agy/`)
+- Corrected numbers (the script did not follow the frozen rule at 1.80): H(1.75) = 10^2.33, H(1.80) = 10^3.09, total
+  0.0484. The table above keeps its original text; these values replace the first three rows' heights.
+- Independent values of the reviewer: total density 0.0522 +- 0.0004 (Jessen route); log10 rho = -0.875 at 1.75 and
+  -1.328 at 1.80 by plain Monte Carlo (ours: -0.907 and -1.346).
+- Wording corrected: the sentence "out of reach of any direct search" should read "expected to be out of reach of a
+  direct search: the mean spacing exceeds 10^11 above 1.90, which does not exclude an early zero".
+- Still unreviewed: everything at 1.85 and beyond (no independent computation is feasible by plain sampling), sampler
+  mutants, truncation beyond 1.85. The heights above 1.85 rest on the producer's sampler alone.

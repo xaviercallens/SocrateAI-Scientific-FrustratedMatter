@@ -29,7 +29,7 @@ for sg in (1.80, 1.85, 1.88, 1.90, 1.92):
     ok3[sg] = all(1.7 <= s <= 2.3 for s in sl); rows[sg] = (sum(lrs) / 3, (max(lrs) - min(lrs)) / 2)
     print(f"{sg:.2f} | {v[0][0]['levels']} | {' '.join('%.3f' % x for x in lps)} | {spread:.3f}{'' if spread <= 0.10 else ' K5 FAIL'} | {' '.join('%.2f' % s for s in sl)} | {rows[sg][0]:.3f} +- {rows[sg][1]:.3f} | {'holds' if ok3[sg] else 'FAILS (one-sided only)'}")
 if 1.80 in rows: print(f"K7: log10 rho at 1.80: round 2 {rows[1.80][0]:.3f}, round 1 {r1[1.80][0]:.3f} -> {'PASS' if abs(rows[1.80][0] - r1[1.80][0]) <= 0.15 else 'FAIL'}")
-G = sorted(set(list(r1) + list(rows))); val = {s: (rows[s] if s in rows and s > 1.80 else r1[s]) for s in G}
+G = sorted(set(list(r1) + list(rows))); val = {s: (rows[s] if s in rows and s >= 1.80 else r1[s]) for s in G}
 def integ(a, sh=0.0):
     allp = [(s, val[s][0] + sh * val[s][1]) for s in G]; pts = [q for q in allp if q[0] >= a - 1e-9]; tot = 0.0
     for (s1, l1), (s2, l2) in zip(pts, pts[1:]):
