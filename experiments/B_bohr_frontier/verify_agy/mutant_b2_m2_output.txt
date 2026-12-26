@@ -1,0 +1,31 @@
+=== Unmutated M=8 ===
+coefficients: sum r_3 = 132459676 (lattice count 132459676), sum n r_3 = 7947520716780 -> PASS
+tail control: bound at N/10 = 2.998162e-01 >= absolute sum over (N/10, N] = 1.815283e-01 -> PASS
+N = 100000, primes with a phase: 9592, centre 1.9414 + 0 i, radius 0.015, M = 8
+L = 32.776384, tail T = 1.098463e-01, arc term L r pi/M = 1.930688e-01
+FAIL at sample 0: |Z_N| = 1.364361e-01 does not exceed arc term + tail
+
+=== Mutant B2-M2 M=8 ===
+coefficients: sum r_3 = 132459676 (lattice count 132459676), sum n r_3 = 7947520716780 -> PASS
+tail control: bound at N/10 = 2.998162e-01 >= absolute sum over (N/10, N] = 1.815283e-01 -> PASS
+N = 100000, primes with a phase: 9592, centre 1.9414 + 0 i, radius 0.015, M = 8
+L = 32.776384, tail T = 1.098463e-01, arc term L r pi/M = 1.930688e-01
+  sample 0: |Z_N| = 1.364361e-01
+least |Z_N| on the samples = 1.364361e-01; margin least - arc - tail >= -1.664790e-01
+winding number of Z_N = 1
+CERTIFIED: Z_chi has exactly 1 zero(s) in |s - (1.9414 + 0 i)| < 0.015; real part > 1.926400
+
+=== Mutant B2-M2 shift ===
+coefficients: sum r_3 = 132459676 (lattice count 132459676), sum n r_3 = 7947520716780 -> PASS
+tail control: bound at N/10 = 1.146045e-01 >= absolute sum over (N/10, N] = 7.655089e-02 -> PASS
+N = 100000, primes with a phase: 9592, centre 1.9414 + 0 i, radius 0.03, M = 16
+L = 23.296663, tail T = 3.445461e-02, arc term L r pi/M = 1.372287e-01
+  sample 0: |Z_N| = 1.021531e+00
+  sample 8: |Z_N| = 5.918717e-01
+least |Z_N| on the samples = 5.918717e-01; margin least - arc - tail >= 4.201884e-01
+winding number of Z_N = 0
+NO ZERO in this disc (winding number 0)
+
+=== Mutant B2-M2 notail ===
+coefficients: sum r_3 = 132459676 (lattice count 132459676), sum n r_3 = 7947520716780 -> PASS
+tail control: bound at N/10 = 0.000000e+00 >= absolute sum over (N/10, N] = 2.114737e-01 -> FAIL

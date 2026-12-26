@@ -4,3 +4,7 @@ strip [1.956250, 1.976250] N = 1000000 K0 = 20000: 188791 grouped terms, C <= 0.
 strip [1.956250, 1.976250] N = 1000000 K0 = 20000: leaves 4484, covered fraction of the torus 0.012400767533, undecided 1, least lower bound 1.266029e-5, slack C+E+T+delta = 0.379052 -> NOT CERTIFIED
 strip [1.966250, 1.976250] N = 1000000 K0 = 20000: 188791 grouped terms, C <= 0.059130, E <= 0.137976, T <= 0.021553, delta <= 5.77e-09, L = 8.3639 4.4410 2.1531
 strip [1.966250, 1.976250] N = 1000000 K0 = 20000: leaves 5037, covered fraction of the torus 0.013392584631, undecided 1, least lower bound 2.110792e-6, slack C+E+T+delta = 0.218659 -> NOT CERTIFIED
+strip [1.971250, 1.976250] N = 1000000 K0 = 20000: 188791 grouped terms, C <= 0.055765, E <= 0.067630, T <= 0.019902, delta <= 5.75e-09, L = 8.3154 4.4074 2.1368
+strip [1.971250, 1.976250] N = 1000000 K0 = 20000: leaves 420408, covered fraction of the torus 1.000000000000, undecided 0, least lower bound 2.736194e-7, slack C+E+T+delta = 0.143297 -> CERTIFIED
+strip [1.966250, 1.971250] N = 1000000 K0 = 20000: 188791 grouped terms, C <= 0.059130, E <= 0.068988, T <= 0.021553, delta <= 5.80e-09, L = 8.4129 4.4750 2.1697
+strip [1.966250, 1.971250] N = 1000000 K0 = 20000: leaves 11028, covered fraction of the torus 0.066981482087, undecided 1, least lower bound 3.667398e-6, slack C+E+T+delta = 0.149671 -> NOT CERTIFIED

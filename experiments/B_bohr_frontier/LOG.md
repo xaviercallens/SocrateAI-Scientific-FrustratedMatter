@@ -34,3 +34,11 @@
   N = 1e5, K0 = 2000: covered [1.97625, 2.30]. Controls K6 pass (out/g3_controls.txt).
 - B2, N = 1e6, radius 0.005, 256 samples: certified, left edge 1.9369 (out/rouche_1e6_r0.005.txt).
 - B3, N = 1e6, K0 = 20000 started from 1.97625 downwards (out/strips_1e6.txt); the first three widths fail, the fourth is running.
+- Cross-family review of commit 825b6ff received and read in full (verify_agy/). Three weaknesses of my controls confirmed by
+  my own runs and corrected (version 2 of rouche_check.py, g3cert with exact volume, strips_cover.py, two control scripts).
+  First writing of the new tail control used N/100 as well and FAILED on the correct formula (bound 11 % loose there);
+  output kept (out/b2_controls_first_attempt_failed.txt); N/100 removed, tolerance not changed.
+- The Rust binary was rebuilt twice while the N = 1e6 strip driver was running (new `gs` mode; exact volume in `g3cert`);
+  the strip [1.97125, 1.97625] was certified by the earlier binary and prints full coverage.
+- B1 at N = 1e7: no value from the bracket [1.944, 1.956] (my bracket assumed a larger increase); second bracket running.
+- B3 at N = 1e6: [1.97125, 1.97625] certified (420 408 boxes); the next strip failed at width 0.005; narrower widths running.

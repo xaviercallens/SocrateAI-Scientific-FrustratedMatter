@@ -1,0 +1,2 @@
+result lines read: 1; accepted as certified: 0; chain from 1.945 down to 1.945000 uses 0 strips, 0 boxes, least lower bound nan
+NOT COVERED: gap below 1.945000 (asked down to 1.920000)

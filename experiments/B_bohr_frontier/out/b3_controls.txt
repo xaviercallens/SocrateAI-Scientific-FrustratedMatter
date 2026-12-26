@@ -1,0 +1,5 @@
+PASS planted strip across the zero is refused
+PASS one-child mutant is refused (volume not full)
+PASS coverage script refuses a partially covered strip
+PASS coverage script refuses an interval with a gap
+PASS coverage of [1.97625, 2.30]

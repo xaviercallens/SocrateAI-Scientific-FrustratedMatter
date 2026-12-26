@@ -7,6 +7,8 @@ binary float, taken exactly), chi(p) = 1 for the other primes. Steps, all in bal
   5. winding number of Z_N from the samples (each step has an unambiguous argument).  Rouché: Z_chi has as many zeros in the
   disc as Z_N, i.e. the winding number. By Bohr's equivalence theorem Z then has a zero with real part > sigma0 - r.
 Coefficients come from the Rust table and are checked here by two exact lattice-point moments.
+Version 2 (26 Dec 2026): tail controls strengthened after the cross-family review (two mutants had survived).
+The arc term is controlled by a planted run: the same disc with M = 8 samples must FAIL (see run_b2_controls.sh).
 Written with AI assistance. Usage: rouche_check.py COEFFS PHASES N sigma0 t0 r M [mutant: notail | shift]"""
 import sys, math
 from flint import arb, acb, ctx
@@ -58,13 +60,23 @@ def tail(Nc, s):
     d = arb(3).sqrt() / 2; u0 = arb(Nc).sqrt() - 2 * d
     return 4 * arb.pi() * (1 + d / u0) ** 2 * u0 ** (3 - 2 * s) / (2 * s - 3)
 T = tail(N, sl)
-# control: the bound at N/10 must dominate the absolute sum over (N/10, N]
-part = arb(0)
+# controls of the tail formula (version 2, after the cross-family review): for N0 = N/10, N/2 the bound must dominate
+# the absolute sum over (N0, N] PLUS a rigorous lower bound of what lies beyond N, and must not exceed that total by more than 10 %
+def tail_lower(Nc, s):
+    d = arb(3).sqrt() / 2; v0 = arb(Nc).sqrt() + 2 * d          # sum_{|x|^2 > N} |x|^(-2s) >= int_{|y| > sqrt N + d} (|y| + d)^(-2s) dy
+    return 4 * arb.pi() * (1 - d / v0) ** 2 * v0 ** (3 - 2 * s) / (2 * s - 3)
+cum = [arb(0)] * 2; cuts = [N // 10, N // 2]
 for n in range(N // 10 + 1, N + 1):
-    if r3[n]: part += r3[n] * (-sl * arb(n).log()).exp()
-T10 = tail(N // 10, sl) if mut != "notail" else arb(0)
-okt = bool(T10 > part)
-print(f"tail control: bound at N/10 = {float(T10.mid()):.6e} >= absolute sum over (N/10, N] = {float(part.mid()):.6e} -> {'PASS' if okt else 'FAIL'}")
+    if r3[n]:
+        w = r3[n] * (-sl * arb(n).log()).exp()
+        for i, c in enumerate(cuts):
+            if n > c: cum[i] = cum[i] + w
+okt = True
+for i, c in enumerate(cuts):
+    Tc = tail(c, sl) if mut != "notail" else arb(0); need = cum[i] + tail_lower(N, sl)
+    good = bool(Tc > need) and bool(Tc < need * arb("1.10") + (T - tail_lower(N, sl)))
+    okt = okt and good
+    print(f"tail control N0 = {c}: bound {float(Tc.mid()):.6e} >= absolute sum over (N0, N] + lower bound beyond N = {float(need.mid()):.6e}, and within 10 % -> {'PASS' if good else 'FAIL'}")
 if not okt: sys.exit(1)
 arcerr = L * rr * arb.pi() / M
 print(f"N = {N}, primes with a phase: {len(tp)}, centre {sig0} + {t0} i, radius {r}, M = {M}")

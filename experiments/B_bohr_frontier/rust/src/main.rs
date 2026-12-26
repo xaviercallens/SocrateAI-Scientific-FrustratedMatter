@@ -172,14 +172,28 @@ fn main() {
             // a box: per coordinate depth d_j and index i_j: centre (2 i_j + 1)/2^(d_j+1) of the circle, half-width pi/2^d_j
             let g_at = |ix: [u64; 3], dp: [u32; 3]| -> f64 { let a: Vec<u64> = (0..3).map(|j| (2 * ix[j] + 1) << (q - dp[j] - 1)).collect(); let mut tot = 0.0; let mut a1 = 0.0;
                 for (k, v) in gv.iter() { let (mut x, mut y) = (0.0, 0.0); for (w, ex) in v { let id = ((ex[0] * a[0] + ex[1] * a[1] + ex[2] * a[2]) & mask) as usize; x += w * tc[id]; y += w * ts[id]; } let ab = (x * x + y * y).sqrt(); if *k == 1 { a1 = ab; } else { tot += ab; } } a1 - tot };
-            let mut stack: Vec<([u64; 3], [u32; 3])> = vec![([0; 3], [0; 3])]; let (mut leaves, mut worst, mut fail) = (0u64, f64::INFINITY, 0u64); let mut vol = 0.0f64; let mut sample: Vec<String> = vec![];
+            let mut stack: Vec<([u64; 3], [u32; 3])> = vec![([0; 3], [0; 3])]; let (mut leaves, mut worst, mut fail) = (0u64, f64::INFINITY, 0u64); let mut vol = 0.0f64; let mut units: u64 = 0; let full: u64 = 1u64 << (3 * q); let mut sample: Vec<String> = vec![];
             while let Some((ix, dp)) = stack.pop() { let h: Vec<f64> = (0..3).map(|j| PI / (1u64 << dp[j]) as f64 * 1.0000001).collect(); let var = lip[0] * h[0] + lip[1] * h[1] + lip[2] * h[2]; let lb = g_at(ix, dp) - var - slack;
-                if lb > 0.0 { leaves += 1; vol += 1.0 / ((1u64 << dp[0]) as f64 * (1u64 << dp[1]) as f64 * (1u64 << dp[2]) as f64); if lb < worst { worst = lb; } if leaves % 997 == 1 && sample.len() < 400 { sample.push(format!("{} {} {} {} {} {} {:e}", ix[0], ix[1], ix[2], dp[0], dp[1], dp[2], lb)); } continue; }
+                if lb > 0.0 { leaves += 1; units += 1u64 << (3 * q - dp[0] - dp[1] - dp[2]); vol += 1.0 / ((1u64 << dp[0]) as f64 * (1u64 << dp[1]) as f64 * (1u64 << dp[2]) as f64); if lb < worst { worst = lb; } if leaves % 997 == 1 && sample.len() < 400 { sample.push(format!("{} {} {} {} {} {} {:e}", ix[0], ix[1], ix[2], dp[0], dp[1], dp[2], lb)); } continue; }
                 let j = (0..3).max_by(|&x, &y| (lip[x] * h[x]).partial_cmp(&(lip[y] * h[y])).unwrap()).unwrap();
                 if dp[j] + 1 >= maxd.min(q) || leaves > 200_000_000 { fail += 1; eprintln!("undecided box {:?} {:?} lb {:e}", ix, dp, lb); break; }
                 let mut i1 = ix; let mut d1 = dp; d1[j] += 1; i1[j] = 2 * ix[j]; stack.push((i1, d1)); i1[j] = 2 * ix[j] + 1; stack.push((i1, d1)); }
-            println!("strip [{}, {}] N = {} K0 = {}: leaves {}, covered fraction of the torus {:.12}, undecided {}, least lower bound {:.6e}, slack C+E+T+delta = {:.6} -> {}", hd[0], hd[1], hd[2], hd[3], leaves, vol, fail, worst, slack, if fail == 0 { "CERTIFIED" } else { "NOT CERTIFIED" });
-            if let Some(f) = a.get(4) { std::fs::write(f, sample.join("\n") + "\n").unwrap(); } if fail != 0 { std::process::exit(1); } }
+            println!("strip [{}, {}] N = {} K0 = {}: leaves {}, covered fraction of the torus {:.12}, undecided {}, least lower bound {:.6e}, slack C+E+T+delta = {:.6}, exact volume units {}/{} -> {}", hd[0], hd[1], hd[2], hd[3], leaves, vol, fail, worst, slack, units, full, if fail == 0 && units == full { "CERTIFIED" } else { "NOT CERTIFIED" });
+            if let Some(f) = a.get(4) { std::fs::write(f, sample.join("\n") + "\n").unwrap(); } if fail != 0 || units != full { std::process::exit(1); } }
+        "gs" => { // float estimate of the grouped bound with any set of branched primes: bohr gs N K0 sigma PHASEFILE nrand p1 p2 ...
+            let n: usize = a[2].parse().unwrap(); let k0: usize = a[3].parse().unwrap(); let sg: f64 = a[4].parse().unwrap(); let nrand: usize = a[6].parse().unwrap(); let ps: Vec<usize> = a[7..].iter().map(|x| x.parse().unwrap()).collect(); let d = ps.len();
+            let r3 = r3_table(n); let mut groups: std::collections::BTreeMap<usize, Vec<(f64, Vec<u8>)>> = Default::default(); let mut constpart = 0.0;
+            for i in 1..=n { if r3[i] == 0 { continue; } let mut m = i; let mut e = vec![0u8; d]; for (j, p) in ps.iter().enumerate() { while m % p == 0 { m /= p; e[j] += 1; } }
+                let w = (if i % 2 == 0 { 1.0 } else { -1.0 }) * r3[i] as f64 * (i as f64).powf(-sg); if m <= k0 { groups.entry(m).or_default().push((w, e)); } else { constpart += w.abs(); } }
+            let gv: Vec<(usize, Vec<(f64, Vec<u8>)>)> = groups.into_iter().collect(); let tl = tail(n, sg);
+            let eval = |th: &Vec<f64>| -> f64 { let mut tot = 0.0; let mut a1 = 0.0; for (k, v) in gv.iter() { let (mut x, mut y) = (0.0, 0.0); for (w, e) in v { let mut ph = 0.0; for j in 0..d { ph += e[j] as f64 * th[j]; } x += w * ph.cos(); y -= w * ph.sin(); } let ab = (x * x + y * y).sqrt(); if *k == 1 { a1 = ab; } else { tot += ab; } } a1 - tot - constpart };
+            let mut starts: Vec<Vec<f64>> = vec![]; let txt = std::fs::read_to_string(&a[5]).unwrap(); let mut st0 = vec![0.0; d];
+            for l in txt.lines() { if l.starts_with('#') { continue; } let mut it = l.split_whitespace(); let p: usize = it.next().unwrap().parse().unwrap(); let t: f64 = it.next().unwrap().parse().unwrap(); if let Some(j) = ps.iter().position(|&q| q == p) { st0[j] = 2.0 * PI * t; } }
+            starts.push(st0.clone()); starts.push(st0.iter().map(|x| -x).collect()); let mut seed = 88172645463325252u64;
+            for _ in 0..nrand { let v: Vec<f64> = (0..d).map(|_| { seed ^= seed << 13; seed ^= seed >> 7; seed ^= seed << 17; 2.0 * PI * (seed >> 11) as f64 / (1u64 << 53) as f64 }).collect(); starts.push(v); }
+            let mut best = f64::INFINITY; let mut bth = st0.clone(); let mut vals = vec![];
+            for st in starts.iter() { let mut th = st.clone(); let mut bv = eval(&th); let mut h = 0.3; while h > 1e-6 { let mut imp = false; for j in 0..d { for sgn in [-1.0, 1.0] { let mut t2 = th.clone(); t2[j] += sgn * h; let v = eval(&t2); if v < bv { bv = v; th = t2; imp = true; } } } if !imp { h *= 0.5; } } vals.push(bv); if bv < best { best = bv; bth = th; } }
+            println!("sigma = {:.4} N = {} K0 = {} primes {:?}: least of |A| - sum|B_k| - const over {} local searches = {:+.6}, tail = {:.4}, margin = {:+.6}; from the optimiser's phases: {:+.6}; argmin/2pi = {}", sg, n, k0, ps, starts.len(), best, tl, best - tl, vals[0].min(vals[1]), bth.iter().map(|t| format!("{:.4}", (t / (2.0 * PI)).rem_euclid(1.0))).collect::<Vec<_>>().join(" ")); }
         _ => { eprintln!("usage: bohr k1 | k2 | k3 | k4 N | opt N grid threads out [steps] | refine N phasefile out [steps lo hi]"); std::process::exit(2); }
     }
 }

@@ -1,0 +1,21 @@
+=== Unmutated M=48 ===
+coefficients: sum r_3 = 132459676 (lattice count 132459676), sum n r_3 = 7947520716780 -> PASS
+tail control: bound at N/10 = 2.998162e-01 >= absolute sum over (N/10, N] = 1.815283e-01 -> PASS
+N = 100000, primes with a phase: 9592, centre 1.9414 + 0 i, radius 0.015, M = 48
+L = 32.776384, tail T = 1.098463e-01, arc term L r pi/M = 3.217814e-02
+FAIL at sample 0: |Z_N| = 1.364361e-01 does not exceed arc term + tail
+
+=== Mutant B2-M1 M=48 ===
+coefficients: sum r_3 = 132459676 (lattice count 132459676), sum n r_3 = 7947520716780 -> PASS
+tail control: bound at N/10 = 2.556832e-01 >= absolute sum over (N/10, N] = 1.815283e-01 -> PASS
+N = 100000, primes with a phase: 9592, centre 1.9414 + 0 i, radius 0.015, M = 48
+L = 32.776384, tail T = 9.367691e-02, arc term L r pi/M = 3.217814e-02
+  sample 0: |Z_N| = 1.364361e-01
+  sample 8: |Z_N| = 1.377563e-01
+  sample 16: |Z_N| = 1.407999e-01
+  sample 24: |Z_N| = 1.425299e-01
+  sample 32: |Z_N| = 1.410468e-01
+  sample 40: |Z_N| = 1.380029e-01
+least |Z_N| on the samples = 1.364361e-01; margin least - arc - tail >= 1.058104e-02
+winding number of Z_N = 1
+CERTIFIED: Z_chi has exactly 1 zero(s) in |s - (1.9414 + 0 i)| < 0.015; real part > 1.926400

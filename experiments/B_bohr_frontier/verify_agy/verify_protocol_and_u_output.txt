@@ -1,0 +1,19 @@
+=== Task 3: Protocol & Preregistration Audit (Tracks B and U) ===
+  [Track B] SHA-256(<repo>/prereg/B_bohr_frontier.md): recorded=4d329b9e80e576bd... actual=4d329b9e80e576bd... -> MATCH
+  [Track U] SHA-256(<repo>/prereg/U_unequal_sharing.md): recorded=d5eb51af58ff5793... actual=d5eb51af58ff5793... -> MATCH
+  [Track B] Commit order: 88b6601 (2026-12-26 00:24:57 +0100) -> 825b6ff (2026-12-26 01:39:51 +0100), delta = 4494s, ancestor=True, prereg_diff_bytes=0 -> PASS
+  [Track U] Commit order: 0016aea (2026-12-26 00:49:13 +0100) -> 9142b25 (2026-12-26 00:51:27 +0100), delta = 134s, ancestor=True, prereg_diff_bytes=0 -> PASS
+  [Track B B1 rules] sigma_opt(1e6) = 1.9419375: in [1.92, 1.98] = True; |sigma_opt - 1.948| = 0.0060625 <= 0.01 (True); |sigma_opt - 1.9484| = 0.0064625
+  [Track B driver-bug log audit] strips_1e5.txt[:14] == strips_1e5_first_pass_interrupted.txt: True
+
+=== Task 4: Track U Independent Verification (Space-Group Th3P4, LP + Edmonds-Karp, Non-Uniform Search) ===
+  Symmetry-generated Th3P4 (I-43d, No. 220, u=1/12): 12 Th (12a) + 16 P (16c), nearest d^2 = 23/192 (= 69/576), next shell d^2 = 21/64 (= 189/576), contacts = 96
+  [CsCl ] 8+8 sites, 64 contacts, Z=8:8 | exact dual UB = 1/8, EK(th)=True, EK(th+1e-9)=False | LP_Simplex phi_max = 0.125000000000000 (L_min=4.000000000000, diff=5.55e-17)
+  [Th3P4] 12+16 sites, 96 contacts, Z=8:6 | exact dual UB = 7/48, EK(th)=True, EK(th+1e-9)=False | LP_Simplex phi_max = 0.145833333333333 (L_min=3.428571428571, diff=2.22e-16)
+  [NaCl ] 32+32 sites, 192 contacts, Z=6:6 | exact dual UB = 1/6, EK(th)=True, EK(th+1e-9)=False | LP_Simplex phi_max = 0.166666666666666 (L_min=3.000000000000, diff=5.83e-16)
+  [Th3P4 2x2x2 supercell non-uniform LP] 96+128=224 sites, 768 contacts: exact LP dual UB = 7/48 (= 7/48), Simplex global max over 768 free splits = 0.145833333333333 (diff=6.94e-16)
+  [CsCl partial-bonding note] Exact LP duality bounds stable contacts/particle <= 1/(2*phi) = 24/7 on every periodic cell (No module named 'scipy')
+  [U1 equal sharing k = 0..10 (including k > 8 saturation)] E_Th3P4 == (6/7)*E_CsCl and E_Th3P4 >= min(E_CsCl, 0): True
+  [Producer u_check.py replay] normal exit=0, mutant exit=1
+
+Verification failures in Task 3 & Track U: []

@@ -1,0 +1,6 @@
+[PASS] K6a identity A + sum B_k + rest = partial sum at chi = 1, sigma = 2.5: -4.378601148146 vs -4.378601148146
+[PASS] K6a mutant: dropping the group k = 11 breaks the identity: difference +0.051272
+[PASS] K6b grouped bound >= plain bound on 1000 random theta, sigma = 2.5: least gain 0.019977
+[FAIL] K6c constants of the strip file dominate the Arb values: C 0.157373 >= 0.157373, E 0.003938, T 0.055431
+[PASS] K6c Arb lower bound positive on 60 sampled leaves: least Arb bound 1.125e-03
+failed: ['K6c constants of the strip file dominate the Arb values']
