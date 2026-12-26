@@ -42,4 +42,8 @@
   the strip [1.97125, 1.97625] was certified by the earlier binary and prints full coverage.
 - B1 at N = 1e7: no value from the bracket [1.944, 1.956] (my bracket assumed a larger increase); second bracket running.
 - B3 at N = 1e6: [1.97125, 1.97625] certified (420 408 boxes); the next strip failed at width 0.005; narrower widths running.
-- B3 at N = 1e6: [1.96875, 1.97125] certified (480 512 boxes, exact volume full); [1.96625, 1.96875] not certified at width 0.0025; narrower widths running.
+- B3 at N = 1e6: [1.96875, 1.97125] certified (483 426 boxes; coverage printed 1.000000000000); [1.96625, 1.96875] not certified at width 0.0025; narrower widths running.
+- Correction of my own text: the line above first said "480 512 boxes, exact volume full", and the commit message of 50cf70a
+  says "exact volume full". Both were written from memory and are wrong: the strip has 483 426 boxes and was run by the
+  binary built before the exact-volume counter existed; what it prints is the coverage fraction 1.000000000000 (an exact
+  sum of powers of two, see strips_cover.py). The count in RESULT.md is now the one printed by strips_cover.py.

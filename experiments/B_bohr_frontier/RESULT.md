@@ -15,7 +15,7 @@ Z(s) = sum_n (-1)^n r_3(n) n^(-s). sigma* = supremum of the real parts of its ze
 |---|---|---|---|---|
 | B1 | float optimum of the Bohr torus function at N = 1e6 in [1.92 ; 1.98]; "supported" if within 0.01 of 1.948 | 1.93986 (N = 1e4, 64 starts, spread 7e-4), 1.94141 (1e5), **1.94194 (1e6)** | **held**; counted as supporting the conjecture by the frozen rule (distance 0.006) | X |
 | B2 | a zero of a Bohr-equivalent series certified with left edge of the disc >= 1.90 | discs centred 1.9419, radius 0.005: exactly one zero, **real part > 1.9369** | **held** | B (pure Arb) |
-| B3 | grouped bound certifies Re s >= 2.10 | certified on [1.96875, 2.30], 17 strips, 2 919 568 boxes (15 at N = 1e5 down to 1.97625, reviewed; two at N = 1e6, K0 = 20000, not reviewed) | **held, with room** | B* (f64 with a stated rounding allowance; constants from Arb) |
+| B3 | grouped bound certifies Re s >= 2.10 | certified on [1.96875, 2.30], 17 strips, 2 922 482 boxes (15 at N = 1e5 down to 1.97625, reviewed; two at N = 1e6, K0 = 20000, not reviewed) | **held, with room** | B* (f64 with a stated rounding allowance; constants from Arb) |
 
 At N = 1e7 my first bracket [1.944, 1.956] returned no value (the optimum of this basin is below 1.944); a second run
 with the bracket [1.940, 1.946] was started afterwards (`out/refine_1e7_second_bracket.txt`).
