@@ -84,6 +84,8 @@ print(f"L = {float(L.mid()):.6f}, tail T = {float(T.mid()):.6e}, arc term L r pi
 vals = []; least = None
 for k in range(M):
     s = acb(sigma0, tt0) + rr * acb.exp_pi_i(acb(arb(2 * k) / M)); v = zn(s); vals.append(v)
+    if not bool(s.real > sl - rr * arb("1e-20")):           # edge control (V3): L and the tail must be taken at the left edge
+        print(f"FAIL at sample {k}: the sample lies left of the abscissa where L and the tail are evaluated"); sys.exit(1)
     a = abs(v); least = a if least is None or bool(a < least) else least
     if not bool(a - arcerr > T):
         print(f"FAIL at sample {k}: |Z_N| = {float(a.mid()):.6e} does not exceed arc term + tail"); sys.exit(1)
