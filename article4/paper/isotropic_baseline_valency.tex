@@ -14,7 +14,7 @@ and what a minimal ligand-budget model cannot do}
 \small Prepared with AI assistance: Claude Code (Anthropic) as producer,\\ \small agy (Google Gemini) as cross-family verifier.\\
 \small Repository: \texttt{SocrateAI-Scientific-FrustratedMatter}, folders \texttt{experiments/V\_spontaneous\_valency}
 and \texttt{W\_valency\_followup}}
-\date{Version 1.0, 26 December 2026 --- not peer reviewed --- no epistemic tier set\\[0.2em]
+\date{Version 1.1, 26 December 2026 --- not peer reviewed --- no epistemic tier set\\[0.2em]
 \small \href{https://doi.org/10.5281/zenodo.25661959}{doi:10.5281/zenodo.25661959}}
 
 \begin{document}
@@ -27,7 +27,8 @@ potential explains the lower coordinations: the ligands rearrange and cap the nu
 baseline, the screened-Coulomb lattice energy of NaCl against CsCl, computed with three shells of neighbours.
 We redo that baseline with complete sums. (1)~For point charges at equal contact distance, CsCl lies below NaCl
 \emph{at every screening length}; this is certified by interval arithmetic on $[0,8]$ and by an elementary inequality
-beyond. The baseline claim of~\cite{S} is therefore stronger than stated. (2)~With their formulas and parameters, CsCl is
+beyond. The fact itself is \emph{not new}: it is stated for touching spheres at zero temperature in the colloid literature
+\cite{H,L}; what we add is the certificate and the complete sums. The baseline claim of~\cite{S} is therefore stronger than stated. (2)~With their formulas and parameters, CsCl is
 below NaCl at 4~mM as they say, and stays so down to about 0.04~mM when the 4~mM potentials are kept fixed and the sums are complete; a three-shell
 truncation moves the crossing to about 0.43~mM. Their own low-salt potentials (their Fig.~S8) were not used, so this is
 not a statement about their crossing at ``0.2~mM or below''. (3)~At equal \emph{density} the order
@@ -42,9 +43,19 @@ our own predictions failed and are reported.
 \section{Status of this text}
 \input{status.tex}
 No epistemic tier is set; that decision is the owner's. The authors of~\cite{S} were not contacted. We did not have
-their code; the assumptions we had to add are listed in Section~\ref{sec:si}. We have not read the earlier literature
-on phase diagrams of oppositely charged colloids with screened Coulomb interactions (Leunissen \emph{et al.}, Hynninen
-\emph{et al.}, cited in~\cite{S}); items (1), (3) and (4) may well be contained in it.
+their code; the assumptions we had to add are listed in Section~\ref{sec:si}. \paragraph{Prior art (added in version 1.1).} Version 1.0 said that we had not read the literature on oppositely charged
+colloids. It has now been read in part (by a reading agent; the two quotations below were checked by us against the texts).
+Item~(1) is already there: Hynninen's thesis~\cite{H}, \S8.4, on the Madelung energies of NaCl and CsCl ``assuming contact
+between neighboring spheres'', says ``At $Q=1$, the CsCl phase is stable for all values of $\kappa\sigma$'' (figure drawn
+up to $\kappa\sigma=20$), and the same diagram is Fig.~5a of~\cite{L}, where the NiAs, CuAu and ZnS structures ``which we
+also evaluated, are un- or metastable''. Neither source gives a proof or tabulated energies; our contribution to item~(1) is
+the certificate of Section~\ref{sec:cert}, not the statement. The same literature adds three qualifiers that our
+zero-temperature point-charge baseline does not contain: NaCl becomes stable for unequal charges; entropy favours NaCl,
+so the NaCl--CsCl boundary moves to stronger screening at finite temperature~\cite{L,H}; and under compression (packing
+fraction above about $0.68$) CsCl gives way to a CuAu-type and then a tetragonal structure~\cite{H2,B}. We found no
+equal-density comparison of CsCl, NaCl and zinc blende, no treatment of Th$_3$P$_4$, and only general warnings about
+cut-offs at weak screening, in what was read; two sources of the same period (Maskaly's thesis and Maskaly \emph{et al.},
+Phys. Rev. E 73, 011402) could not be obtained, so items (3), (4) and the three-shell remark are ``not found'', not ``new''.
 
 \section{Setting}
 Point particles of charge $\pm1$; pair energy $q q' e^{-\kappa r}/r$; $d$ the distance between nearest opposite
@@ -95,7 +106,8 @@ three-shell cut is not safe there. For equal and opposite point charges at equal
 \section{Equal density reverses the order}
 At equal number density the contact distances are in the ratios $1.0911:1:0.8660$ for CsCl, NaCl and zinc blende, and
 for $x\in[0.3,20]$ (measured with the NaCl contact) the energies are ordered ZnS $<$ NaCl $<$ CsCl everywhere (floating
-point). The isotropic baseline thus depends entirely on what is held fixed. In~\cite{S} the corona fixes the contact
+point). This comparison ignores hard cores: above the close-packing fraction of CsCl the literature finds CuAu-type and tetragonal
+structures~\cite{H2,B}, which are not in our list. The isotropic baseline thus depends entirely on what is held fixed. In~\cite{S} the corona fixes the contact
 distance, which is the case of Section~\ref{sec:cert}.
 
 \section{Th$_3$P$_4$ and fluorite}
@@ -141,7 +153,8 @@ NaCl (refuted at $x=6$, 8); the first control of the first round (wrong threshol
 under a dated addendum); the range of the repulsion weight in the grid search (badly scaled at $x=12$ and 16).
 
 \paragraph{Limits.} Point charges, pairwise additivity, zero temperature: exactly the model that~\cite{S} shows to be
-insufficient. Sections 5 to 7 are in floating point. $\beta$-UH$_3$ is not treated.
+insufficient. Since entropy is reported to favour NaCl over CsCl~\cite{L,H}, a zero-temperature baseline cannot by itself
+say what an isotropic potential does at the temperature of the experiment; we make no statement on that. Sections 5 to 7 are in floating point. $\beta$-UH$_3$ is not treated.
 
 \paragraph{AI declaration.} Computations and text by Claude Code (Anthropic) under the direction of X.~Callens;
 cross-checks by agy (Google Gemini). The owner is responsible for the content.
@@ -151,5 +164,13 @@ cross-checks by agy (Google Gemini). The owner is responsible for the content.
 nanoparticle superlattices via spontaneous valency}, ChemRxiv (2026), \href{https://doi.org/10.26434/chemrxiv.15000576}{10.26434/chemrxiv.15000576}
 (v2, read in full: main text and SI section~7); published version in Nature Materials (2026),
 doi:10.1038/s41563-026-02787-0 (not read).
+\bibitem{H} A.-P.~Hynninen, \emph{Phase behavior of charged colloids and the effect of external fields}, PhD thesis,
+Utrecht University (2005), chapter~8 (read in full).
+\bibitem{L} M.~E.~Leunissen \emph{et al.}, \emph{Ionic colloidal crystals of oppositely charged particles}, Nature 437 (2005) 235
+(read; supplementary information not obtained).
+\bibitem{H2} A.-P.~Hynninen, M.~E.~Leunissen, A.~van Blaaderen, M.~Dijkstra, \emph{CuAu structure in the restricted primitive
+model and oppositely charged colloids}, Phys. Rev. Lett. 96 (2006) 018303 (read).
+\bibitem{B} M.~Bier, R.~van Roij, M.~Dijkstra, \emph{Phase diagrams of binary mixtures of oppositely charged colloids},
+J. Chem. Phys. 133 (2010) 124501 (read in the arXiv version, figures as text).
 \end{thebibliography}
 \end{document}

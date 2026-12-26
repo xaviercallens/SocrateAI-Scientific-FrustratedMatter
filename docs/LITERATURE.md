@@ -54,3 +54,25 @@ Status of each text: FULL = full text opened; ABSTRACT; SNIPPET; NOT OBTAINED.
 - Track H: Mantovanelli, arXiv:2609.04993 (density profile for the Fibonacci zeta function), read in part. Nothing
   found for a lattice sum.
 No novelty is claimed on the strength of this list: three texts are missing and none was read by the producer.
+
+## Article 4 (isotropic baseline): oppositely charged colloids — read 26 December 2026
+
+Written with AI assistance. Read by a reading sub-agent (same model family as the producer); the two quotations marked
+(checked) were verified by the producer against the text files. Not reviewed by a second family or by a human.
+
+- Hynninen, PhD thesis, Utrecht 2005, ch. 8 FULL. §8.4, Fig. 8.6 (Madelung energies "assuming contact between neighboring
+  spheres", zero pressure, NaCl and CsCl only, kappa*sigma up to 20): "At Q = 1, the CsCl phase is stable for all values
+  of κσ" (checked). **This is the first result of article 4.** Also: "entropy favors the NaCl phase with respect to the
+  CsCl phase"; NaCl stable only when fractionation is allowed.
+- Leunissen et al., Nature 437 (2005) 235, FULL (no SI). Fig. 5a: T = 0 Madelung diagram at contact; NiAs, CuAu and ZnS
+  "which we also evaluated, are un- or metastable" (checked). Finite temperature moves the NaCl–CsCl line to more screening.
+- Hynninen, Leunissen, van Blaaderen, Dijkstra, PRL 96 (2006) 018303, FULL: free energies at kappa*sigma = 6 and for the
+  RPM; CsCl below packing fraction 0.68, then CuAu, then tetragonal above about 0.73. No contact threshold for CuAu.
+- Hynninen et al., PRL 96 (2006) 138308, FULL: size ratio 0.31 only (fluorite, AlB2 appear there). Nothing at equal size.
+- Bier, van Roij, Dijkstra, J. Chem. Phys. 133 (2010) 124501, FULL (arXiv, figures as text): CsCl → CuAu → NbP-type with
+  pressure; consistent with the above at kappa*sigma = 6 and 20.
+- Bartlett and Campbell, PRL 95 (2005) 128302, FULL: experimental, no screened Madelung calculation.
+- Maskaly, PhD thesis (MIT 2005) and Maskaly et al., Phys. Rev. E 73 (2006) 011402: NOT OBTAINED (a patent of the same
+  group was skimmed: screened Madelung sums at contact, convergence failure at very weak screening).
+- Not found in what was read: an equal-density comparison of CsCl, NaCl, zinc blende; Th3P4; a statement on three-shell
+  truncation (only general cut-off warnings).
