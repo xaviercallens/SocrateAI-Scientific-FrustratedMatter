@@ -25,3 +25,32 @@ Not yet searched: martensitic Landau theory, microgel and star-polymer effective
   Soft Matter 18, 2176 (2022) [full text] already explain Th3P4 by the osmotic pressure of like neighbours;
   Angioletti-Uberti et al., arXiv:1406.2870 [full text] is the closest budget model. No lattice model with unequal
   sharing found. No novelty is claimed beyond the three thresholds and their Lean arithmetic.
+
+## Tracks C, D, H (26 Dec 2026) — primary sources read by a sub-agent, not by the producer
+
+Status of each text: FULL = full text opened; ABSTRACT; SNIPPET; NOT OBTAINED.
+- Chen, Phys. Rev. Lett. 64, 1193 (1990), FULL. Convergence is secured by a growth condition on the function
+  (|B(x)| <= c x^(1+eps)); the zeta function appears only as zeta(2i) in a phonon formula; nothing on zeros.
+- Chen and Ren, Phys. Rev. B 45, 8177 (1992), FULL. "provided that the related sums converge"; fast convergence argued
+  by counting terms, no theorem; lattices that are not multiplicative are treated by a perturbation series.
+- Chen, Chen and Wei, Phys. Rev. E 55, R5 (1997), FULL. Formal interchange of sums on a multiplicative semigroup of shell
+  distances ("modified Dirichlet inverse"); the word convergence does not occur.
+- Hughes, Frankel and Ninham, Phys. Rev. A 42, 3643 (1990), FULL. Mellin transform: the inverse is the expansion of the
+  reciprocal of the Riemann zeta function, valid in a strip of absolute convergence; lattice sums without Euler product
+  are not treated.
+- Ninham, Hughes, Frankel and Glasser, Physica A 186, 441 (1992): ABSTRACT only. Chen, "Möbius Inversion in Physics"
+  (2010): SNIPPET only. Carlsson, Gelatt and Ehrenreich (1980): NOT OBTAINED; quoted second-hand by Zhang and Chen
+  (a sufficient decay condition |E(r)| < A/r^3 in three dimensions).
+- Xie, Zhang and Chen, cond-mat/9610183, FULL: "should be convergent". No later paper on convergence or divergence of
+  the lattice inversion series was found; no source links it to zeros of a lattice zeta function.
+- Bombieri and Ghosh, Russian Math. Surveys 66 (2011) 221, FULL (Russian). f(s, xi) with a(n, xi) = 1, xi, -xi, -1, 0;
+  Theorem 7: for real xi the supremum of the real parts of zeros solves
+  sum over p = 2, 3 mod 5 of arctan(p^(-sigma)) = pi/2 - |theta|, xi = tan theta. Values: 2.3822861089 (tau_-, the second
+  function), 1.120362 (tau_+, the Davenport–Heilbronn function). Used as the exact control of track D.
+- Bombieri and Mueller, Forum Math. 20 (2008) 359: NOT OBTAINED. Second-hand (Lee, arXiv:1204.6297; Bombieri–Ghosh):
+  for the forms m^2 + 5n^2 and 2m^2 + 2mn + 3n^2 (class number 2) the supremum is "evaluated numerically" and the zeros
+  near that line are studied. **This is prior art for binary forms: the question of tracks B and C is not new in
+  kind; what was not found is a value for a three-dimensional lattice.** The text must be read before any claim.
+- Track H: Mantovanelli, arXiv:2609.04993 (density profile for the Fibonacci zeta function), read in part. Nothing
+  found for a lattice sum.
+No novelty is claimed on the strength of this list: three texts are missing and none was read by the producer.

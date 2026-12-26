@@ -106,6 +106,7 @@ fn rock_salt(n: usize) -> (Vec<f64>, Vec<u32>) { let lat = std::env::var("BOHR_L
     let c: Vec<f64> = match lat.as_str() { "nacl" => { let r3 = r3_table(n); (0..=n).map(|i| if i % 2 == 0 { r3[i] as f64 } else { -(r3[i] as f64) }).collect() }
         "sc" => { let r3 = r3_table(n); (0..=n).map(|i| r3[i] as f64).collect() }
         "fcc" => { let r3 = r3_table(2 * n); (0..=n).map(|i| r3[2 * i] as f64).collect() }
+        "dh" => { let tau = -(2.0 + (10.0 - 2.0 * 5f64.sqrt()).sqrt()) / (5f64.sqrt() - 1.0); (0..=n).map(|i| match i % 5 { 1 => 1.0, 2 => tau, 3 => -tau, 4 => -1.0, _ => 0.0 }).collect() }
         "toy" => { let mut c = vec![0.0; n + 1]; c[1] = 1.0; c[2] = 0.9; c[3] = 0.8; if n >= 5 { c[5] = 0.5; } c }
         _ => panic!("unknown BOHR_LATTICE") }; (c, spf_table(n)) }
 fn envf(k: &str, d: f64) -> f64 { std::env::var(k).ok().and_then(|v| v.parse().ok()).unwrap_or(d) }
@@ -126,6 +127,7 @@ fn main() {
         "k1" => { let n = 2000; let r3 = r3_table(n); let m = 45i64; let mut bf = vec![0u32; n + 1];
             for x in -m..=m { for y in -m..=m { for z in -m..=m { let s = (x * x + y * y + z * z) as usize; if s <= n { bf[s] += 1; } } } }
             let bad = (1..=n).filter(|&i| bf[i] != r3[i]).count(); println!("K1 r_3(1..6) = {:?}; mismatches against brute force for n <= {}: {} -> {}", &r3[1..7], n, bad, if bad == 0 && r3[1..7] == [6, 12, 8, 6, 24, 24] { "PASS" } else { "FAIL" }); if bad != 0 { std::process::exit(1); } }
+        "dumpc" => { let n: usize = a[2].parse().unwrap(); let (c, _) = rock_salt(n); for i in 1..=n { println!("{} {:.17e}", i, c[i]); } }
         "k1c" => { let n = 2000usize; let (c, _) = rock_salt(n); let lat = std::env::var("BOHR_LATTICE").unwrap_or("nacl".into()); let m = 64i64; let mut bf = vec![0f64; n + 1];
             for x in -m..=m { for y in -m..=m { for z in -m..=m { let s = (x * x + y * y + z * z) as usize; match lat.as_str() { "fcc" => { if s % 2 == 0 && s / 2 <= n { bf[s / 2] += 1.0; } } "sc" => { if s <= n { bf[s] += 1.0; } } _ => { if s <= n { bf[s] += if s % 2 == 0 { 1.0 } else { -1.0 }; } } } } } }
             let bad = (1..=n).filter(|&i| bf[i] != c[i]).count(); println!("K1 lattice {}: first coefficients {:?}; mismatches against brute force for n <= {}: {} -> {}", lat, &c[1..4], n, bad, if bad == 0 { "PASS" } else { "FAIL" }); if bad != 0 { std::process::exit(1); } }
@@ -178,7 +180,7 @@ fn main() {
                 let mut st = base.clone(); let s = starts[i]; for (j, v) in [s.0, s.1, s.2].iter().enumerate() { let th = 2.0 * PI * (*v as f64) / g as f64; st.zr[j] = th.cos(); st.zi[j] = -th.sin(); }
                 let (sig, good) = sup_sigma(&mut st, envf("BOHR_LO", 1.80), envf("BOHR_HI", 2.30), steps, 400, 1e-9); let th: Vec<f64> = (0..10.min(good.primes.len())).map(|j| good.theta(j) / (2.0 * PI)).collect();
                 eprintln!("start {} ({},{},{}): sigma_opt = {:.6}", i, s.0, s.1, s.2, sig); res.lock().unwrap().push((sig, i, th, good.zr.clone(), good.zi.clone())); }); } });
-            let mut r = res.into_inner().unwrap(); r.sort_by(|x, y| y.0.partial_cmp(&x.0).unwrap_or(std::cmp::Ordering::Less).then(x.1.cmp(&y.1)));
+            let mut r = res.into_inner().unwrap(); r.sort_by(|x, y| { let k = |v: f64| if v.is_nan() { f64::NEG_INFINITY } else { v }; k(y.0).total_cmp(&k(x.0)).then(x.1.cmp(&y.1)) });
             let ok = r.iter().filter(|x| !x.0.is_nan()).count(); println!("N = {}, starts = {}, reached a zero at the lower end of the bracket ({}): {}", n, r.len(), envf("BOHR_LO", 1.80), ok);
             let mut sorted: Vec<f64> = r.iter().filter(|x| !x.0.is_nan()).map(|x| x.0).collect(); sorted.sort_by(|a, b| b.partial_cmp(a).unwrap());
             println!("sigma_opt: best {:.6}, 10th {:.6}, median {:.6}, worst {:.6}", sorted[0], sorted[9.min(sorted.len() - 1)], sorted[sorted.len() / 2], sorted[sorted.len() - 1]);

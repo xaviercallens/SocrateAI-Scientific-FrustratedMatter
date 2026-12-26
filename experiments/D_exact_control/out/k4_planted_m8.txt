@@ -1,0 +1,9 @@
+tail control N0 = 10000: bound 3.981432e-06 >= absolute sum over (N0, N] + lower bound beyond N = 3.978676e-06, and within 10 % -> PASS
+tail control N0 = 50000: bound 4.321265e-07 >= absolute sum over (N0, N] + lower bound beyond N = 4.320555e-07, and within 10 % -> PASS
+N = 100000, primes with a phase: 9592, centre 2.3814423 + 0 i, radius 0.002, M = 8
+L = 1.122537, tail T = 1.660839e-07, arc term L r pi/M = 8.816387e-04
+  sample 0: |Z_N| = 1.728785e-03
+least |Z_N| on the samples = 1.728785e-03; margin least - arc - tail >= 8.469805e-04
+winding number of Z_N = 1
+CERTIFIED: f_chi has exactly 1 zero(s) in |s - (2.3814423 + 0 i)| < 0.002; real part > 2.379442
+exit 0
