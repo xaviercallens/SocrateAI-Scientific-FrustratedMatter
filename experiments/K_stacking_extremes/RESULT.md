@@ -23,7 +23,7 @@ no stacking of triangular layers can be a non-lattice competitor in C8 / N.
 |---|---|---|
 | K1 count: 1365 words, 25 935 cases | 1365 words, 25935 cases | **held** |
 | K1a: first sum > 0 off the cubic words, 0 on them; least value / x^4 in [0.0025, 0.0026] at ABACBC, x = 19/20 | violations 0; cubic cases 76; least value / x^4 >= 0.002548 (word ABACBC, x = 19/20) | **held** |
-| K1b: second sum < 0 off the hexagonal words, 0 on them; least value / x^4 = 1/6 within 1e-4 | violations 0; hexagonal cases 114; least |value| / x^4 >= 0.166667 (word ABABABABABAC, x = 1/20) | **held** |
+| K1b: second sum < 0 off the hexagonal words, 0 on them; least value / x^4 = 1/6 within 1e-4 | violations 0; hexagonal cases 114; least absolute value / x^4 >= 0.166667 (word ABABABABABAC, x = 1/20) | **held** |
 | K2: layer formula = `th_hcp`, = FCC theta, = plain enumeration (9 lines) | 9 of 9 lines pass | **held** |
 | K3: E(ABC) < E(s) < E(AB) certified on the grid | 17 intermediate words x 108 points = 1836 cases; not certified: 0; least gap / (E(AB) - E(ABC)) = 0.03491 at ('ABACBC', 16, '2', '2', '0.92') | **held** |
 | K5: regression on the P6 values 4.453e-6 and 3.555e-10 | 4.453e-6 (P6 VERIFY prints 4.453e-6); 3.555e-10 (P6 VERIFY prints 3.555e-10) | **held** |
