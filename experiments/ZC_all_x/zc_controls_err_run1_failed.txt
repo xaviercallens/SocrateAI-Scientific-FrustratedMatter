@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/mnt/data/xdev-cache/wt-fm/article2/experiments/ZC_all_x/zc_cert.py", line 150, in <module>
+    tr = sum((ST[n_]["rt"][0] * lattice_tail(ST[n_]["rt"][1], ST[n_]["rt"][2], arb(8), real1) for n_ in (A, B)), arb(0))
+  File "/mnt/data/xdev-cache/wt-fm/article2/experiments/ZC_all_x/zc_cert.py", line 150, in <genexpr>
+    tr = sum((ST[n_]["rt"][0] * lattice_tail(ST[n_]["rt"][1], ST[n_]["rt"][2], arb(8), real1) for n_ in (A, B)), arb(0))
+                                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/xdev-cache/wt-fm/article2/experiments/ZC_all_x/zc_cert.py", line 66, in lattice_tail
+    u0 = R - 2 * delta; assert u0 > 0
+                               ^^^^^^
+AssertionError
