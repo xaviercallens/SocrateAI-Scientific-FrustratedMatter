@@ -68,7 +68,7 @@ def test_tail_bound_is_needed() -> None:
 
 def test_value_at_one_pole_cancels() -> None:
     m1 = hc.ewald(arb(1), hc.CHARGED)
-    assert m1.overlaps(hc.value_at_one()) and float(m1.rad()) < 1e-60
+    assert m1.contains(hc.value_at_one()) and float(m1.rad()) < 1e-60
     assert abs(float(m1.mid()) + 1.9926622707261164) < 1e-15
 
 

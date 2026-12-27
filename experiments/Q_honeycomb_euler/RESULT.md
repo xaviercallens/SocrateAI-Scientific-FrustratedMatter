@@ -24,7 +24,7 @@ searched; nothing is called new.
 | L2 | (S') in Lean for n up to a stated bound by decide | n <= 30 (bound lowered from a first try at 60, memory cap) | **held, bounded** |
 
 ## Certified values (Arb, 320 bits; ball = midpoint +- radius; tails below 1e-100 included in the radius)
-| s | M(s), Ewald on exact integer shells (45 digits shown) | radius LHS | radius RHS | ball of LHS - RHS |
+| s | M(s), Ewald on exact integer shells (43 significant digits, truncated) | radius LHS | radius RHS | ball of LHS - RHS |
 |---|---|---|---|---|
 | 3/2 | -2.331795702038053823508977929669700567240725 | 4.35e-90 | 1.24e-95 | -7.8e-91 +- 4.3e-90 |
 | 2 | -2.570381910968298805835023597399149207938356 | 6.40e-73 | 1.40e-95 | -4.1e-75 +- 6.4e-73 |

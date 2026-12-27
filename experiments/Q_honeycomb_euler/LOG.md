@@ -2,7 +2,7 @@
 
 - PREREG frozen and pushed before any run (commit `ccfd1ef`; sha256 in `PREREG.sha256`). The verifier's uncertified values
   were known before freezing (PREREG section 0).
-- Every command ran in a scope capped at 6 GB and 300 tasks, on cores 1, 6, 7, at nice 15: the session's instruction on a
+- Every heavy command (the script, pytest, every Lean compile) ran in a scope capped at 6 GB and 300 tasks, on cores 1, 6, 7, at nice 15: the session's instruction on a
   shared machine, in place of the repo default `taskset -c 2,3 nice -n 10` (AGENTS.md rule 8). CPU only.
 - Before any run, on reading: one line of the mpmath cross-check called a function mpmath does not have (`mp.fraction`);
   replaced by a plain division.
@@ -26,15 +26,23 @@
   instance and the definitions would not compile. Replaced by a computable box (`Finset.range` mapped by i -> i - n).
 - Two small proof errors at the first compile (an unfolding of the embedding, and an existential witness left to
   unification); fixed; then three `<;>` chains rewritten to clear a linter warning. Statements unchanged.
-- Bounded range: the first full compile with 1 <= n <= 60 was killed by the 6 GB memory cap (exit 137, after 3.6 min).
-  A test of the bounded check alone at 60 had passed earlier (2 min). Range lowered to 1 <= n <= 30 (34 s, max RSS 5.9 GB,
-  mostly the memory-mapped Mathlib files). Python covers n <= 1e5 exactly.
+- Bounded range: the first full compile with 1 <= n <= 60 was killed by the 6 GB memory cap (exit 137, after 3.6 min,
+  78 s of CPU). An earlier test of the bounded check alone at 60 (2 min, 75 s of CPU) had its output piped, so its exit
+  status was not read; its CPU time is close to that of the killed run, while the work grows like n^3 (31 s of CPU at 30),
+  so it was probably killed as well. Range lowered to 1 <= n <= 30: 34 s, max RSS 5.9 GB, of which about 3.3 GB is
+  loading Mathlib (measured with the range set to 4: 6 s, 3.3 GB). Python covers n <= 1e5 exactly.
 - Final compile (`out/lean_check.txt`): exit 0, no error, no warning; `#print axioms` gives propext, Classical.choice,
   Quot.sound for all six theorems. Compiled with `lean` and LEAN_PATH pointing at an existing build of the same Mathlib
-  revision (v4.34.0-rc2, rev 85e3a25); `lake` was not run on this directory (a scratch copy of that build was not made).
+  revision (v4.34.0-rc2, rev 85e3a25); `lake` was not run on this directory: copying that build into a scratch Lake project for a `lake` test was refused by
+  the session's permission check, so the committed lakefile and manifest are untested.
 - Gates (lean-proof-gate): G1 compile exit 0. G2 `sorry_grep.py` exit 0. G3 from `#print axioms` (the standard three).
   Negative controls: an appended `theorem ... : (0 : Nat) = 1 := by sorry` compiles with exit 0 and a warning, makes
   G2 exit 1, and shows `sorryAx` in `#print axioms`; the statement of `coset_identity` mutated (- r n into + r n) is
   refused (exit 1, omega fails). G4 (statement lock): not available in this repository, not run. G5: producer = verifier
   for the Lean file; not checked by anyone else.
 - K8 holds: `mutant_refused` proves that the 3^(-s) coefficients fail for some n <= 3 (they fail at n = 3).
+
+## After review (same day)
+- Q3 as frozen says the ball at s = 1 "contains" -pi log 3 / sqrt 3; the script tests only that the two balls overlap. The test
+  `test_value_at_one_pole_cancels` now asserts containment; it passes (13 passed). Script and outputs unchanged.
+- Wording corrected in this LOG (the n <= 60 test, the memory figure), in `lean/README.md` and in RESULT.md (digits shown).

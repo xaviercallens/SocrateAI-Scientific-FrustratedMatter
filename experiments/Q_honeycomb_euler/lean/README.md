@@ -11,8 +11,8 @@ lake exe cache get              # download the Mathlib build; do not build Mathl
 lake env lean HoneycombShells.lean    # prints the six `#print axioms` lines
 ```
 (`lake build HoneycombShells` is the library target; neither command was run on this directory, see below.)
-The bounded `decide +kernel` check takes about 35 s and up to about 6 GB of resident memory, most of it the
-memory-mapped Mathlib files.
+The file takes about 35 s and 5.9 GB of resident memory (about 3.3 GB of it is loading Mathlib; the rest is the bounded
+`decide +kernel` check). With the range at 60 it exceeded a 6 GB cap.
 
 ## What was run (27 Dec 2026)
 `lean HoneycombShells.lean` with `LEAN_PATH` pointing at an existing build of the same Mathlib revision under the same
