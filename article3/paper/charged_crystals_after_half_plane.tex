@@ -14,8 +14,8 @@ and an out-of-sample test of the two-shell rule for the heights of the zeros}
 \author{Xavier Callens (SocrateAI Lab)\\[0.2em]
 \small Prepared with AI assistance: Claude Code (Anthropic) as producer,\\ \small agy (Google Gemini) as cross-family verifier.\\
 \small Repository: \texttt{SocrateAI-Scientific-FrustratedMatter}, folders \texttt{experiments/} and \texttt{article3/}}
-\date{Version 1.0, 26 December 2026 --- not peer reviewed --- no epistemic tier set\\[0.2em]
-\small \href{https://doi.org/10.5281/zenodo.25661957}{doi:10.5281/zenodo.25661957}}
+\date{Version 1.1 (draft, not deposited), 27 December 2026 --- not peer reviewed --- no epistemic tier set\\[0.2em]
+\small deposited version 1.0: \href{https://doi.org/10.5281/zenodo.25661957}{doi:10.5281/zenodo.25661957}}
 
 \begin{document}
 \maketitle
@@ -36,7 +36,11 @@ shells'' was frozen and then tested on five cases that had not served to find it
 (12 of 12 zeros) and for perovskite seen from the A site (13 of 16), refuted for cuprite (4 of 9), and undecided for two
 cases with too few zeros. A proposed index meant to say in advance which crystals obey the rule could not be tested: too
 few cases.
-Nothing here is claimed to be new physics; several predictions of the authors failed and are reported.
+(4)~\emph{Folded in from a separate note (version 1.1):} for the 24 even unimodular lattices of rank 24, the same kind of
+lattice sum depends on the lattice through its Coxeter number only, so it sees one of the 23 non-trivial eigen-directions
+of the Kneser neighbour operator; two predictions built on that picture were refuted, and a numerical ``band'' of window
+averages with all zeros on the critical line disappears at height 160.
+Nothing here is claimed to be new physics or new mathematics; several predictions of the authors failed and are reported.
 \end{abstract}
 
 \section{Status of this text}
@@ -45,7 +49,10 @@ isolated copy with its own code. Sections~\ref{sec:E} and~\ref{sec:M}: cross-che
 report and the producer's reading of its seven findings are in \texttt{experiments/VERIFY\_agy\_M\_E\_2026-12-25/}.
 The follow-up paragraph of Section~\ref{sec:M}: produced and cross-checked on 26 December 2026
 (\texttt{experiments/B\_bohr\_frontier/verify\_agy/}); the review covers the bounds quoted, not our reading of~\cite{HW}.
-Section~\ref{sec:AB}: \ABstatus\
+Section~\ref{sec:AB}: \ABstatus\ Section~\ref{sec:N}: produced and cross-checked before 26 December 2026 (two reports,
+in the repository of the first article, folder \texttt{research/article2-kneser/}); it was first deposited as a separate
+note~\cite{A2} and is folded in here, shortened, because its one bet that could have made it an article of its own was
+lost (Section~\ref{sec:N}, last paragraph).
 No epistemic tier is set; that decision is the owner's. No third party was contacted.
 
 \section{Setting}
@@ -173,17 +180,74 @@ a paper on Epstein zeta functions of binary forms of class number two \cite{BM},
 to evaluate it numerically. What we did not find in the literature is a value, or an enclosure, for a
 three-dimensional lattice sum; we claim no priority beyond that, and none before \cite{BM} has been read.
 
+\section{The same question in rank 24: one visible direction, and three refutations}\label{sec:N}
+This section condenses the note~\cite{A2}, which holds the tables, the $24\times24$ matrix and the Lean file. It claims no
+new mathematics: the decomposition used is classical \cite{CL,NV}.
+
+\paragraph{Setting.} For the 24 Niemeier lattices, the Kneser operator $T_2$ (counting 2-neighbours) is self-adjoint for the
+weights $1/|O(L)|$, and has 24 distinct integer eigenvalues. We had set out to split each lattice into a ``harmonious'' and
+a ``frustrated'' part along its eigen-directions; the literature search showed that the ``harmony'' so defined is exactly
+the Minkowski--Siegel weight $\mu(L)=|O(L)|^{-1}/\mathrm{mass}$, a classical object, and we dropped the two names.
+
+\paragraph{What was reproduced.} (i)~The 24 orders $|O(L)|$ and exact weights; their inverses sum to the mass, and the
+weighted mean of the Coxeter number is $h^*=2730/691$. (ii)~The matrix of 2-neighbours, by three independent programs
+(PARI with orbits in Rust; Rust alone; the verifier's C program), agreeing on every shared entry; its 24 eigenvalues are
+those published in \cite{CL}. (iii)~A Lean~4 file of nine statements (standard axioms) for the abstract decomposition and
+the finite arithmetic; the verifier's six mutants all fail. Its limits are listed in~\cite{A2}: for instance, that the 24
+integers are the orders of the Niemeier lattices is a computation, not a Lean fact.
+
+\paragraph{The remark (classical).} Since $\theta_L=E_{12}+24\,(h(L)-h^*)\,\Delta$, the Epstein zeta function of a Niemeier
+lattice depends on $L$ through $h(L)$ only. Of the 23 non-trivial eigen-directions of $T_2$ it therefore sees exactly one,
+$L\mapsto h(L)-h^*$; the other 22 are invisible to it. Averaged with the weights $\mu$, the $\Delta$ term disappears and
+the average has an Euler product, hence no zero to the right of $12$; it does \emph{not} have its zeros on the line
+$\mathrm{Re}\,s=6$. This is the rank-24 counterpart of the question of Sections~\ref{sec:E}--\ref{sec:AB}: here the whole
+family of sums is a one-parameter family, indexed by $h$.
+
+\paragraph{Predictions frozen in advance.} Held: the heaviest lattice is $8A_3$ ($\mu=0.4258$); the rank correlation
+between the graph distance to Leech and $h$ is $0.850$ (expected from \cite{CL}). \textbf{Refuted:} that Leech maximises
+the component along the visible direction (it is $D_{24}$, or $12A_2$ for the share); that the distance to $8A_3$ is
+monotone in $1-\mu$ (3 pairs in default); that the depth of the zeros is monotone in the distance to Leech (62 pairs in
+default: the depth follows the signed coordinate $h-h^*$, not a graph distance).
+
+\paragraph{Window averages: the band is gone.} By analogy with a theorem of Lagarias and Suzuki in rank 2 \cite{LS}, we
+averaged the completed Epstein zeta function over a one-parameter family of rank-3 lattices (body-centred tetragonal,
+measure $dr/r$, window governed by a parameter $a$). Floating-point rounds had shown, up to height 80, a band of values
+of $a$ around $1/\sqrt2$ with no zero off the critical line, and the owner bet that it persists. In ball arithmetic it does
+not: the band is $[0.706,0.774]$ at height 80 and \textbf{empty at height 160} (at least 6 zeros off the line, out of 141,
+for each of the 92 values of $a$ tried); at height 320, at least 38 out of about 352. Most zeros stay on the line (78\,\% to
+89\,\% at height 320). The verifier recounted three values of $a$ at height 160 with its own evaluator and found the same
+counts. Limits: counts are sampled, not certified; height 320 and 89 of the 92 values were not recounted; this slice is
+not the Weng zeta function.
+
+\paragraph{Corrections made by the verifier.} A note of ours said that averaging over the genus ``removes the zeros off the
+line'': false as written, it removes those to the right of 12 only. Several miscopied numbers were corrected. Details
+in~\cite{A2}.
+
 \section{What is not shown}
 No mechanism for the alignment; no statement on real materials (ideal structures, point charges, no temperature); the sharp
-abscissa of rock salt is enclosed, not determined, and nothing is said on that of the other sums. Three further leads are recorded and not started: a stability radius by
-Rouch\'e with a proved constant, the polytypes of silicon carbide, and taller windows for the two undecided cases.
+abscissa of rock salt is enclosed, not determined, and nothing is said on that of the other sums. Two further leads are recorded and not started: the polytypes of silicon carbide, and taller windows for the two undecided
+cases. A third has since been run (repository of the first article, folder \texttt{experiments/L1\_two\_shell\_radius/}): a
+two-shell lemma with an explicit stability radius is proved in Lean~4, and its hypothesis is satisfied by \emph{none} of
+315 pairs of shells of 21 series, rock salt among them, because all pairs of shells balance at the same height, to the
+left of absolute convergence. So the two-shell rule of Section~\ref{sec:AB} remains an empirical regularity about heights;
+it is not the shadow of a two-term dominance. Preregistered, and reviewed by the second model family (accepted with
+corrections). In Section~\ref{sec:N}, the 22 invisible eigen-directions were not examined in any other invariant.
 
 \paragraph{AI declaration.} Computations and text by Claude Code (Anthropic) under the direction of X.~Callens; cross-checks
 by agy (Google Gemini). The owner is responsible for the content.
 
-\begin{thebibliography}{9}\small
+\begin{thebibliography}{99}\small
 \bibitem{A1} X.~Callens, \emph{Zero-free half-planes of charged lattice sums and beat-aligned zeros of rock salt} (article 1 of this programme), Zenodo,
 \href{https://doi.org/10.5281/zenodo.25485659}{10.5281/zenodo.25485659}.
+\bibitem{A2} X.~Callens, \emph{Harmony is the Minkowski--Siegel weight: a checked reproduction of the Kneser 2-neighbour
+operator on the Niemeier lattices}, Zenodo, \href{https://doi.org/10.5281/zenodo.25661953}{10.5281/zenodo.25661953}
+(tables, matrix and Lean file; condensed in Section~\ref{sec:N}).
+\bibitem{CL} G.~Chenevier, J.~Lannes, \emph{Formes automorphes et voisins de Kneser des r\'eseaux de Niemeier},
+arXiv:1409.7616v2 (read in part).
+\bibitem{NV} G.~Nebe, B.~Venkov, \emph{On Siegel modular forms of weight 12}, J. reine angew. Math. 531 (2001) 49
+(not accessed; known through \cite{CL}).
+\bibitem{LS} J.~C.~Lagarias, M.~Suzuki, \emph{The Riemann hypothesis for certain integrals of Eisenstein series},
+arXiv:math/0412039v4.
 \bibitem{Ap} T.~M.~Apostol, \emph{Modular Functions and Dirichlet Series in Number Theory}, 2nd ed., Springer, 1990,
 ch.~8 (Bohr's equivalence theorem).
 \bibitem{HW} E.~Hewitt, J.~H.~Williamson, \emph{Note on absolutely convergent Dirichlet series}, Proc. Amer. Math. Soc. 8
