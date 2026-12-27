@@ -1,0 +1,3 @@
+coefficients: sum r_3 = 132459676 (lattice count 132459676), sum n r_3 = 7947520716780 -> PASS
+tail control N0 = 10000: bound 0.000000e+00 >= absolute sum over (N0, N] + lower bound beyond N = 3.440893e-01, and within 10 % -> FAIL
+tail control N0 = 50000: bound 0.000000e+00 >= absolute sum over (N0, N] + lower bound beyond N = 1.768128e-01, and within 10 % -> FAIL

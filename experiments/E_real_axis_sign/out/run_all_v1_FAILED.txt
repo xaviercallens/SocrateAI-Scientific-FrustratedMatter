@@ -1,0 +1,86 @@
+$ controls.py
+PASS  Madelung nacl: -c Z(1/2) = [1.74756459463318219 +/- 6.37e-19]  reference 1.7475645946331822  gap <= [9.36e-18 +/- 3.79e-21]
+PASS  Madelung cscl: -c Z(1/2) = [1.76267477307098840 +/- 2.07e-18]  reference 1.76267477307099  gap <= [1.60e-15 +/- 2.07e-18]
+PASS  Madelung zns: -c Z(1/2) = [1.63805505338878942 +/- 3.76e-18]  reference 1.63805505338879  gap <= [5.76e-16 +/- 2.50e-19]
+Traceback (most recent call last):
+  File "<repo>/experiments/E_real_axis_sign/controls.py", line 19, in <module>
+    z = Zfun(cr)(arb("2.4"))   # 2.4 is the right end of the range where the tail bounds are proved
+  File "<repo>/experiments/E_real_axis_sign/sign_real_axis.py", line 68, in __call__
+    assert s.lower() >= arb("0.5") - arb("1e-30") and s.upper() <= arb("2.4")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+real	0m1.378s
+user	0m1.319s
+sys	0m0.054s
+exit=1
+
+$ sign_real_axis.py nacl 0.55 2.24
+crystal nacl  interval [0.55, 2.24]  mutant none  N=60 M=400 P=2  prec=110
+first coefficients a(1..8) = [-6, 12, -8, 6, -24, 24, 0, 12]   truncation tails: [1.3075054797505020155517692008360e-79 +/- 4.26e-111] + [2.6461366114297614855864929379822e-30 +/- 1.80e-62]
+boxes certified negative: 332   undecided at width 1e-6: 12   evaluations: 518
+smallest certified box: 6.07e-07   largest certified upper bound of Z: [-1.7828071171000180952397099914020 +/- 3.19e-32]
+  undecided box (1.500003069709329, 1.5000036764705882, '[+/- 1.63e+8]')
+  undecided box (1.50000246294807, 1.500003069709329, '[+/- 2.43e+8]')
+  undecided box (1.5000018561868107, 1.50000246294807, '[+/- 4.01e+8]')
+  undecided box (1.5000012494255515, 1.5000018561868107, '[+/- 7.90e+8]')
+  undecided box (1.5000006426642922, 1.5000012494255515, '[+/- 2.28e+9]')
+RESULT: NOT CERTIFIED
+
+real	0m10.567s
+user	0m10.426s
+sys	0m0.041s
+exit=1
+
+$ sign_real_axis.py cscl 0.55 2.310
+crystal cscl  interval [0.55, 2.310]  mutant none  N=60 M=1600 P=4  prec=110
+first coefficients a(1..8) = [0, 0, -8, 6, 0, 0, 0, 12]   truncation tails: [1.3075054797505020155517692008360e-79 +/- 4.26e-111] + [2.4831857260378005032969519100593e-132 +/- 1.31e-164]
+boxes certified negative: 340   undecided at width 1e-6: 13   evaluations: 529
+smallest certified box: 6.07e-07   largest certified upper bound of Z: [-0.30964687049218550402863370717741 +/- 3.37e-33]
+  undecided box (1.5000032552083333, 1.5000038621115819, '[+/- 1.50e+8]')
+  undecided box (1.5000026483050848, 1.5000032552083333, '[+/- 2.19e+8]')
+  undecided box (1.5000020414018362, 1.5000026483050848, '[+/- 3.49e+8]')
+  undecided box (1.5000014344985875, 1.5000020414018362, '[+/- 6.43e+8]')
+  undecided box (1.500000827595339, 1.5000014344985875, '[+/- 1.59e+9]')
+RESULT: NOT CERTIFIED
+
+real	0m14.796s
+user	0m14.750s
+sys	0m0.042s
+exit=1
+
+$ sign_real_axis.py zns 0.55 2.200
+crystal zns  interval [0.55, 2.200]  mutant none  N=60 M=1600 P=4  prec=110
+first coefficients a(1..8) = [0, 0, -4, 0, 0, 0, 0, 12]   truncation tails: [1.3075054797505020155517692008360e-79 +/- 4.26e-111] + [2.4831857260378005032969519100593e-132 +/- 1.31e-164]
+boxes certified negative: 331   undecided at width 1e-6: 13   evaluations: 522
+smallest certified box: 6.07e-07   largest certified upper bound of Z: [-0.24159672113428582629029798922254 +/- 3.40e-34]
+  undecided box (1.5000035113598926, 1.5000041180346386, '[+/- 1.32e+8]')
+  undecided box (1.5000029046851469, 1.5000035113598926, '[+/- 1.87e+8]')
+  undecided box (1.500002298010401, 1.5000029046851469, '[+/- 2.85e+8]')
+  undecided box (1.500001691335655, 1.500002298010401, '[+/- 4.90e+8]')
+  undecided box (1.5000010846609093, 1.500001691335655, '[+/- 1.04e+9]')
+RESULT: NOT CERTIFIED
+
+real	0m29.478s
+user	0m29.407s
+sys	0m0.037s
+exit=1
+
+$ sign_real_axis.py nacl 0.5 0.55
+crystal nacl  interval [0.5, 0.55]  mutant none  N=60 M=400 P=2  prec=110
+first coefficients a(1..8) = [-6, 12, -8, 6, -24, 24, 0, 12]   truncation tails: [1.3075054797505020155517692008360e-79 +/- 4.26e-111] + [2.6461366114297614855864929379822e-30 +/- 1.80e-62]
+Traceback (most recent call last):
+  File "<repo>/experiments/E_real_axis_sign/sign_real_axis.py", line 115, in <module>
+    done, bad, st = certify(Z, lo, hi)
+                    ~~~~~~~^^^^^^^^^^^
+  File "<repo>/experiments/E_real_axis_sign/sign_real_axis.py", line 95, in certify
+    z = Z(s); evals += 1
+  File "<repo>/experiments/E_real_axis_sign/sign_real_axis.py", line 68, in __call__
+    assert s.lower() >= arb("0.5") - arb("1e-30") and s.upper() <= arb("2.4")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+real	0m0.397s
+user	0m0.354s
+sys	0m0.043s
+exit=1

@@ -1,0 +1,47 @@
+
+zns (control): window sigma [1.55, 2.2], t [200.0, 360.0]; candidates 11, dropped by the 4N filter 0, kept n = 11
+   in band x = 11; P(Bin(n, 0.2) >= x) = 2.05e-08 -> H supported; rho = 0.7000
+   offsets: +0.074 -0.042 +0.097 -0.080 -0.073 -0.064 +0.013 -0.092 +0.031 +0.080 -0.037
+   wrong period (golden ratio x T2): 1 of 11, P = 9.14e-01
+   zeros: 1.574846+243.898601i 1.575874+249.565545i 1.623104+359.358790i 1.660567+210.885250i 1.670911+287.802462i 1.663599+345.513235i 1.710030+262.732013i 1.728353+230.025310i 1.737345+307.683397i 1.789010+205.502505i 1.825550+326.467487i
+   CONTROL PASS: F45 found n = 11, x = 11
+
+cscl (control): window sigma [1.55, 2.31], t [200.0, 500.0]; candidates 9, dropped by the 4N filter 0, kept n = 9
+   in band x = 6; P(Bin(n, 0.2) >= x) = 3.07e-03 -> H refuted; rho = 4.0000
+   offsets: +0.164 +0.006 -0.128 +0.084 +0.027 +0.117 +0.079 -0.047 +0.004
+   wrong period (golden ratio x T2): 2 of 9, P = 5.64e-01
+   zeros: 1.684182+287.515800i 1.687958+371.428584i 1.767725+390.327846i 1.770913+416.816168i 1.802310+262.675817i 1.822476+461.214321i 1.870902+307.487912i 1.874478+326.586494i 1.925472+480.575078i
+   CONTROL PASS: F45 found n = 9, x = 6
+
+cuprite_O: window sigma [1.55, 2.1], t [10.0, 300.0]; candidates 9, dropped by the 4N filter 0, kept n = 9
+   in band x = 4; P(Bin(n, 0.2) >= x) = 8.56e-02 -> H refuted; rho = 1.2388
+   offsets: +0.027 +0.085 +0.025 -0.287 -0.157 -0.116 +0.160 +0.005 +0.118
+   wrong period (golden ratio x T2): 2 of 9, P = 5.64e-01
+   zeros: 1.569142+55.742099i 1.583585+254.296835i 1.601895+26.715925i 1.596208+199.301343i 1.588420+262.796314i 1.625380+45.379502i 1.623153+90.237162i 1.673491+108.829501i 1.697420+172.244034i
+
+perov_A: window sigma [1.55, 2.25], t [10.0, 300.0]; candidates 16, dropped by the 4N filter 0, kept n = 16
+   in band x = 13; P(Bin(n, 0.2) >= x) = 2.48e-07 -> H supported; rho = 0.3058
+   offsets: +0.146 +0.045 -0.058 -0.044 +0.101 +0.010 +0.119 -0.024 +0.081 -0.055 -0.012 +0.025 -0.048 +0.024 -0.031 +0.024
+   wrong period (golden ratio x T2): 4 of 16, P = 4.02e-01
+   zeros: 1.598290+172.714667i 1.618761+202.154582i 1.649891+123.071249i 1.672271+92.289228i 1.663116+94.541241i 1.668272+248.093280i 1.683684+265.286352i 1.687282+30.620244i 1.713963+47.745911i 1.825668+14.646993i 1.812225+77.294717i 1.814483+217.329283i 1.870873+169.722509i 1.897455+139.840065i 1.928366+231.970631i 1.984104+294.801195i
+
+perov_B: window sigma [1.55, 1.97], t [10.0, 300.0]; candidates 2, dropped by the 4N filter 0, kept n = 2
+   in band x = 2; P(Bin(n, 0.2) >= x) = 4.00e-02 -> inconclusive (n < 8); rho = 1.3912
+   offsets: -0.046 +0.011
+   wrong period (golden ratio x T2): 0 of 2, P = 1.00e+00
+   zeros: 1.597613+154.155552i 1.597450+217.393619i
+
+perov_O: window sigma [1.55, 1.96], t [10.0, 300.0]; candidates 3, dropped by the 4N filter 0, kept n = 3
+   in band x = 3; P(Bin(n, 0.2) >= x) = 8.00e-03 -> inconclusive (n < 8); rho = 1.5000
+   offsets: -0.006 +0.006 +0.033
+   wrong period (golden ratio x T2): 1 of 3, P = 4.88e-01
+   zeros: 1.597690+45.266169i 1.619462+154.153479i 1.616840+290.367262i
+
+wurtzite: window sigma [1.55, 2.15], t [10.0, 300.0]; candidates 12, dropped by the 4N filter 0, kept n = 12
+   in band x = 12; P(Bin(n, 0.2) >= x) = 4.10e-09 -> H supported; rho = 0.0796
+   offsets: +0.025 -0.035 +0.019 +0.088 +0.059 -0.038 -0.061 -0.081 +0.047 +0.012 -0.072 +0.079
+   wrong period (golden ratio x T2): 1 of 12, P = 9.31e-01
+   zeros: 1.553751+83.440247i 1.572474+281.638568i 1.590743+32.149122i 1.602984+45.407448i 1.590404+198.963972i 1.616503+70.223257i 1.628675+127.726928i 1.616640+287.751581i 1.644357+89.984645i 1.678943+108.976598i 1.671864+172.499183i 1.664704+205.495843i
+
+Prediction A (Spearman between rho and the in-band fraction, new crystals with n >= 8):
+   inconclusive: 3 crystals with n >= 8 (4 needed)

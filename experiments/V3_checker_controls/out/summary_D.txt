@@ -1,0 +1,5 @@
+D PASS: baseline certified (M = 64): L = 1.122537, T = 1.660839e-07, least = 1.728785e-03, margin >= 1.618414e-03, winding 1
+D PASS: planted run with M_f = 3 samples is refused (exit 1)
+D PASS: mutant M1 (right edge) is refused by the edge control (exit 1)
+D PASS: mutant M2 (arc over M squared) certifies the planted run that the correct script refuses (exit 0): separated
+exit 0

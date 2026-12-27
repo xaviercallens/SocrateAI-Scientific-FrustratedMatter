@@ -1,0 +1,32 @@
+sigma | levels | log10 P (3 seeds) | spread | slope K3 | log10 rho mean +- half-range
+1.55 | 3 | -3.274 -3.428 -3.458 | 0.054 | 1.94 1.93 2.05 | -0.523 +- 0.144
+1.60 | 3 | -3.402 -3.451 -3.483 | 0.024 | 2.03 1.99 2.09 | -0.583 +- 0.055
+1.65 | 3 | -3.435 -3.471 -3.538 | 0.030 | 2.09 1.98 1.93 | -0.627 +- 0.056
+1.70 | 3 | -3.660 -3.610 -3.691 | 0.022 | 2.03 2.01 2.05 | -0.773 +- 0.039
+1.75 | 3 | -3.716 -3.848 -3.860 | 0.038 | 2.00 2.05 2.02 | -0.907 +- 0.087
+1.80 | 4 | -4.252 -4.315 -4.345 | 0.022 | 2.11 2.09 2.20 | -1.367 +- 0.052
+1.85 | 5 | -5.351 -5.377 -5.332 | 0.009 | 2.56 2.67 2.62 | -2.378 +- 0.036
+1.88 | 6 | -6.837 -6.867 -6.947 | 0.016 | 4.14 4.13 4.30 | -3.880 +- 0.061
+1.90 | 9 | -9.148 -9.122 -9.244 | 0.013 | 6.70 6.91 7.04 | -6.145 +- 0.053
+1.92 | 14 | -14.150 -13.983 -14.223 | 0.017 | 14.49 16.95 15.69 | -11.058 +- 0.110
+
+H1: integral of rho over [1.55, 1.93] = 0.04840 (low/high with the seed half-range: 0.04134 / 0.05686); F35: 0.05141; ratio 0.941 -> HELD
+H2: R(1.75) = 4.689e-03 per unit height, i.e. one zero every 213.3 -> HELD
+   sigma_0 = 1.80: R = 8.690e-04, log10 H = 3.06 (range 3.01 to 3.11)
+   sigma_0 = 1.85: R = 3.570e-05, log10 H = 4.45 (range 4.40 to 4.49)
+   sigma_0 = 1.88: R = 5.042e-07, log10 H = 6.30 (range 6.24 to 6.36)
+   sigma_0 = 1.90: R = 1.266e-09, log10 H = 8.90 (range 8.84 to 8.96)
+   sigma_0 = 1.92: R = 1.543e-14, log10 H = 13.81 (range 13.70 to 13.93)
+H3: log10 H(1.90) = 8.90 (> 12 predicted) -> MISSED; log10 H(1.80) = 3.06 (3 to 8 predicted) -> HELD
+H4: log10 rho concave from 1.70 on -> HELD
+K4: log10 rho at 1.85: N = 3e4 gives -2.397, N = 1e4 gives -2.378; relative gap 0.008 -> PASS
+K2: direct count P = 3.7550e-04 +- 1.4e-05; subset simulation (mean of 3 seeds) 3.5949e-04 -> PASS
+K6 seed 1: PASS (r not reached at sigma = 2.00): CAP sigma = 2 N = 10000 level = 40 : level cap reached with threshold 5.782796e-1 > r = 0.12820138939421682; log10 P(|F|
+K6 seed 2: PASS (r not reached at sigma = 2.00): CAP sigma = 2 N = 10000 level = 40 : level cap reached with threshold 5.784759e-1 > r = 0.13225328255876112; log10 P(|F|
+K6 seed 3: PASS (r not reached at sigma = 2.00): CAP sigma = 2 N = 10000 level = 40 : level cap reached with threshold 5.790303e-1 > r = 0.1296624725427868; log10 P(|F| 
+
+CONTROL FAILURES:
+  K3 fails at 1.85: slopes ['2.56', '2.67', '2.62']
+  K3 fails at 1.88: slopes ['4.14', '4.13', '4.30']
+  K3 fails at 1.9: slopes ['6.70', '6.91', '7.04']
+  K3 fails at 1.92: slopes ['14.49', '16.95', '15.69']

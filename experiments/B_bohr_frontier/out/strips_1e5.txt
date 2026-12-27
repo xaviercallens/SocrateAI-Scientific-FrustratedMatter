@@ -1,0 +1,46 @@
+strip [2.260000, 2.300000] N = 100000 K0 = 2000: 18892 grouped terms, C <= 0.011398, E <= 0.210034, T <= 0.001329, delta <= 4.07e-10, L = 4.6715 2.0032 0.9610
+strip [2.260000, 2.300000] N = 100000 K0 = 2000: leaves 178, covered fraction of the torus 1.000000000000, undecided 0, least lower bound 2.525054e-2, slack C+E+T+delta = 0.222761 -> CERTIFIED
+strip [2.220000, 2.260000] N = 100000 K0 = 2000: 18892 grouped terms, C <= 0.016417, E <= 0.233684, T <= 0.002222, delta <= 4.21e-10, L = 4.9758 2.1924 1.0544
+strip [2.220000, 2.260000] N = 100000 K0 = 2000: leaves 252, covered fraction of the torus 1.000000000000, undecided 0, least lower bound 2.905610e-3, slack C+E+T+delta = 0.252323 -> CERTIFIED
+strip [2.180000, 2.220000] N = 100000 K0 = 2000: 18892 grouped terms, C <= 0.023686, E <= 0.261263, T <= 0.003727, delta <= 4.36e-10, L = 5.3143 2.4063 1.1598
+strip [2.180000, 2.220000] N = 100000 K0 = 2000: leaves 410, covered fraction of the torus 1.000000000000, undecided 0, least lower bound 1.221671e-3, slack C+E+T+delta = 0.288675 -> CERTIFIED
+strip [2.140000, 2.180000] N = 100000 K0 = 2000: 18892 grouped terms, C <= 0.034231, E <= 0.293622, T <= 0.006273, delta <= 4.54e-10, L = 5.6928 2.6494 1.2794
+strip [2.140000, 2.180000] N = 100000 K0 = 2000: leaves 700, covered fraction of the torus 1.000000000000, undecided 0, least lower bound 1.341131e-3, slack C+E+T+delta = 0.334126 -> CERTIFIED
+strip [2.100000, 2.140000] N = 100000 K0 = 2000: 18892 grouped terms, C <= 0.049554, E <= 0.331838, T <= 0.010599, delta <= 4.74e-10, L = 6.1185 2.9272 1.4157
+strip [2.100000, 2.140000] N = 100000 K0 = 2000: leaves 1434, covered fraction of the torus 1.000000000000, undecided 0, least lower bound 6.171546e-4, slack C+E+T+delta = 0.391991 -> CERTIFIED
+strip [2.060000, 2.100000] N = 100000 K0 = 2000: 18892 grouped terms, C <= 0.071862, E <= 0.377272, T <= 0.017991, delta <= 4.96e-10, L = 6.6001 3.2466 1.5722
+strip [2.060000, 2.100000] N = 100000 K0 = 2000: leaves 3730, covered fraction of the torus 1.000000000000, undecided 0, least lower bound 3.408258e-4, slack C+E+T+delta = 0.467125 -> CERTIFIED
+strip [2.020000, 2.060000] N = 100000 K0 = 2000: 18892 grouped terms, C <= 0.104393, E <= 0.431667, T <= 0.030693, delta <= 5.21e-10, L = 7.1488 3.6161 1.7530
+strip [2.020000, 2.060000] N = 100000 K0 = 2000: leaves 25558, covered fraction of the torus 1.000000000000, undecided 0, least lower bound 6.406424e-6, slack C+E+T+delta = 0.566754 -> CERTIFIED
+strip [1.980000, 2.020000] N = 100000 K0 = 2000: 18892 grouped terms, C <= 0.151920, E <= 0.497256, T <= 0.052677, delta <= 5.50e-10, L = 7.7782 4.0465 1.9633
+strip [1.980000, 2.020000] N = 100000 K0 = 2000: leaves 3676, covered fraction of the torus 0.012400912819, undecided 1, least lower bound 1.486721e-6, slack C+E+T+delta = 0.701853 -> NOT CERTIFIED
+strip [2.000000, 2.020000] N = 100000 K0 = 2000: 18892 grouped terms, C <= 0.125907, E <= 0.231449, T <= 0.040178, delta <= 5.43e-10, L = 7.6124 3.9325 1.9076
+strip [2.000000, 2.020000] N = 100000 K0 = 2000: leaves 49928, covered fraction of the torus 1.000000000000, undecided 0, least lower bound 1.886331e-6, slack C+E+T+delta = 0.397534 -> CERTIFIED
+strip [1.980000, 2.000000] N = 100000 K0 = 2000: 18892 grouped terms, C <= 0.151920, E <= 0.248628, T <= 0.052677, delta <= 5.58e-10, L = 7.9501 4.1652 2.0212
+strip [1.980000, 2.000000] N = 100000 K0 = 2000: leaves 4390, covered fraction of the torus 0.013377330033, undecided 1, least lower bound 1.313403e-6, slack C+E+T+delta = 0.453225 -> NOT CERTIFIED
+strip [1.990000, 2.000000] N = 100000 K0 = 2000: 18892 grouped terms, C <= 0.138296, E <= 0.119916, T <= 0.045995, delta <= 5.54e-10, L = 7.8634 4.1053 1.9920
+strip [1.990000, 2.000000] N = 100000 K0 = 2000: leaves 74382, covered fraction of the torus 1.000000000000, undecided 0, least lower bound 4.593819e-6, slack C+E+T+delta = 0.304206 -> CERTIFIED
+strip [1.980000, 1.990000] N = 100000 K0 = 2000: 18892 grouped terms, C <= 0.151920, E <= 0.124314, T <= 0.052677, delta <= 5.62e-10, L = 8.0385 4.2264 2.0511
+strip [1.980000, 1.990000] N = 100000 K0 = 2000: leaves 10911, covered fraction of the torus 0.067086598603, undecided 1, least lower bound 1.059967e-6, slack C+E+T+delta = 0.328911 -> NOT CERTIFIED
+strip [1.985000, 1.990000] N = 100000 K0 = 2000: 18892 grouped terms, C <= 0.144946, E <= 0.061044, T <= 0.049220, delta <= 5.60e-10, L = 7.9941 4.1957 2.0361
+strip [1.985000, 1.990000] N = 100000 K0 = 2000: leaves 93428, covered fraction of the torus 1.000000000000, undecided 0, least lower bound 1.493995e-6, slack C+E+T+delta = 0.255210 -> CERTIFIED
+strip [1.980000, 1.985000] N = 100000 K0 = 2000: 18892 grouped terms, C <= 0.151920, E <= 0.062157, T <= 0.052677, delta <= 5.64e-10, L = 8.0833 4.2575 2.0663
+strip [1.980000, 1.985000] N = 100000 K0 = 2000: leaves 399060, covered fraction of the torus 1.000000000000, undecided 0, least lower bound 1.502315e-8, slack C+E+T+delta = 0.266754 -> CERTIFIED
+strip [1.975000, 1.980000] N = 100000 K0 = 2000: 18892 grouped terms, C <= 0.159235, E <= 0.063297, T <= 0.056382, delta <= 5.68e-10, L = 8.1741 4.3205 2.0970
+strip [1.975000, 1.980000] N = 100000 K0 = 2000: leaves 10726, covered fraction of the torus 0.066979813157, undecided 1, least lower bound 1.183533e-7, slack C+E+T+delta = 0.278914 -> NOT CERTIFIED
+strip [1.977500, 1.980000] N = 100000 K0 = 2000: 18892 grouped terms, C <= 0.155534, E <= 0.031362, T <= 0.054497, delta <= 5.67e-10, L = 8.1513 4.3046 2.0893
+strip [1.977500, 1.980000] N = 100000 K0 = 2000: leaves 96204, covered fraction of the torus 0.262412249343, undecided 1, least lower bound 4.405502e-7, slack C+E+T+delta = 0.241393 -> NOT CERTIFIED
+strip [1.978750, 1.980000] N = 100000 K0 = 2000: 18892 grouped terms, C <= 0.153717, E <= 0.015610, T <= 0.053579, delta <= 5.67e-10, L = 8.1399 4.2967 2.0854
+strip [1.978750, 1.980000] N = 100000 K0 = 2000: leaves 207642, covered fraction of the torus 1.000000000000, undecided 0, least lower bound 1.167408e-6, slack C+E+T+delta = 0.222905 -> CERTIFIED
+strip [1.977500, 1.978750] N = 100000 K0 = 2000: 18892 grouped terms, C <= 0.155534, E <= 0.015681, T <= 0.054497, delta <= 5.68e-10, L = 8.1627 4.3126 2.0932
+strip [1.977500, 1.978750] N = 100000 K0 = 2000: leaves 329418, covered fraction of the torus 1.000000000000, undecided 0, least lower bound 2.071278e-8, slack C+E+T+delta = 0.225712 -> CERTIFIED
+strip [1.976250, 1.977500] N = 100000 K0 = 2000: 18892 grouped terms, C <= 0.157373, E <= 0.015752, T <= 0.055431, delta <= 5.69e-10, L = 8.1856 4.3285 2.1009
+strip [1.976250, 1.977500] N = 100000 K0 = 2000: leaves 93501, covered fraction of the torus 0.262403771048, undecided 1, least lower bound 1.243542e-7, slack C+E+T+delta = 0.228557 -> NOT CERTIFIED
+strip [1.976875, 1.977500] N = 100000 K0 = 2000: 18892 grouped terms, C <= 0.156451, E <= 0.007858, T <= 0.054962, delta <= 5.69e-10, L = 8.1799 4.3245 2.0990
+strip [1.976875, 1.977500] N = 100000 K0 = 2000: leaves 349520, covered fraction of the torus 1.000000000000, undecided 0, least lower bound 2.280172e-7, slack C+E+T+delta = 0.219272 -> CERTIFIED
+strip [1.976250, 1.976875] N = 100000 K0 = 2000: 18892 grouped terms, C <= 0.157373, E <= 0.007876, T <= 0.055431, delta <= 5.69e-10, L = 8.1913 4.3325 2.1029
+strip [1.976250, 1.976875] N = 100000 K0 = 2000: leaves 483008, covered fraction of the torus 1.000000000000, undecided 0, least lower bound 1.423870e-8, slack C+E+T+delta = 0.220681 -> CERTIFIED
+strip [1.975625, 1.976250] N = 100000 K0 = 2000: 18892 grouped terms, C <= 0.158301, E <= 0.007894, T <= 0.055905, delta <= 5.70e-10, L = 8.2029 4.3405 2.1068
+strip [1.975625, 1.976250] N = 100000 K0 = 2000: leaves 84456, covered fraction of the torus 0.262397225713, undecided 1, least lower bound 4.962426e-7, slack C+E+T+delta = 0.222100 -> NOT CERTIFIED
+STOP: strip below 1.976250 not certified at width 0.000625
+LOWEST CERTIFIED ABSCISSA with N = 100000, K0 = 2000: 1.976250

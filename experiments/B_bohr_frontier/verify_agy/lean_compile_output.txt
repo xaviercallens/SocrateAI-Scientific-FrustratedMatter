@@ -1,0 +1,7 @@
+=== Offline Lean 4 + Mathlib compilation of UnequalSharing.lean ===
+'UnequalSharing.equal_sharing_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnequalSharing.equal_sharing_never_strictly_lowest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnequalSharing.free_sharing_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnequalSharing.free_sharing_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnequalSharing.thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnequalSharing.free_sharing_th3p4_lowest' depends on axioms: [propext, Classical.choice, Quot.sound]

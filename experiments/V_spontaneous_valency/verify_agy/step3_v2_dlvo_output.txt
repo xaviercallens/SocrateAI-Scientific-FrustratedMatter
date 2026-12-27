@@ -1,0 +1,65 @@
+== Step 3.0: Internal verification of non-neutral Ewald eta-invariance ==
+  nacl at c=0.03 mM, d=62.0 nm: |E(eta=1.30) - E(eta=1.80)| <= 3.610e-45 [PASS]
+  cscl at c=0.03 mM, d=62.0 nm: |E(eta=1.30) - E(eta=1.80)| <= 1.144e-44 [PASS]
+
+== Step 3.1: Pair potential minimum at 4 mM (V2-a) ==
+  kappa(4 mM) = [0.2080445829 +/- 5.82e-12] nm^-1 | kappa * R = [1.7475745 +/- 3.60e-9] (producer: 1.75; paper: 1.73)
+  Brush contact 2(R+L) = [62.8000 +/- 3e-9] nm (paper: 62.4 nm)
+  Exact continuous pair minimum: V_min = [-7.929501219 +/- 7.45e-11] kT at r_min = [60.80126261 +/- 8.29e-10] nm
+  On producer's 0.01 nm grid (60.80 nm): V(60.80) = [-7.929499896 +/- 1.07e-10] kT (producer printed: -7.93 kT at 60.80 nm)
+
+== Step 3.2: Complete-sum lattice energies (non-neutral Ewald) at optimal distance d* ==
+  c= 4.00 mM | NaCl:  -23.5787 kT @ 60.814 nm (prod  -23.578 @ 60.8) | CsCl:  -28.3029 kT @ 60.937 nm (prod  -28.302 @ 60.9) | NaCl-CsCl =  +4.7242 (prod  +4.724)
+  c= 0.60 mM | NaCl:  -15.9348 kT @ 61.816 nm (prod  -15.935 @ 61.8) | CsCl:  -16.8528 kT @ 61.931 nm (prod  -16.853 @ 61.9) | NaCl-CsCl =  +0.9181 (prod  +0.918)
+  c= 0.40 mM | NaCl:  -14.4590 kT @ 61.951 nm (prod  -14.459 @ 62.0) | CsCl:  -15.0722 kT @ 62.055 nm (prod  -15.072 @ 62.0) | NaCl-CsCl =  +0.6132 (prod  +0.613)
+  c= 0.20 mM | NaCl:  -12.0683 kT @ 62.140 nm (prod  -12.068 @ 62.2) | CsCl:  -12.3682 kT @ 62.225 nm (prod  -12.368 @ 62.2) | NaCl-CsCl =  +0.2999 (prod  +0.300)
+  c= 0.05 mM | NaCl:   -8.4366 kT @ 62.380 nm (prod   -8.437 @ 62.4) | CsCl:   -8.4592 kT @ 62.439 nm (prod   -8.459 @ 62.5) | NaCl-CsCl =  +0.0226 (prod  +0.023)
+  c= 0.03 mM | NaCl:   -7.4789 kT @ 62.437 nm (prod   -7.479 @ 62.4) | CsCl:   -7.4310 kT @ 62.491 nm (prod   -7.431 @ 62.5) | NaCl-CsCl =  -0.0479 (prod  -0.048)
+  c= 0.01 mM | NaCl:   -5.7227 kT @ 62.543 nm (prod   -5.723 @ 62.5) | CsCl:   -5.4715 kT @ 62.594 nm (prod   -5.472 @ 62.6) | NaCl-CsCl =  -0.2511 (prod  -0.251)
+  Exact complete-sum crossing concentration c* (measured 12.3/-14.5 mV) = 0.04242 mM
+
+== Step 3.3: Three-shell truncated sums at optimal distance d* ==
+  c= 4.00 mM | 3-shell NaCl:  -23.5787 kT @ 60.814 nm | 3-shell CsCl:  -28.3025 kT @ 60.937 nm | NaCl-CsCl =  +4.7237 (prod  +4.724)
+  c= 0.60 mM | 3-shell NaCl:  -15.9528 kT @ 61.815 nm | 3-shell CsCl:  -16.5300 kT @ 61.947 nm | NaCl-CsCl =  +0.5772 (prod  +0.577)
+  c= 0.40 mM | 3-shell NaCl:  -14.4886 kT @ 61.950 nm | 3-shell CsCl:  -14.3753 kT @ 62.089 nm | NaCl-CsCl =  -0.1133 (prod  -0.113)
+  c= 0.20 mM | 3-shell NaCl:  -12.1217 kT @ 62.137 nm | 3-shell CsCl:  -10.4893 kT @ 62.314 nm | NaCl-CsCl =  -1.6323 (prod  -1.632)
+  c= 0.05 mM | 3-shell NaCl:   -8.6721 kT @ 62.366 nm | 3-shell CsCl:   -2.8396 kT @ 72.995 nm | NaCl-CsCl =  -5.8324 (prod  -5.832)
+  c= 0.03 mM | 3-shell NaCl:   -7.8930 kT @ 62.412 nm | 3-shell CsCl:   -1.5673 kT @ 90.000 nm | NaCl-CsCl =  -6.3257 (prod  -6.326)
+  c= 0.01 mM | 3-shell NaCl:   -6.8783 kT @ 62.473 nm | 3-shell CsCl:   +1.0545 kT @ 90.000 nm | NaCl-CsCl =  -7.9328 (prod  -7.933)
+  Exact 3-shell crossing concentration c*_3shell = 0.425814 mM
+
+== Step 3.4: Computational test of the ~0.04 mM crossing explanation (charge mismatch) ==
+  -- COMPLETE SUMS, equal mean |psi| (+13.4 / -13.4 mV) --
+    c= 4.000 mM | NaCl= -23.7692 @ 60.806 | CsCl= -28.5707 @ 60.927 | NaCl-CsCl =  +4.8015 kT
+    c= 0.400 mM | NaCl= -14.6311 @ 61.945 | CsCl= -15.3240 @ 62.048 | NaCl-CsCl =  +0.6929 kT
+    c= 0.200 mM | NaCl= -12.2749 @ 62.132 | CsCl= -12.6608 @ 62.216 | NaCl-CsCl =  +0.3860 kT
+    c= 0.050 mM | NaCl=  -8.8138 @ 62.363 | CsCl=  -8.9662 @ 62.420 | NaCl-CsCl =  +0.1523 kT
+    c= 0.030 mM | NaCl=  -7.9857 @ 62.413 | CsCl=  -8.1042 @ 62.463 | NaCl-CsCl =  +0.1185 kT
+    c= 0.010 mM | NaCl=  -6.7927 @ 62.481 | CsCl=  -6.8725 @ 62.523 | NaCl-CsCl =  +0.0798 kT
+    c= 0.001 mM | NaCl=  -5.7189 @ 62.540 | CsCl=  -5.7721 @ 62.574 | NaCl-CsCl =  +0.0532 kT
+  -- COMPLETE SUMS, equal RMS  |psi| (+13.445 / -13.445 mV) --
+    c= 4.000 mM | NaCl= -23.9572 @ 60.797 | CsCl= -28.7940 @ 60.919 | NaCl-CsCl =  +4.8367 kT
+    c= 0.400 mM | NaCl= -14.7319 @ 61.942 | CsCl= -15.4292 @ 62.045 | NaCl-CsCl =  +0.6974 kT
+    c= 0.200 mM | NaCl= -12.3586 @ 62.130 | CsCl= -12.7471 @ 62.214 | NaCl-CsCl =  +0.3884 kT
+    c= 0.050 mM | NaCl=  -8.8735 @ 62.362 | CsCl=  -9.0268 @ 62.418 | NaCl-CsCl =  +0.1533 kT
+    c= 0.030 mM | NaCl=  -8.0397 @ 62.412 | CsCl=  -8.1589 @ 62.462 | NaCl-CsCl =  +0.1193 kT
+    c= 0.010 mM | NaCl=  -6.8386 @ 62.480 | CsCl=  -6.9189 @ 62.522 | NaCl-CsCl =  +0.0803 kT
+    c= 0.001 mM | NaCl=  -5.7575 @ 62.539 | CsCl=  -5.8111 @ 62.573 | NaCl-CsCl =  +0.0536 kT
+
+  -- Exact decomposition of complete sum into Neutral-Alternating + Monopole-Mismatch + Brush --
+  Like-charge weight (psi+^2+psi-^2)/2 = 180.7700 mV^2 vs |psi+ psi-| = 178.3500 mV^2 -> excess = 1.3569% (RESULT.md states '1.5 %')
+    c= 4.00 mM (kappa*d ~ 12.652): Delta(Neutral+Brush) =  +4.8014 kT | Delta(Monopole mismatch) =  -0.0772 kT | Total(NaCl-CsCl) =  +4.7242 kT
+    c= 0.40 mM (kappa*d ~ 4.076): Delta(Neutral+Brush) =  +0.6928 kT | Delta(Monopole mismatch) =  -0.0796 kT | Total(NaCl-CsCl) =  +0.6132 kT
+    c= 0.20 mM (kappa*d ~ 2.891): Delta(Neutral+Brush) =  +0.3859 kT | Delta(Monopole mismatch) =  -0.0860 kT | Total(NaCl-CsCl) =  +0.2999 kT
+    c= 0.05 mM (kappa*d ~ 1.451): Delta(Neutral+Brush) =  +0.1522 kT | Delta(Monopole mismatch) =  -0.1296 kT | Total(NaCl-CsCl) =  +0.0226 kT
+    c= 0.03 mM (kappa*d ~ 1.125): Delta(Neutral+Brush) =  +0.1183 kT | Delta(Monopole mismatch) =  -0.1662 kT | Total(NaCl-CsCl) =  -0.0479 kT
+    c= 0.01 mM (kappa*d ~ 0.651): Delta(Neutral+Brush) =  +0.0789 kT | Delta(Monopole mismatch) =  -0.3300 kT | Total(NaCl-CsCl) =  -0.2511 kT
+
+  -- Diagnostic on 3-shell CsCl optimal distance d* on [40,90] vs unconstrained [40,500] nm --
+    c= 0.40 mM | 3-shell CsCl min on [40,90]: -14.3753 @ d=62.09 nm | on [40,500]: -14.3753 @ d=62.09 nm
+    c= 0.20 mM | 3-shell CsCl min on [40,90]: -10.4893 @ d=62.31 nm | on [40,500]: -10.4893 @ d=62.31 nm
+    c= 0.05 mM | 3-shell CsCl min on [40,90]:  -2.8396 @ d=73.00 nm | on [40,500]:  -2.8396 @ d=73.00 nm
+    c= 0.03 mM | 3-shell CsCl min on [40,90]:  -1.5673 @ d=90.00 nm | on [40,500]:  -1.5825 @ d=94.24 nm
+    c= 0.01 mM | 3-shell CsCl min on [40,90]:  +1.0545 @ d=90.00 nm | on [40,500]:  -0.5664 @ d=163.22 nm
+
+ALL STEP 3 CHECKS COMPLETED.

@@ -1,0 +1,87 @@
+=== TASK 1: INDEPENDENT ARB THETA-MELLIN / EWALD VERIFICATION (mode=--priority) ===
+
+1. Building crystals independently and checking first shells & lambda-invariance:
+  zns      : first 8 shells = [(3, -4), (8, 12), (11, -12), (16, 6), (19, -12), (24, 24), (27, -16), (32, 12)]
+             first 3 match ab_analyse.py = PASS | |Z_lam1 - Z_lam2|(1.62+140i) <= 6.03e-45 | Z(1/2) = -0.945731526021444
+  cscl     : first 8 shells = [(3, -8), (4, 6), (8, 12), (11, -24), (12, 8), (16, 6), (19, -24), (20, 24)]
+             first 3 match ab_analyse.py = PASS | |Z_lam1 - Z_lam2|(1.62+140i) <= 1.46e-45 | Z(1/2) = -1.017680754726298
+  cuprite  : first 8 shells = [(3, -4), (11, -12), (12, 16), (16, 12), (19, -12), (27, -16), (32, 24), (35, -24)]
+             first 3 match ab_analyse.py = PASS | |Z_lam1 - Z_lam2|(1.62+140i) <= 6.03e-45 | Z(1/2) = -1.619132732247316
+  perova   : first 8 shells = [(2, -24), (3, 32), (4, 12), (6, -48), (8, 24), (10, -48), (11, 96), (12, 16)]
+             first 3 match ab_analyse.py = PASS | |Z_lam1 - Z_lam2|(1.62+140i) <= 1.46e-45 | Z(1/2) = -2.693604824903486
+  perovb   : first 8 shells = [(1, -12), (3, 16), (4, 24), (5, -48), (8, 48), (9, -60), (11, 48), (12, 32)]
+             first 3 match ab_analyse.py = PASS | |Z_lam1 - Z_lam2|(1.62+140i) <= 1.46e-45 | Z(1/2) = -6.188734014169850
+  perovo   : first 8 shells = [(1, 8), (2, -8), (4, -12), (5, 32), (6, -16), (8, -24), (9, 40), (10, -16)]
+             first 3 match ab_analyse.py = PASS | |Z_lam1 - Z_lam2|(1.62+140i) <= 1.46e-45 | Z(1/2) = +3.227954401145405
+  wurtzite : first 8 shells = [(27, -4), (72, 12), (75, -1), (99, -9), (144, 6), (147, -6), (171, -9), (192, 2)]
+             first 3 match ab_analyse.py = PASS | |Z_lam1 - Z_lam2|(1.62+140i) <= 2.23e-43 | Z(1/2) = -0.315872494463316
+
+  Madelung cross-checks: ZnS=1.638055053388789 (lit 1.638055053388789), CsCl=1.762674773070988 (lit 1.762674773070988), Wurtzite=1.641321627371949 (lit 1.641321627371915)
+
+  perov_O sigma=1.55 Arb truncation check (8 heights in [10, 300]): max |Z_Arb - Z_100k| = 1.0926e-04, max |Z_Arb - Z_400k| = 1.9639e-06 (4N threshold 1e-3)
+
+  CERTIFIED MISSED WURTZITE ZERO IN ARB:
+    taper_est = 1.5537439062+83.4402555163i | |Z_Arb(taper_est)| = 1.545e-12
+    true_Arb  = 1.553743906237930634873588837 + 83.44025551626851622048606223i (|Z|<=5.55e-41, ball_rad<=1.22e-43)
+    square [1.552744, 1.554744] x [83.439256, 83.441256] (strictly > 1.55): winding = 1 (min|Z|=3.12e-05, max_darg=0.47) [27.83s]
+
+2. Checking producer zeros in ab_output.txt for the 5 new cases:
+
+--- cuprite_O (kind=cuprite, n=9, window=[1.55,2.1]x[10.0,300.0]) ---
+  #01 ab=1.569142+55.742099i | |Z(ab_6dec)|=1.960e-06 | |Z(scan_10dec)|=2.167e-06 | shift_from_N=1.370e-06 | wind(sq 1e-3)=1 (min|Z|=1.58e-03, max_darg=0.47) | true=1.569140827803375807939606414+55.74209940393637795611108742i (|Z|<=1.99e-44, ball_rad<=5.98e-45) [8.56s]
+  #02 ab=1.583585+254.296835i | |Z_Arb(ab_6dec)|=1.169e-05 | |Z_Arb(scan_10dec)|=1.131e-05 [point-eval 8.55s]
+  #03 ab=1.601895+26.715925i | |Z(ab_6dec)|=1.060e-06 | |Z(scan_10dec)|=1.218e-06 | shift_from_N=1.078e-06 | wind(sq 1e-3)=1 (min|Z|=1.13e-03, max_darg=0.46) | true=1.601894750640249571715867853+26.71592409577824578549878674i (|Z|<=1.45e-44, ball_rad<=9.82e-45) [6.60s]
+  #04 ab=1.596208+199.301343i | |Z_Arb(ab_6dec)|=5.743e-06 | |Z_Arb(scan_10dec)|=5.481e-06 [point-eval 5.01s]
+  #05 ab=1.588420+262.796314i | |Z(ab_6dec)|=1.132e-05 | |Z(scan_10dec)|=1.192e-05 | shift_from_N=9.819e-06 | wind(sq 1e-3)=1 (min|Z|=1.20e-03, max_darg=0.47) | true=1.588417430362438448670267389+262.7963229640910712996764713i (|Z|<=2.54e-45, ball_rad<=1.80e-45) [99.28s]
+  #06 ab=1.625380+45.379502i | |Z_Arb(ab_6dec)|=1.305e-06 | |Z_Arb(scan_10dec)|=1.047e-06 [point-eval 0.63s]
+  #07 ab=1.623153+90.237162i | |Z_Arb(ab_6dec)|=1.038e-06 | |Z_Arb(scan_10dec)|=1.554e-06 [point-eval 1.34s]
+  #08 ab=1.673491+108.829501i | |Z_Arb(ab_6dec)|=9.959e-07 | |Z_Arb(scan_10dec)|=1.021e-06 [point-eval 1.88s]
+  #09 ab=1.697420+172.244034i | |Z_Arb(ab_6dec)|=7.903e-07 | |Z_Arb(scan_10dec)|=1.338e-06 [point-eval 4.36s]
+
+--- perov_A (kind=perova, n=16, window=[1.55,2.25]x[10.0,300.0]) ---
+  #01 ab=1.598290+172.714667i | |Z(ab_6dec)|=4.584e-05 | |Z(scan_10dec)|=4.412e-05 | shift_from_N=4.306e-06 | wind(sq 1e-3)=1 (min|Z|=1.02e-02, max_darg=0.47) | true=1.598285526309191830231261691+172.7146670069566201698381474i (|Z|<=4.05e-41, ball_rad<=3.14e-46) [32.67s]
+  #02 ab=1.618761+202.154582i | |Z_Arb(ab_6dec)|=3.210e-05 | |Z_Arb(scan_10dec)|=3.442e-05 [point-eval 4.03s]
+  #03 ab=1.649891+123.071249i | |Z_Arb(ab_6dec)|=1.978e-05 | |Z_Arb(scan_10dec)|=2.474e-05 [point-eval 1.75s]
+  #04 ab=1.672271+92.289228i | |Z(ab_6dec)|=2.258e-05 | |Z(scan_10dec)|=1.925e-05 | shift_from_N=2.671e-06 | wind(sq 1e-3)=1 (min|Z|=7.18e-03, max_darg=0.46) | true=1.672273643925342313399263615+92.28922968101121903843540914i (|Z|<=7.53e-44, ball_rad<=1.48e-46) [8.96s]
+  #05 ab=1.663116+94.541241i | |Z(ab_6dec)|=2.353e-05 | |Z(scan_10dec)|=2.138e-05 | shift_from_N=1.782e-06 | wind(sq 1e-3)=1 (min|Z|=1.20e-02, max_darg=0.46) | true=1.663117563518466997366802378+94.54124218298294709136890889i (|Z|<=9.95e-44, ball_rad<=2.60e-46) [11.71s]
+  #06 ab=1.668272+248.093280i | |Z_Arb(ab_6dec)|=2.039e-05 | |Z_Arb(scan_10dec)|=1.897e-05 [point-eval 5.65s]
+  #07 ab=1.683684+265.286352i | |Z_Arb(ab_6dec)|=1.891e-05 | |Z_Arb(scan_10dec)|=1.570e-05 [point-eval 6.46s]
+  #08 ab=1.687282+30.620244i | |Z_Arb(ab_6dec)|=2.021e-05 | |Z_Arb(scan_10dec)|=1.631e-05 [point-eval 0.41s]
+  #09 ab=1.713963+47.745911i | |Z_Arb(ab_6dec)|=1.040e-05 | |Z_Arb(scan_10dec)|=1.198e-05 [point-eval 0.61s]
+  #10 ab=1.825668+14.646993i | |Z_Arb(ab_6dec)|=3.384e-06 | |Z_Arb(scan_10dec)|=3.319e-06 [point-eval 0.34s]
+  #11 ab=1.812225+77.294717i | |Z_Arb(ab_6dec)|=2.501e-06 | |Z_Arb(scan_10dec)|=3.852e-06 [point-eval 0.92s]
+  #12 ab=1.814483+217.329283i | |Z_Arb(ab_6dec)|=4.585e-06 | |Z_Arb(scan_10dec)|=3.589e-06 [point-eval 3.34s]
+  #13 ab=1.870873+169.722509i | |Z_Arb(ab_6dec)|=1.549e-06 | |Z_Arb(scan_10dec)|=1.915e-06 [point-eval 2.01s]
+  #14 ab=1.897455+139.840065i | |Z_Arb(ab_6dec)|=2.126e-06 | |Z_Arb(scan_10dec)|=1.425e-06 [point-eval 1.76s]
+  #15 ab=1.928366+231.970631i | |Z_Arb(ab_6dec)|=2.642e-06 | |Z_Arb(scan_10dec)|=9.596e-07 [point-eval 3.45s]
+  #16 ab=1.984104+294.801195i | |Z(ab_6dec)|=1.953e-06 | |Z(scan_10dec)|=4.826e-07 | shift_from_N=7.745e-08 | wind(sq 1e-3)=1 (min|Z|=6.22e-03, max_darg=0.46) | true=1.984103881481024589146195877+294.8011952901637068928188636i (|Z|<=4.17e-47, ball_rad<=2.95e-47) [87.99s]
+
+--- perov_B (kind=perovb, n=2, window=[1.55,1.97]x[10.0,300.0]) ---
+  #01 ab=1.597613+154.155552i | |Z(ab_6dec)|=6.725e-05 | |Z(scan_10dec)|=7.129e-05 | shift_from_N=3.288e-06 | wind(sq 1e-3)=1 (min|Z|=2.16e-02, max_darg=0.46) | true=1.597615973477408726470064073+154.1555528816877363245700158i (|Z|<=4.64e-43, ball_rad<=1.13e-46) [19.37s]
+  #02 ab=1.597450+217.393619i | |Z(ab_6dec)|=6.576e-05 | |Z(scan_10dec)|=7.244e-05 | shift_from_N=2.658e-06 | wind(sq 1e-3)=1 (min|Z|=2.72e-02, max_darg=0.46) | true=1.597451554226399396550604494+217.3936208452662952880843936i (|Z|<=8.18e-43, ball_rad<=1.36e-46) [29.33s]
+
+--- perov_O (kind=perovo, n=3, window=[1.55,1.96]x[10.0,300.0]) ---
+  #01 ab=1.597690+45.266169i | |Z(ab_6dec)|=6.686e-05 | |Z(scan_10dec)|=6.216e-05 | shift_from_N=5.326e-06 | wind(sq 1e-3)=1 (min|Z|=1.16e-02, max_darg=0.47) | true=1.597684438269685620927588095+45.26616762736458165130774772i (|Z|<=5.15e-42, ball_rad<=4.23e-46) [3.53s]
+  #02 ab=1.619462+154.153479i | |Z(ab_6dec)|=5.146e-05 | |Z(scan_10dec)|=4.853e-05 | shift_from_N=3.927e-06 | wind(sq 1e-3)=1 (min|Z|=1.23e-02, max_darg=0.46) | true=1.619466019612973447912296222+154.1534800879930821371581900i (|Z|<=8.69e-43, ball_rad<=4.98e-46) [17.89s]
+  #03 ab=1.616840+290.367262i | |Z(ab_6dec)|=4.962e-05 | |Z(scan_10dec)|=5.055e-05 | shift_from_N=4.205e-06 | wind(sq 1e-3)=1 (min|Z|=1.20e-02, max_darg=0.47) | true=1.616836274457956434257334690+290.3672637764141055876594664i (|Z|<=6.85e-43, ball_rad<=8.74e-47) [79.83s]
+
+--- wurtzite (kind=wurtzite, n=11, window=[1.55,2.15]x[10.0,300.0]) ---
+  #01 ab=1.572474+281.638568i | |Z(ab_6dec)|=1.192e-06 | |Z(scan_10dec)|=1.181e-06 | shift_from_N=3.101e-05 | wind(sq 1e-3)=1 (min|Z|=3.73e-05, max_darg=0.48) | true=1.572451251649265524176852925+281.6385465001165391456091466i (|Z|<=6.02e-44, ball_rad<=4.26e-44) [241.86s]
+  #02 ab=1.590743+32.149122i | |Z(ab_6dec)|=2.058e-07 | |Z(scan_10dec)|=1.999e-07 | shift_from_N=6.118e-06 | wind(sq 1e-3)=1 (min|Z|=3.25e-05, max_darg=0.47) | true=1.590740901462445908346204347+32.14911606031909403642980931i (|Z|<=2.28e-39, ball_rad<=2.30e-43) [10.79s]
+  #03 ab=1.602984+45.407448i | |Z_Arb(ab_6dec)|=1.766e-07 | |Z_Arb(scan_10dec)|=1.730e-07 [point-eval 1.51s]
+  #04 ab=1.590404+198.963972i | |Z_Arb(ab_6dec)|=3.738e-07 | |Z_Arb(scan_10dec)|=3.678e-07 [point-eval 11.17s]
+  #05 ab=1.616503+70.223257i | |Z_Arb(ab_6dec)|=1.586e-07 | |Z_Arb(scan_10dec)|=1.513e-07 [point-eval 2.02s]
+  #06 ab=1.628675+127.726928i | |Z_Arb(ab_6dec)|=1.483e-07 | |Z_Arb(scan_10dec)|=1.529e-07 [point-eval 4.99s]
+  #07 ab=1.616640+287.751581i | |Z_Arb(ab_6dec)|=7.532e-07 | |Z_Arb(scan_10dec)|=7.510e-07 [point-eval 26.01s]
+  #08 ab=1.644357+89.984645i | |Z_Arb(ab_6dec)|=1.110e-07 | |Z_Arb(scan_10dec)|=1.102e-07 [point-eval 2.71s]
+  #09 ab=1.678943+108.976598i | |Z_Arb(ab_6dec)|=6.700e-08 | |Z_Arb(scan_10dec)|=7.431e-08 [point-eval 4.45s]
+  #10 ab=1.671864+172.499183i | |Z_Arb(ab_6dec)|=1.095e-07 | |Z_Arb(scan_10dec)|=1.077e-07 [point-eval 7.78s]
+  #11 ab=1.664704+205.495843i | |Z(ab_6dec)|=1.456e-07 | |Z(scan_10dec)|=1.466e-07 | shift_from_N=7.159e-06 | wind(sq 1e-3)=1 (min|Z|=2.04e-05, max_darg=0.47) | true=1.664698364990959446875673587+205.4958473351314818908358465i (|Z|<=2.26e-39, ball_rad<=2.82e-44) [126.69s]
+
+=== SUMMARY OF ARB EWALD ZERO VERIFICATION (mode=--priority) ===
+Producer zeros Arb point-evaluated: 41 | Arb 35-digit refined + square-winding=1 certified: 15
+Max |Z_true(s_ab_6dec)|   = 6.725e-05
+Max |Z_true(s_scan_10dec)|= 7.244e-05
+Max root shift |s_true - s_scan_10dec| = 3.101e-05
+Worst Arb ball radius across refined evaluations = 2.296e-43 (>35 certified decimal digits)
+Total elapsed time: 984.8s

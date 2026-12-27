@@ -1,0 +1,8 @@
+like/opposite weight excess: 1.3569 %
+measured 12.3 / -14.5 mV, complete sums, NaCl - CsCl [kT]: 4 mM: +4.7241  0.2 mM: +0.3000  0.05 mM: +0.0225  0.03 mM: -0.0479  0.01 mM: -0.2511
+equal 13.4 / -13.4 mV, complete sums, NaCl - CsCl [kT]: 4 mM: +4.8016  0.2 mM: +0.3859  0.05 mM: +0.1524  0.03 mM: +0.1185  0.01 mM: +0.0798
+CsCl at 0.2 mM: three shells -10.489 kT, complete -12.368 kT, share 84.8 %
+
+real	26m3.650s
+user	25m39.353s
+sys	0m22.242s

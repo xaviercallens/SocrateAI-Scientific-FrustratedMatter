@@ -1,0 +1,17 @@
+lattice sc; coefficients: sum r_3 = 132459676 (lattice count 132459676), sum n r_3 = 7947520716780 -> PASS
+tail control N0 = 10000: bound 3.349646e-01 >= absolute sum over (N0, N] + lower bound beyond N = 3.231611e-01, and within 10 % -> PASS
+tail control N0 = 50000: bound 1.682365e-01 >= absolute sum over (N0, N] + lower bound beyond N = 1.646148e-01, and within 10 % -> PASS
+N = 100000, primes with a phase: 9592, centre 1.8918 + 0 i, radius 0.025, M = 64
+L = 34.164424, tail T = 1.254958e-01, arc term L r pi/M = 4.192606e-02
+  sample 0: |Z_N| = 2.595782e-01
+  sample 8: |Z_N| = 2.630326e-01
+  sample 16: |Z_N| = 2.713577e-01
+  sample 24: |Z_N| = 2.802160e-01
+  sample 32: |Z_N| = 2.838262e-01
+  sample 40: |Z_N| = 2.795003e-01
+  sample 48: |Z_N| = 2.704565e-01
+  sample 56: |Z_N| = 2.624665e-01
+least |Z_N| on the samples = 2.595782e-01; margin least - arc - tail >= 9.215636e-02
+winding number of Z_N = 1
+CERTIFIED: Z_chi has exactly 1 zero(s) in |s - (1.8918 + 0 i)| < 0.025; real part > 1.866800
+exit 0

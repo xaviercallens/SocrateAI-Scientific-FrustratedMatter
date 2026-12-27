@@ -1,0 +1,63 @@
+=== 1. SHA-256 CHECKSUMS & GIT COMMIT ANCESTRY ===
+  sha256 PREREG_AB.md            : expected=0465d8fe3f807744... got=0465d8fe3f807744... -> OK
+  sha256 ab_analyse.py           : expected=9bba9535daa969ef... got=9bba9535daa969ef... -> OK
+  sha256 zeroscan/src/main.rs    : expected=f181eb92b91944d5... got=f181eb92b91944d5... -> OK
+  PREREG commit: 04db93e (2026-12-25 19:58:26 +0100) | Article 3: PREREG A+B frozen before any scan of cuprite, perovskite, w...
+  SCANS  commit: e54c178 (2026-12-25 20:07:09 +0100) | Article 3: result of PREREG A+B, stage X — controls pass (ZnS 11/11, C...
+  PREREG is strict ancestor of SCANS: True (dt = 523s)
+  Git diff on frozen files between 04db93e and e54c178: EMPTY (0 bytes)
+
+=== 2. 80-DIGIT MPMATH & EXACT RATIONAL RECOMPUTATION OF FROZEN QUANTITIES & VERDICTS ===
+  Rouche constant 1 - exp(-0.2*pi) = 0.466511908908897 (PREREG states 0.467)
+  zns (control)  : T2=6.405992977765 | ph=0.0 | sigma2=1.12009 | rho=0.6999858 | Rouche_LHS=1.609 (>=0.4665)
+    n=11, x=11, exact P=1/48828125 = 2.048e-8 -> H supported | min_dist_to_0.1_bdy=0.0027187
+    golden-ratio control: xw=1/11, P=0.9141
+  cscl (control) : T2=21.84072595706 | ph=0.0 | sigma2=-1.0 | rho=4.0 | Rouche_LHS=34.073 (>=0.4665)
+    n=9, x=6, exact P=5989/1953125 = 0.003066368 -> H refuted | min_dist_to_0.1_bdy=0.015645
+    golden-ratio control: xw=2/9, P=0.5638
+  cuprite_O      : T2=4.835886703608 | ph=0.5 | sigma2=0.845553 | rho=1.238758 | Rouche_LHS=2.4218 (>=0.4665)
+    n=9, x=4, exact P=167269/1953125 = 0.085641728 -> H refuted | min_dist_to_0.1_bdy=0.014642
+    golden-ratio control: with ph=0 (coded): xw=2/9, P=0.5638; with ph=0.5: xw=5/9, P=0.0196 (both >> 0.01)
+  perov_A        : T2=15.49624167785 | ph=0.0 | sigma2=0.709511 | rho=0.3057636 | Rouche_LHS=0.8951 (>=0.4665)
+    n=16, x=13, exact P=1513/6103515625 = 2.4788992e-7 -> H supported | min_dist_to_0.1_bdy=0.0009142
+    golden-ratio control: xw=4/16, P=0.4019
+  perov_B        : T2=5.71920173476 | ph=0.0 | sigma2=0.26186 | rho=1.391153 | Rouche_LHS=3.074 (>=0.4665)
+    n=2, x=2, exact P=1/25 = 0.04 -> inconclusive (n < 8) | min_dist_to_0.1_bdy=0.054033
+    golden-ratio control: xw=0/2, P=1.0000
+  perov_O        : T2=9.064720283654 | ph=0.0 | sigma2=0.0 | rho=1.5 | Rouche_LHS=5.2704 (>=0.4665)
+    n=3, x=3, exact P=1/125 = 0.008 -> inconclusive (n < 8) | min_dist_to_0.1_bdy=0.067322
+    golden-ratio control: xw=1/3, P=0.4880
+  wurtzite       : T2=6.405992977765 | ph=0.0 | sigma2=1.12009 | rho=0.07960879 | Rouche_LHS=0.15318 (<0.4665)
+    n=11, x=11, exact P=1/48828125 = 2.048e-8 -> H supported | min_dist_to_0.1_bdy=0.011724
+    golden-ratio control: xw=0/11, P=1.0000
+
+  Prediction A: 3 new crystals have n >= 8 (['cuprite_O', 'perov_A', 'wurtzite']); rule requires >= 4 -> INCONCLUSIVE (confirmed).
+
+=== 2b. EFFECT OF MISSED WURTZITE ZERO (1.5537439062 + 83.4402555163i) ===
+  t_missed / T2 = 13.025342957121 -> offset = +0.025343 (|offset| <= 0.1: True)
+  Corrected wurtzite: n = 12, x = 12, exact P(Bin(12, 1/5) >= 12) = 1/244140625 = 4.096e-9 -> H supported
+  Corrected wurtzite golden-ratio control: 1 of 12 (missed zero gold offset = +0.050105), P = 0.9313
+
+=== 3. AUDIT OF RESULT_AB.md POOLED ORDERING CLAIM (LINES 25-26) ===
+  All 5 cases with n >= 8 sorted by increasing rho:
+    rho = 0.0796  ->  x/n =     1 = 1.0000  (wurtzite, out-of-sample new)
+    rho = 0.3058  ->  x/n = 13/16 = 0.8125  (perov_A, out-of-sample new)
+    rho = 0.7000  ->  x/n =     1 = 1.0000  (zns (control), in-sample control)
+    rho = 1.2388  ->  x/n =   4/9 = 0.4444  (cuprite_O, out-of-sample new)
+    rho = 4.0000  ->  x/n =   2/3 = 0.6667  (cscl (control), in-sample control)
+  Monotonicity inversions when pooling the 2 in-sample controls with the 3 new cases: 2
+    INVERSION: perov_A (0.8125) -> zns (control) (1.0000) INCREASES despite larger rho!
+    INVERSION: cuprite_O (0.4444) -> cscl (control) (0.6667) INCREASES despite larger rho!
+
+=== 4. TASK 5: CRYSTAL DEFINITION MUTANT TESTS ===
+  Mutant A (cuprite_O with Cu charge flipped -1 -> +1):
+    Original first 3 shells: [(3, -4), (11, -12), (12, 16)]
+    Mutant   first 3 shells: [(3, 4), (11, 12), (12, 16)]
+    At original cuprite zero 1.697420+172.244034i (N=25000): |Z_orig| = 1.0476e-04, |Z_mutA| = 7.9624e-01
+  Mutant B (charge-neutral perovskite_A with A/B charges swapped: A=+4, B=+2, O=-2):
+    Original first 3 shells: [(2, -24), (3, 32), (4, 12)] (T2 = 15.496242, rho = 0.3058)
+    Mutant   first 3 shells: [(2, -24), (3, 16), (4, 24)] (T2 = 15.496242, sigma2 = -1.0000)
+    At original perov_A zero 1.984104+294.801195i (N=40000): |Z_orig| = 7.7406e-07, |Z_mutB| = 2.6512e+00
+  BOTH MUTANTS KILLED CLEANLY (first shells changed and original zeros destroyed).
+
+ALL CHECKS IN recompute_stats_and_mutant.py PASSED.

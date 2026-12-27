@@ -1,0 +1,65 @@
+nacl: 21335 shells to r = 160.0 d; first shells: [(1.0, -6), (1.4142, 12), (1.7321, -8), (2.0, 6)]
+cscl: 26136 shells to r = 161.7 d; first shells: [(1.0, -8), (1.1547, 6), (1.633, 12), (1.9149, -24)]
+zns: 18786 shells to r = 161.7 d; first shells: [(1.0, -4), (1.633, 12), (1.9149, -12), (2.3094, 6)]
+
+== controls (addendum) ==
+[PASS] K1 triple loop, nacl, x = 1.0: -0.4673415638843 vs -0.4673415638843
+[PASS] K1 triple loop, nacl, x = 2.7: -0.1294957774340 vs -0.1294957774340
+[PASS] K3 small x, nacl: E(0.3) = -0.732370, -M/2 + 0.15 = -0.723782
+[PASS] K4 large x, nacl: E(12) = -1.825387e-05, first two shells -1.825175e-05
+[PASS] K1 triple loop, cscl, x = 1.0: -0.4742699235218 vs -0.4742699235213
+[PASS] K1 triple loop, cscl, x = 2.7: -0.1336323859882 vs -0.1336323859882
+[PASS] K3 small x, cscl: E(0.3) = -0.739866, -M/2 + 0.15 = -0.731337
+[PASS] K4 large x, cscl: E(12) = -2.207212e-05, first two shells -2.208288e-05
+[PASS] K1 triple loop, zns, x = 1.0: -0.4191328387174 vs -0.4191328387171
+[PASS] K1 triple loop, zns, x = 2.7: -0.1063656657666 vs -0.1063656657666
+[PASS] K3 small x, zns: E(0.3) = -0.678246, -M/2 + 0.15 = -0.669027
+[PASS] K4 large x, zns: E(12) = -1.227741e-05, first two shells -1.227708e-05
+
+== V1 ==
+[PASS] mutant: second shell of CsCl with the wrong sign moves D(2.7) by > 0.05: +0.004137 -> +0.234114
+D(x) = E_NaCl - E_CsCl at equal contact: 0.3: +7.496e-03 0.5: +7.392e-03 1: +6.928e-03 1.5: +6.230e-03 2: +5.386e-03 2.7: +4.137e-03 3.5: +2.836e-03 5: +1.171e-03 8: +1.257e-04 12: +3.818e-06 20: +1.821e-09
+sign changes of D on [0.3, 20]: 0 at x = []
+V1-b: refuted
+V1-c (ZnS never lowest at equal contact): held
+V1-d x = 12.0: nacl three shells / full = 1.000002 -> within 0.1 %
+V1-d x = 12.0: cscl three shells / full = 0.999974 -> within 0.1 %
+V1-d x = 2.7: nacl three shells / full = 1.003407 -> NOT within 0.1 %
+V1-d x = 2.7: cscl three shells / full = 0.816652 -> NOT within 0.1 %
+
+== V3 (equal density; x with the NaCl contact distance) ==
+   x = 0.3: ZnS -8.03720e-01  NaCl -7.32370e-01  CsCl -6.67036e-01
+   x = 0.5: ZnS -7.17853e-01  NaCl -6.47552e-01  CsCl -5.83466e-01
+   x = 1: ZnS -5.32965e-01  NaCl -4.67342e-01  CsCl -4.08732e-01
+   x = 2: ZnS -2.76552e-01  NaCl -2.26231e-01  CsCl -1.84589e-01
+   x = 3: ZnS -1.34208e-01  NaCl -1.00888e-01  CsCl -7.62105e-02
+   x = 5: ZnS -2.76747e-02  NaCl -1.69937e-02  CsCl -1.09629e-02
+   x = 8: ZnS -2.21704e-03  NaCl -9.56733e-04  CsCl -4.91487e-04
+   x = 12: ZnS -7.06510e-05  NaCl -1.82539e-05  CsCl -6.89842e-06
+   x = 20: ZnS -6.93880e-08  NaCl -6.18126e-09  CsCl -1.19414e-09
+V3-a: held
+
+== V2 (their SI 7, complete sums) ==
+[PASS] V2-a pair potential at 4 mM: minimum -7.93 kT at 60.80 nm (paper: about -8 kT at 60.4 nm; brush contact at 62.8 nm here, 62.4 in the paper); kappa R = 1.75 (paper 1.73)
+    4.00 mM (kappa R = 1.75): NaCl   -23.578 kT at 60.8 nm | CsCl   -28.302 kT at 60.9 nm | NaCl - CsCl = +4.724
+    2.00 mM (kappa R = 1.24): NaCl   -20.295 kT at 61.3 nm | CsCl   -23.065 kT at 61.4 nm | NaCl - CsCl = +2.771
+    1.00 mM (kappa R = 0.87): NaCl   -17.780 kT at 61.6 nm | CsCl   -19.281 kT at 61.8 nm | NaCl - CsCl = +1.501
+    0.60 mM (kappa R = 0.68): NaCl   -15.935 kT at 61.8 nm | CsCl   -16.853 kT at 61.9 nm | NaCl - CsCl = +0.918
+    0.40 mM (kappa R = 0.55): NaCl   -14.459 kT at 62.0 nm | CsCl   -15.072 kT at 62.0 nm | NaCl - CsCl = +0.613
+    0.30 mM (kappa R = 0.48): NaCl   -13.435 kT at 62.0 nm | CsCl   -13.893 kT at 62.1 nm | NaCl - CsCl = +0.458
+    0.20 mM (kappa R = 0.39): NaCl   -12.068 kT at 62.2 nm | CsCl   -12.368 kT at 62.2 nm | NaCl - CsCl = +0.300
+    0.15 mM (kappa R = 0.34): NaCl   -11.174 kT at 62.2 nm | CsCl   -11.393 kT at 62.3 nm | NaCl - CsCl = +0.218
+    0.10 mM (kappa R = 0.28): NaCl   -10.040 kT at 62.3 nm | CsCl   -10.171 kT at 62.4 nm | NaCl - CsCl = +0.131
+    0.07 mM (kappa R = 0.23): NaCl    -9.165 kT at 62.3 nm | CsCl    -9.236 kT at 62.4 nm | NaCl - CsCl = +0.071
+    0.05 mM (kappa R = 0.20): NaCl    -8.437 kT at 62.4 nm | CsCl    -8.459 kT at 62.5 nm | NaCl - CsCl = +0.023
+    0.03 mM (kappa R = 0.15): NaCl    -7.479 kT at 62.4 nm | CsCl    -7.431 kT at 62.5 nm | NaCl - CsCl = -0.048
+    0.02 mM (kappa R = 0.12): NaCl    -6.808 kT at 62.5 nm | CsCl    -6.698 kT at 62.5 nm | NaCl - CsCl = -0.110
+    0.01 mM (kappa R = 0.09): NaCl    -5.723 kT at 62.5 nm | CsCl    -5.472 kT at 62.6 nm | NaCl - CsCl = -0.251
+V2-b (CsCl lower at 4 mM): held
+V2-c: sign changes of (NaCl - CsCl) between [(0.03, 0.05)] -> outside the frozen range
+
+failed checks: none
+
+real	15m5.054s
+user	14m49.601s
+sys	0m8.153s

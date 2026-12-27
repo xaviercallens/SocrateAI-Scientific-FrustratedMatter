@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Track B, B2: Rouché certificate (Arb) that a Bohr-equivalent series Z_chi of the rock-salt sum has a zero in a disc.
+Z_chi(s) = sum_n c_n chi(n) n^(-s), c_n = (-1)^n r_3(n); chi(p) = exp(-2 pi i t_p) for the primes of the phase file (t_p a
+binary float, taken exactly), chi(p) = 1 for the other primes. Steps, all in ball arithmetic:
+  1. Z_N on M points of the circle |s - s0| = r;  2. L >= |Z_N'| on the disc (sum r_3(n) log n n^(-(sigma0 - r)), n <= N);
+  3. T >= sum_{n>N} r_3(n) n^(-(sigma0 - r)) (cube argument);  4. on every arc |Z_N| >= |Z_N(s_k)| - L r pi/M > T;
+  5. winding number of Z_N from the samples (each step has an unambiguous argument).  Rouché: Z_chi has as many zeros in the
+  disc as Z_N, i.e. the winding number. By Bohr's equivalence theorem Z then has a zero with real part > sigma0 - r.
+Coefficients come from the Rust table and are checked here by two exact lattice-point moments.
+Written with AI assistance. Usage: rouche_check.py COEFFS PHASES N sigma0 t0 r M [mutant: notail | shift]"""
+import sys, math
+from flint import arb, acb, ctx
+ctx.prec = 128
+coef, phases, N, sig0, t0, r, M = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4], sys.argv[5], sys.argv[6], int(sys.argv[7])
+mut = sys.argv[8] if len(sys.argv) > 8 else ""
+r3 = [0] + [int(x) for x in open(coef).read().split()[:N]]
+assert len(r3) == N + 1
+# exact moment checks of the coefficient table: number of lattice points and sum of |x|^2 in the ball |x|^2 <= N
+R = math.isqrt(N); cnt = 0; mom = 0
+for x in range(-R, R + 1):
+    for y in range(-R, R + 1):
+        m = N - x * x - y * y
+        if m < 0: continue
+        z = math.isqrt(m); cnt += 2 * z + 1; mom += (2 * z + 1) * (x * x + y * y) + z * (z + 1) * (2 * z + 1) // 3
+ok_c = (sum(r3) == cnt - 1) and (sum(n * r3[n] for n in range(N + 1)) == mom)
+print(f"coefficients: sum r_3 = {sum(r3)} (lattice count {cnt - 1}), sum n r_3 = {mom} -> {'PASS' if ok_c else 'FAIL'}", flush=True)
+if not ok_c: sys.exit(1)
+spf = list(range(N + 1))
+for i in range(2, math.isqrt(N) + 1):
+    if spf[i] == i:
+        for j in range(i * i, N + 1, i):
+            if spf[j] == j: spf[j] = i
+tp = {}
+for l in open(phases):
+    if l.startswith("#"): continue
+    p, t = l.split(); p = int(p)
+    if p <= N: tp[p] = float(t)
+sigma0, tt0, rr = arb(sig0), arb(t0), arb(r)
+if mut == "shift": sigma0 = sigma0 + arb("0.1")
+logn = [None, arb(0)] + [None] * (N - 1); chi = {p: acb.exp_pi_i(acb(-2 * arb(t))) for p, t in tp.items()}
+def zn(s):
+    u = [None, acb(1)] + [None] * (N - 1); tot = acb(-r3[1])
+    for n in range(2, N + 1):
+        p = spf[n]
+        if p == n:
+            v = (-s * arb(n).log()).exp(); c = chi.get(n)
+            u[n] = v * c if c is not None else v
+        else:
+            u[n] = u[n // p] * u[p]
+        if r3[n]: tot += (r3[n] if n % 2 == 0 else -r3[n]) * u[n]
+    return tot
+sl = sigma0 - rr                                   # left edge of the disc
+L = arb(0); A = arb(0)
+for n in range(2, N + 1):
+    if r3[n]:
+        w = r3[n] * (-sl * arb(n).log()).exp(); A += w; L += w * arb(n).log()
+def tail(Nc, s):
+    d = arb(3).sqrt() / 2; u0 = arb(Nc).sqrt() - 2 * d
+    return 4 * arb.pi() * (1 + d / u0) ** 2 * u0 ** (3 - 2 * s) / (2 * s - 3)
+T = tail(N, sl)
+# control: the bound at N/10 must dominate the absolute sum over (N/10, N]
+part = arb(0)
+for n in range(N // 10 + 1, N + 1):
+    if r3[n]: part += r3[n] * (-sl * arb(n).log()).exp()
+T10 = tail(N // 10, sl) if mut != "notail" else arb(0)
+okt = bool(T10 > part)
+print(f"tail control: bound at N/10 = {float(T10.mid()):.6e} >= absolute sum over (N/10, N] = {float(part.mid()):.6e} -> {'PASS' if okt else 'FAIL'}")
+if not okt: sys.exit(1)
+arcerr = L * rr * arb.pi() / M
+print(f"N = {N}, primes with a phase: {len(tp)}, centre {sig0} + {t0} i, radius {r}, M = {M}")
+print(f"L = {float(L.mid()):.6f}, tail T = {float(T.mid()):.6e}, arc term L r pi/M = {float(arcerr.mid()):.6e}", flush=True)
+vals = []; least = None
+for k in range(M):
+    s = acb(sigma0, tt0) + rr * acb.exp_pi_i(acb(arb(2 * k) / M)); v = zn(s); vals.append(v)
+    a = abs(v); least = a if least is None or bool(a < least) else least
+    if not bool(a > T):  # MUTANT B2-M2: dropped - arcerr in Rouché check
+        print(f"FAIL at sample {k}: |Z_N| = {float(a.mid()):.6e} does not exceed arc term + tail"); sys.exit(1)
+    if k % 8 == 0: print(f"  sample {k}: |Z_N| = {float(a.mid()):.6e}", flush=True)
+wind = arb(0)
+for k in range(M):
+    q = vals[(k + 1) % M] / vals[k]
+    if not bool(q.real > 0) and not (bool(q.imag > 0) or bool(q.imag < 0)):
+        print("FAIL: ambiguous argument step"); sys.exit(1)
+    wind += q.arg()
+w = wind / (2 * arb.pi()); wi = round(float(w.mid()))
+if not w.contains(wi) or float(w.rad()) > 0.1: print("FAIL: winding number not an integer ball"); sys.exit(1)
+margin = least - arcerr - T
+print(f"least |Z_N| on the samples = {float(least.mid()):.6e}; margin least - arc - tail >= {float(margin.lower()):.6e}")
+print(f"winding number of Z_N = {wi}")
+if wi >= 1:
+    print(f"CERTIFIED: Z_chi has exactly {wi} zero(s) in |s - ({sig0} + {t0} i)| < {r}; real part > {float((sigma0 - rr).lower()):.6f}")
+else:
+    print("NO ZERO in this disc (winding number 0)"); sys.exit(3)

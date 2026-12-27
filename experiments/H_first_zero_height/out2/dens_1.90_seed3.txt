@@ -1,0 +1,16 @@
+# dens N = 10000 sigma = 1.9 lattice = nacl M = 2000 thin = 5 r_final = 0.002 ; mean |F| at level 0 = 6.58792
+level    1 threshold 2.936457e0 log10 P = -1.0000 acceptance 0.999 (primes 2/3/5/7: 0.79/0.95/0.88/0.88)
+level    2 threshold 1.502370e0 log10 P = -2.0000 acceptance 0.998 (primes 2/3/5/7: 0.64/0.89/0.70/0.62)
+level    3 threshold 9.599173e-1 log10 P = -3.0000 acceptance 0.997 (primes 2/3/5/7: 0.46/0.82/0.52/0.39)
+level    4 threshold 6.514596e-1 log10 P = -4.0000 acceptance 0.995 (primes 2/3/5/7: 0.44/0.71/0.36/0.41)
+level    5 threshold 4.680985e-1 log10 P = -5.0000 acceptance 0.994 (primes 2/3/5/7: 0.44/0.58/0.35/0.41)
+level    6 threshold 3.446996e-1 log10 P = -6.0000 acceptance 0.992 (primes 2/3/5/7: 0.44/0.42/0.36/0.40)
+level    7 threshold 2.568026e-1 log10 P = -7.0000 acceptance 0.991 (primes 2/3/5/7: 0.44/0.44/0.37/0.44)
+level    8 threshold 1.941311e-1 log10 P = -8.0000 acceptance 0.989 (primes 2/3/5/7: 0.43/0.46/0.38/0.46)
+level    9 threshold 1.426847e-1 log10 P = -9.0000 acceptance 0.988 (primes 2/3/5/7: 0.46/0.49/0.40/0.48)
+level   10 threshold 9.962703e-2 log10 P = -10.0000 acceptance 0.987 (primes 2/3/5/7: 0.50/0.53/0.44/0.52)
+level   11 threshold 6.480737e-2 log10 P = -11.0000 acceptance 0.985 (primes 2/3/5/7: 0.52/0.41/0.47/0.39)
+level   12 threshold 3.759347e-2 log10 P = -12.0000 acceptance 0.983 (primes 2/3/5/7: 0.39/0.46/0.54/0.44)
+level   13 threshold 1.673674e-2 log10 P = -13.0000 acceptance 0.980 (primes 2/3/5/7: 0.44/0.52/0.39/0.50)
+level   14 threshold 5.890878e-3 log10 P = -14.0000 acceptance 0.969 (primes 2/3/5/7: 0.45/0.35/0.41/0.53)
+FINAL sigma = 1.9 N = 10000 level = 14 : log10 P(|F| < 0.002) = -14.9374 (samples below: 231), E[|F'|^2 | |F| < r] = 65.32190, log10 rho = -8.2216

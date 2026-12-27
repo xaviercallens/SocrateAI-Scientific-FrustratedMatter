@@ -1,0 +1,110 @@
+================================================================
+CASE zns (control) (kind=zns, N_prod=100000, N_taper=500000, terms=119794): first 8 shells: (3, -4) (8, 12) (11, -12) (16, 6) (19, -12) (24, 24) (27, -16) (32, 12)
+  ARGUMENT PRINCIPLE on [1.55, 2.20] x [200.0, 360.0]: total_winding = 11  min_|Z|_on_bdy = 1.9473e-2  max_step_darg = 0.1493 rad
+  Nonzero strips: [205,210]:1 [210,215]:1 [230,235]:1 [240,245]:1 [245,250]:1 [260,265]:1 [285,290]:1 [305,310]:1 [325,330]:1 [345,350]:1 [355,360]:1
+  COLLAR [1.535, 1.550] x [200.0, 360.0]: winding = 0 (min_|Z|_on_collar_bdy = 1.4364e-2)
+  FINE GRID (0.01 x 0.01) zeros inside [1.55, 2.20] x [200.0, 360.0]: count = 11 (AP count = 11)
+    zero #01: 1.7890100446 + 205.5025048983i  |Z_taper|=4.86e-15  sq_wind=1  sq_min|Z|=8.034e-4
+    zero #02: 1.6605687314 + 210.8852499042i  |Z_taper|=6.76e-15  sq_wind=1  sq_min|Z|=1.136e-3
+    zero #03: 1.7283534636 + 230.0253109836i  |Z_taper|=2.03e-14  sq_wind=1  sq_min|Z|=8.202e-4
+    zero #04: 1.5748459661 + 243.8986074018i  |Z_taper|=7.74e-15  sq_wind=1  sq_min|Z|=7.478e-4
+    zero #05: 1.5758779712 + 249.5655417327i  |Z_taper|=4.94e-14  sq_wind=1  sq_min|Z|=9.323e-4
+    zero #06: 1.7100309904 + 262.7320132420i  |Z_taper|=1.89e-14  sq_wind=1  sq_min|Z|=9.441e-4
+    zero #07: 1.6709094262 + 287.8024621302i  |Z_taper|=3.85e-14  sq_wind=1  sq_min|Z|=7.590e-4
+    zero #08: 1.7373442348 + 307.6833972923i  |Z_taper|=1.50e-14  sq_wind=1  sq_min|Z|=6.235e-4
+    zero #09: 1.8255504239 + 326.4674867734i  |Z_taper|=1.84e-14  sq_wind=1  sq_min|Z|=7.836e-4
+    zero #10: 1.6635986277 + 345.5132357239i  |Z_taper|=1.26e-15  sq_wind=1  sq_min|Z|=9.684e-4
+    zero #11: 1.6231031956 + 359.3587915106i  |Z_taper|=5.69e-15  sq_wind=1  sq_min|Z|=8.915e-4
+  TRUNCATION AT sigma=1.55 (t in [200,360], step 0.05):
+    N=100000 : max |Z - Z_N|  = 8.0278e-6 (at t=200.00), RMS = 5.2711e-6  [main.rs heuristic |s|*N^-1.05 at t=360: 2.0244e-3]
+    4N=400000: max |Z - Z_4N| = 4.6109e-6 (at t=200.00), RMS = 4.5678e-6  [4N filter threshold: 1.0000e-03]
+  [elapsed: 97.99s]
+================================================================
+CASE cscl (control) (kind=cscl, N_prod=100000, N_taper=500000, terms=166669): first 8 shells: (3, -8) (4, 6) (8, 12) (11, -24) (12, 8) (16, 6) (19, -24) (20, 24)
+  ARGUMENT PRINCIPLE on [1.55, 2.31] x [200.0, 500.0]: total_winding = 9  min_|Z|_on_bdy = 5.1295e-3  max_step_darg = 0.1497 rad
+  Nonzero strips: [260,265]:1 [285,290]:1 [305,310]:1 [325,330]:1 [370,375]:1 [390,395]:1 [415,420]:1 [460,465]:1 [480,485]:1
+  COLLAR [1.535, 1.550] x [200.0, 500.0]: winding = 2 (min_|Z|_on_collar_bdy = 4.1314e-3)
+  FINE GRID (0.01 x 0.01) zeros inside [1.55, 2.31] x [200.0, 500.0]: count = 9 (AP count = 9)
+    zero #01: 1.8023103676 + 262.6758173778i  |Z_taper|=2.53e-14  sq_wind=1  sq_min|Z|=1.092e-3
+    zero #02: 1.6841815172 + 287.5157990225i  |Z_taper|=2.58e-14  sq_wind=1  sq_min|Z|=1.620e-3
+    zero #03: 1.8709018290 + 307.4879115953i  |Z_taper|=3.13e-14  sq_wind=1  sq_min|Z|=8.860e-4
+    zero #04: 1.8744781229 + 326.5864939142i  |Z_taper|=1.60e-14  sq_wind=1  sq_min|Z|=9.868e-4
+    zero #05: 1.6879566928 + 371.4285838745i  |Z_taper|=3.18e-14  sq_wind=1  sq_min|Z|=1.566e-3
+    zero #06: 1.7677250095 + 390.3278472904i  |Z_taper|=1.24e-14  sq_wind=1  sq_min|Z|=1.385e-3
+    zero #07: 1.7709135225 + 416.8161690241i  |Z_taper|=4.95e-14  sq_wind=1  sq_min|Z|=1.463e-3
+    zero #08: 1.8224742161 + 461.2143193533i  |Z_taper|=2.48e-14  sq_wind=1  sq_min|Z|=1.301e-3
+    zero #09: 1.9254705527 + 480.5750773449i  |Z_taper|=1.41e-14  sq_wind=1  sq_min|Z|=8.934e-4
+  Zeros in outer collar (outside window by <= 0.015 in sigma or <= 0.2 in t):
+    collar zero: 1.5476032402 + 243.6068805093i  |Z_taper|=2.09e-14  sq_wind=1
+    collar zero: 1.5452520588 + 456.9006002677i  |Z_taper|=1.04e-15  sq_wind=1
+  TRUNCATION AT sigma=1.55 (t in [200,500], step 0.05):
+    N=100000 : max |Z - Z_N|  = 2.1686e-4 (at t=500.00), RMS = 4.7529e-5  [main.rs heuristic |s|*N^-1.05 at t=500: 2.8117e-3]
+    4N=400000: max |Z - Z_4N| = 4.3610e-6 (at t=496.60), RMS = 2.6883e-6  [4N filter threshold: 1.0000e-03]
+  [elapsed: 261.82s]
+================================================================
+CASE cuprite_O (kind=cuprite, N_prod=100000, N_taper=500000, terms=104169): first 8 shells: (3, -4) (11, -12) (12, 16) (16, 12) (19, -12) (27, -16) (32, 24) (35, -24)
+  ARGUMENT PRINCIPLE on [1.55, 2.10] x [10.0, 300.0]: total_winding = 9  min_|Z|_on_bdy = 5.4201e-3  max_step_darg = 0.1500 rad
+  Nonzero strips: [25,30]:1 [45,50]:1 [55,60]:1 [90,95]:1 [105,110]:1 [170,175]:1 [195,200]:1 [250,255]:1 [260,265]:1
+  COLLAR [1.535, 1.550] x [10.0, 300.0]: winding = 2 (min_|Z|_on_collar_bdy = 1.7182e-3)
+  FINE GRID (0.01 x 0.01) zeros inside [1.55, 2.10] x [10.0, 300.0]: count = 9 (AP count = 9)
+    zero #01: 1.6018947506 + 26.7159240958i  |Z_taper|=7.95e-16  sq_wind=1  sq_min|Z|=1.127e-3
+    zero #02: 1.6253801740 + 45.3795007128i  |Z_taper|=2.65e-15  sq_wind=1  sq_min|Z|=1.003e-3
+    zero #03: 1.5691408278 + 55.7420994039i  |Z_taper|=4.08e-15  sq_wind=1  sq_min|Z|=1.577e-3
+    zero #04: 1.6231529005 + 90.2371629884i  |Z_taper|=9.05e-15  sq_wind=1  sq_min|Z|=1.042e-3
+    zero #05: 1.6734902923 + 108.8295015328i  |Z_taper|=4.87e-15  sq_wind=1  sq_min|Z|=1.122e-3
+    zero #06: 1.6974197101 + 172.2440347105i  |Z_taper|=2.74e-15  sq_wind=1  sq_min|Z|=1.028e-3
+    zero #07: 1.5962039984 + 199.3013433027i  |Z_taper|=2.24e-14  sq_wind=1  sq_min|Z|=1.428e-3
+    zero #08: 1.5835847527 + 254.2968432776i  |Z_taper|=4.35e-15  sq_wind=1  sq_min|Z|=1.409e-3
+    zero #09: 1.5884174313 + 262.7963229626i  |Z_taper|=5.61e-14  sq_wind=1  sq_min|Z|=1.212e-3
+  Zeros in outer collar (outside window by <= 0.015 in sigma or <= 0.2 in t):
+    collar zero: 1.5362166987 + 180.8137910153i  |Z_taper|=2.93e-14  sq_wind=1
+    collar zero: 1.5461731058 + 190.8854258606i  |Z_taper|=1.31e-14  sq_wind=1
+  TRUNCATION AT sigma=1.55 (t in [10,300], step 0.05):
+    N=100000 : max |Z - Z_N|  = 3.3783e-5 (at t=300.00), RMS = 1.1736e-5  [main.rs heuristic |s|*N^-1.05 at t=300: 1.6870e-3]
+    4N=400000: max |Z - Z_4N| = 5.3274e-7 (at t=297.90), RMS = 2.2590e-7  [4N filter threshold: 1.0000e-03]
+  [elapsed: 130.13s]
+================================================================
+CASE perov_A (kind=perova, N_prod=100000, N_taper=480000, terms=280003): first 8 shells: (2, -24) (3, 32) (4, 12) (6, -48) (8, 24) (10, -48) (11, 96) (12, 16)
+  ARGUMENT PRINCIPLE on [1.55, 2.25] x [10.0, 300.0]: total_winding = 16  min_|Z|_on_bdy = 5.7240e-2  max_step_darg = 0.1484 rad
+  Nonzero strips: [10,15]:1 [30,35]:1 [45,50]:1 [75,80]:1 [90,95]:2 [120,125]:1 [135,140]:1 [165,170]:1 [170,175]:1 [200,205]:1 [215,220]:1 [230,235]:1 [245,250]:1 [265,270]:1 [290,295]:1
+  COLLAR [1.535, 1.550] x [10.0, 300.0]: winding = 1 (min_|Z|_on_collar_bdy = 5.7240e-2)
+  FINE GRID (0.01 x 0.01) zeros inside [1.55, 2.25] x [10.0, 300.0]: count = 16 (AP count = 16)
+    zero #01: 1.8256683079 + 14.6469925436i  |Z_taper|=5.31e-16  sq_wind=1  sq_min|Z|=6.138e-3
+    zero #02: 1.6872810658 + 30.6202463417i  |Z_taper|=1.07e-14  sq_wind=1  sq_min|Z|=8.005e-3
+    zero #03: 1.7139626145 + 47.7459098973i  |Z_taper|=2.40e-14  sq_wind=1  sq_min|Z|=8.885e-3
+    zero #04: 1.8122251951 + 77.2947166783i  |Z_taper|=5.22e-14  sq_wind=1  sq_min|Z|=6.635e-3
+    zero #05: 1.6722736439 + 92.2892296810i  |Z_taper|=3.34e-14  sq_wind=1  sq_min|Z|=7.199e-3
+    zero #06: 1.6631175635 + 94.5412421830i  |Z_taper|=3.61e-14  sq_wind=1  sq_min|Z|=1.197e-2
+    zero #07: 1.6498922090 + 123.0712505644i  |Z_taper|=1.25e-13  sq_wind=1  sq_min|Z|=9.986e-3
+    zero #08: 1.8974553140 + 139.8400650520i  |Z_taper|=6.37e-14  sq_wind=1  sq_min|Z|=6.670e-3
+    zero #09: 1.8708727988 + 169.7225091544i  |Z_taper|=8.07e-14  sq_wind=1  sq_min|Z|=6.099e-3
+    zero #10: 1.5982855263 + 172.7146670070i  |Z_taper|=4.36e-14  sq_wind=1  sq_min|Z|=1.023e-2
+    zero #11: 1.6187630768 + 202.1545776386i  |Z_taper|=5.21e-14  sq_wind=1  sq_min|Z|=6.637e-3
+    zero #12: 1.8144833257 + 217.3292824512i  |Z_taper|=1.60e-13  sq_wind=1  sq_min|Z|=7.173e-3
+    zero #13: 1.9283663424 + 231.9706312699i  |Z_taper|=4.62e-14  sq_wind=1  sq_min|Z|=6.052e-3
+    zero #14: 1.6682716283 + 248.0932775979i  |Z_taper|=5.54e-14  sq_wind=1  sq_min|Z|=8.373e-3
+    zero #15: 1.6836851854 + 265.2863527351i  |Z_taper|=3.05e-13  sq_wind=1  sq_min|Z|=1.353e-2
+    zero #16: 1.9841038815 + 294.8011952902i  |Z_taper|=3.14e-13  sq_wind=1  sq_min|Z|=6.221e-3
+  Zeros in outer collar (outside window by <= 0.015 in sigma or <= 0.2 in t):
+    collar zero: 1.5440598281 + 263.2188985167i  |Z_taper|=2.84e-14  sq_wind=1
+  TRUNCATION AT sigma=1.55 (t in [10,300], step 0.05):
+    N=100000 : max |Z - Z_N|  = 7.9310e-5 (at t=10.00), RMS = 7.6737e-5  [main.rs heuristic |s|*N^-1.05 at t=300: 1.6870e-3]
+    4N=400000: max |Z - Z_4N| = 2.9145e-6 (at t=300.00), RMS = 1.6846e-6  [4N filter threshold: 1.0000e-03]
+  [elapsed: 344.67s]
+================================================================
+CASE perov_B (kind=perovb, N_prod=100000, N_taper=480000, terms=280003): first 8 shells: (1, -12) (3, 16) (4, 24) (5, -48) (8, 48) (9, -60) (11, 48) (12, 32)
+  ARGUMENT PRINCIPLE on [1.55, 1.97] x [10.0, 300.0]: total_winding = 2  min_|Z|_on_bdy = 7.8148e-1  max_step_darg = 0.1480 rad
+  Nonzero strips: [150,155]:1 [215,220]:1
+  COLLAR [1.535, 1.550] x [10.0, 300.0]: winding = 0 (min_|Z|_on_collar_bdy = 4.5616e-1)
+  FINE GRID (0.01 x 0.01) zeros inside [1.55, 1.97] x [10.0, 300.0]: count = 2 (AP count = 2)
+    zero #01: 1.5976159735 + 154.1555528817i  |Z_taper|=1.48e-13  sq_wind=1  sq_min|Z|=2.166e-2
+    zero #02: 1.5974515542 + 217.3936208453i  |Z_taper|=2.09e-13  sq_wind=1  sq_min|Z|=2.722e-2
+  TRUNCATION AT sigma=1.55 (t in [10,300], step 0.05):
+    N=100000 : max |Z - Z_N|  = 1.2886e-4 (at t=300.00), RMS = 1.2401e-4  [main.rs heuristic |s|*N^-1.05 at t=300: 1.6870e-3]
+    4N=400000: max |Z - Z_4N| = 3.0690e-6 (at t=300.00), RMS = 2.9238e-6  [4N filter threshold: 1.0000e-03]
+  [elapsed: 351.55s]
+================================================================
+CASE perov_O (kind=perovo, N_prod=100000, N_taper=480000, terms=340003): first 8 shells: (1, 8) (2, -8) (4, -12) (5, 32) (6, -16) (8, -24) (9, 40) (10, -16)
+  ARGUMENT PRINCIPLE on [1.55, 1.96] x [10.0, 300.0]: total_winding = 3  min_|Z|_on_bdy = 7.2783e-2  max_step_darg = 0.1497 rad
+  Nonzero strips: [45,50]:1 [150,155]:1 [290,295]:1
+  COLLAR [1.535, 1.550] x [10.0, 300.0]: winding = 1 (min_|Z|_on_collar_bdy = 4.5910e-2)

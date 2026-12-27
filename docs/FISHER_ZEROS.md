@@ -18,3 +18,8 @@ A charged-lattice sum Z(s) = sum_n a(n) n^(-s) = sum_n a(n) exp(-s log n) has th
 - P-F1: Fisher-zero map of the two-level toy vs the NaCl shells 1,2 truncation: how many true zeros lie within 0.1 of the toy lines.
 - P-F2: free-energy singularity: define F(beta) = -log|Z(beta)| along the real axis; locate the nearest zero in the complex plane and its crossing angle.
 - P-F3: density from the torus integral (mean motion), then the hold-out.
+
+## Addendum 2026-12-25: literature sorting
+Each sentence of the dictionary above has a verdict (kept, reworded, removed) in `docs/LITERATURE_2026-12-23.md`, section 4.
+The text above is left as written on 2026-12-19; read it with that table. Drafts for P-F1 to P-F3, not frozen, are in
+`prereg/DRAFT_P-F*.md` and wait for the owner.

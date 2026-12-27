@@ -1,0 +1,86 @@
+
+--- Running producer controls.py against Mutant 1 (drop_dual) ---
+FAIL  Madelung nacl: -c Z(1/2) = [2.06986463400233444 +/- 4.85e-18]  reference 1.7475645946331822  gap <= [0.322 +/- 3.01e-4]
+FAIL  Madelung cscl: -c Z(1/2) = [3.46421198955224617 +/- 1.48e-18]  reference 1.76267477307099  gap <= [1.70 +/- 1.54e-3]
+FAIL  Madelung zns: -c Z(1/2) = [3.46415819273864361 +/- 3.55e-18]  reference 1.63805505338879  gap <= [1.83 +/- 3.90e-3]
+FAIL  definition nacl: theta formula at 2.4: -6.728267365   direct sum |x|^2 <= 4000: -4.284253806   gap 2.44e+00 (direct tail ~ 4e-3)
+FAIL  definition cscl: theta formula at 2.4: -5.234173718   direct sum |x|^2 <= 4000: -0.324614928   gap 4.91e+00 (direct tail ~ 4e-3)
+FAIL  definition zns: theta formula at 2.4: -5.233700401   direct sum |x|^2 <= 4000: -0.239202560   gap 4.99e+00 (direct tail ~ 4e-3)
+PASS  flip c_2: Z = -6.728267365, with c_2 flipped in the first sum only: -6.838991001
+PASS  mutant drop_pole: -Z(1/2) without the pole term = [0.0698646340023 +/- 3.45e-14] (must differ from 1.7475...)
+PASS  planted zero: 36 boxes certified negative, 36 certified positive, 4 undecided at width 1e-6, all inside [1.2999988, 1.3000012]
+PASS  planted, away from the zero: 10 boxes certified, 0 undecided
+CONTROLS UNEXPECTED
+controls.py exit_code for Mutant 1 (drop_dual) = 1 (CAUGHT)
+--- Running 3 sign certifications against Mutant 1 (drop_dual) ---
+  nacl [0.55, 2.24]: done=170, bad=0, max_ub=[-2.1555871538147865150807134430760 +/- 3.94e-32], exit=0 (SURVIVED)
+  cscl [0.55, 2.310]: done=177, bad=0, max_ub=[-2.0735560299051566562002995763535 +/- 1.16e-32], exit=0 (SURVIVED)
+  zns  [0.55, 2.200]: done=166, bad=0, max_ub=[-2.0735340640391210360564710767252 +/- 4.11e-32], exit=0 (SURVIVED)
+
+--- Running producer controls.py against Mutant 2 (zero_shells_ge8) ---
+PASS  Madelung nacl: -c Z(1/2) = [1.74756459463834785 +/- 2.16e-18]  reference 1.7475645946331822  gap <= [5.17e-12 +/- 4.35e-15]
+PASS  Madelung cscl: -c Z(1/2) = [1.76267477308085558 +/- 2.45e-18]  reference 1.76267477307099  gap <= [9.87e-12 +/- 4.42e-15]
+PASS  Madelung zns: -c Z(1/2) = [1.63805505339865717 +/- 4.96e-18]  reference 1.63805505338879  gap <= [9.87e-12 +/- 2.83e-15]
+PASS  definition nacl: theta formula at 2.4: -4.284253696   direct sum |x|^2 <= 4000: -4.284253806   gap 1.10e-07 (direct tail ~ 4e-3)
+PASS  definition cscl: theta formula at 2.4: -0.324614708   direct sum |x|^2 <= 4000: -0.324614928   gap 2.20e-07 (direct tail ~ 4e-3)
+PASS  definition zns: theta formula at 2.4: -0.239202904   direct sum |x|^2 <= 4000: -0.239202560   gap 3.44e-07 (direct tail ~ 4e-3)
+PASS  flip c_2: Z = -4.284253696, with c_2 flipped in the first sum only: -4.394977332
+PASS  mutant drop_pole: -Z(1/2) without the pole term = [-0.252435405362 +/- 3.48e-13] (must differ from 1.7475...)
+PASS  planted zero: 49 boxes certified negative, 49 certified positive, 6 undecided at width 1e-6, all inside [1.2999983, 1.3000017]
+PASS  planted, away from the zero: 11 boxes certified, 0 undecided
+CONTROLS AS EXPECTED
+controls.py exit_code for Mutant 2 (zero_shells_ge8) = 0 (SURVIVED)
+--- Running 3 sign certifications against Mutant 2 (zero_shells_ge8) ---
+  nacl [0.55, 2.24]: done=170, bad=0, max_ub=[-1.7871422510683375675768979845747 +/- 2.50e-32], exit=0 (SURVIVED)
+  cscl [0.55, 2.310]: done=177, bad=0, max_ub=[-0.32823264196427617322093428716085 +/- 2.54e-33], exit=0 (SURVIVED)
+  zns  [0.55, 2.200]: done=166, bad=0, max_ub=[-0.26595331969168691739838247965989 +/- 3.70e-33], exit=0 (SURVIVED)
+
+--- Running producer controls.py against Mutant 3 (unsound_point_hull) ---
+PASS  Madelung nacl: -c Z(1/2) = [1.74756459463318219 +/- 6.37e-19]  reference 1.7475645946331822  gap <= [9.36e-18 +/- 3.79e-21]
+PASS  Madelung cscl: -c Z(1/2) = [1.76267477307098840 +/- 2.07e-18]  reference 1.76267477307099  gap <= [1.60e-15 +/- 2.07e-18]
+PASS  Madelung zns: -c Z(1/2) = [1.63805505338878942 +/- 3.76e-18]  reference 1.63805505338879  gap <= [5.76e-16 +/- 2.50e-19]
+PASS  definition nacl: theta formula at 2.4: -4.284253696   direct sum |x|^2 <= 4000: -4.284253806   gap 1.10e-07 (direct tail ~ 4e-3)
+PASS  definition cscl: theta formula at 2.4: -0.324614708   direct sum |x|^2 <= 4000: -0.324614928   gap 2.20e-07 (direct tail ~ 4e-3)
+PASS  definition zns: theta formula at 2.4: -0.239202904   direct sum |x|^2 <= 4000: -0.239202560   gap 3.44e-07 (direct tail ~ 4e-3)
+PASS  flip c_2: Z = -4.284253696, with c_2 flipped in the first sum only: -4.394977332
+PASS  mutant drop_pole: -Z(1/2) without the pole term = [-0.252435405367 +/- 1.83e-13] (must differ from 1.7475...)
+PASS  planted zero: 37 boxes certified negative, 41 certified positive, 5 undecided at width 1e-6, all inside [1.2999983, 1.3000012]
+PASS  planted, away from the zero: 11 boxes certified, 0 undecided
+CONTROLS AS EXPECTED
+controls.py exit_code for Mutant 3 (unsound_point_hull) = 0 (SURVIVED)
+--- Running 3 sign certifications against Mutant 3 (unsound_point_hull) ---
+  nacl [0.55, 2.24]: done=170, bad=0, max_ub=[-1.7883159844686341764889273055535 +/- 2.91e-32], exit=0 (SURVIVED)
+  cscl [0.55, 2.310]: done=177, bad=0, max_ub=[-0.34582383229170028335889827528732 +/- 2.08e-33], exit=0 (SURVIVED)
+  zns  [0.55, 2.200]: done=166, bad=0, max_ub=[-0.28474347168519488863238246895930 +/- 1.27e-33], exit=0 (SURVIVED)
+
+=== QUANTITATIVE COMPUTATIONAL EXPLANATIONS OF SURVIVORS ===
+
+[Explanation M1: mutant1_drop_dual]
+  nacl sigma=0.55 : Z_true=  -1.825195352, Z_m1=  -2.193623687, dropped_dual_term=  0.3684283349
+  nacl sigma=1.0  : Z_true=  -2.519356152, Z_m1=  -3.389882172, dropped_dual_term=  0.8705260197
+  nacl sigma=1.5  : Z_true=  -3.238624766, Z_m1=  -4.756857653, dropped_dual_term=   1.518232887
+  nacl sigma=2.24 : Z_true=  -4.124279497, Z_m1=  -6.450293366, dropped_dual_term=   2.326013870
+  cscl sigma=0.55 : Z_true=  -1.007041524, Z_m1=  -2.111593328, dropped_dual_term=   1.104551804
+  cscl sigma=1.0  : Z_true= -0.8558742064, Z_m1=  -3.141802621, dropped_dual_term=   2.285928415
+  cscl sigma=1.5  : Z_true= -0.6429408574, Z_m1=  -4.189231516, dropped_dual_term=   3.546290658
+  cscl sigma=2.310: Z_true= -0.3499803790, Z_m1=  -5.191580679, dropped_dual_term=   4.841600300
+  zns  sigma=0.55 : Z_true= -0.9292626319, Z_m1=  -2.111557087, dropped_dual_term=   1.182294455
+  zns  sigma=1.0  : Z_true= -0.7428566222, Z_m1=  -3.141700253, dropped_dual_term=   2.398843631
+  zns  sigma=1.5  : Z_true= -0.5238844766, Z_m1=  -4.189016292, dropped_dual_term=   3.665131815
+  zns  sigma=2.200: Z_true= -0.2881987008, Z_m1=  -5.119649864, dropped_dual_term=   4.831451163
+
+[Explanation M2: mutant2_zero_shells_ge8]
+  nacl at s=1/2: |-c*Z_true - (-c*Z_m2)| = 5.1656615e-12 (<< 1e-9 control threshold!), ball_radii_sum = 1.2797e-29, error/radius = 4.03654e+17, balls_overlap=False
+  nacl at s=2.4: |Z_true(2.4) - Z_m2(2.4)| = 6.9920043e-11 (<< 5e-3 definition control threshold!)
+  cscl at s=1/2: |-c*Z_true - (-c*Z_m2)| = 9.8671845e-12 (<< 1e-9 control threshold!), ball_radii_sum = 2.6062e-30, error/radius = 3.78609e+18, balls_overlap=False
+  cscl at s=2.4: |Z_true(2.4) - Z_m2(2.4)| = 7.7047491e-11 (<< 5e-3 definition control threshold!)
+  zns  at s=1/2: |-c*Z_true - (-c*Z_m2)| = 9.8677512e-12 (<< 1e-9 control threshold!), ball_radii_sum = 3.0071e-30, error/radius = 3.28150e+18, balls_overlap=False
+  zns  at s=2.4: |Z_true(2.4) - Z_m2(2.4)| = 7.7051829e-11 (<< 5e-3 definition control threshold!)
+
+[Explanation M3: mutant3_unsound_point_hull]
+  Box [1.30, 1.31]:
+    Z_true([1.30, 1.31]) = [-3.00427156390, -2.93142252911] (width=0.0728490)
+    Z_m3  ([1.30, 1.31]) = [-3.00308174046, -2.93488092907] (width=0.0682008)
+    True Z(1.30)         = -2.96064762363 (in Z_m3? True)
+    True Z(1.31)         = -2.97488562546 (in Z_m3? True)
+  Near planted zero s=1.3 on box of width 1e-6: Z_m3_planted = [+/- 3.59e-6] (still straddles 0 because pi^s/Gamma(s) is evaluated on the ball s!)

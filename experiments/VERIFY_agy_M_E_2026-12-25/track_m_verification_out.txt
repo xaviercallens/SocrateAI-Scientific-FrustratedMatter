@@ -1,0 +1,64 @@
+=== TRACK M INDEPENDENT VERIFICATION ===
+n <= 2000: exact zeros = 109, nonzero = 1891
+smallest nonzero |b_m| for m <= 2000: |b_1| = 1/6 = 1.666667e-01
+exact zeros with nonzero float in producer's nacl1e7_b2000.txt: [(1887, -1.4802973661668755e-15)]
+Decomposition of sum_{d|1887, d>=2} c_d * b_{1887/d}:
+  d=   3 (1887/d= 629): c_d=   -8, b_{1887/d}=         4/3, term=       -32/3
+  d=  17 (1887/d= 111): c_d=  -48, b_{1887/d}=       -16/9, term=       256/3
+  d=  37 (1887/d=  51): c_d=  -24, b_{1887/d}=       -20/9, term=       160/3
+  d=  51 (1887/d=  37): c_d=  -48, b_{1887/d}=         2/3, term=         -32
+  d= 111 (1887/d=  17): c_d=    0, b_{1887/d}=         4/3, term=           0
+  d= 629 (1887/d=   3): c_d= -432, b_{1887/d}=         2/9, term=         -96
+  d=1887 (1887/d=   1): c_d=    0, b_{1887/d}=        -1/6, term=           0
+  sum of terms = 0 -> b_1887 = 0
+worst relative error on nonzero b_n (n <= 2000): 7.731189e-15 at n = 936
+
+Metadata from exact_1e7.txt: {'N': '10000000', 'max_omega': '23', 'common_denom': '564859072962', 'total_lattice_points': '132461190717', 'exact_zeros_le_2000': '109', 'nonzero_le_2000': '1891', 'exact_zeros_le_N': '358367', 'nonzero_le_N': '9641633', 'max_abs_b_exact_num': '6013578357058707560448', 'denom': '564859072962', 'at_n': '9175040', 'approx': '1.064615697067e10'}
+Producer header: N=10000000 flip2=false lattice points with |x|^2<=N: 132461190717
+Producer max line: max |b_n| = 1.064616e10 at n = 9175040
+
+Decade comparison of A(N) and p(N) (exact rational in 256-bit Arb vs producer f64):
+  N=       1: prod A=1.666666666667e-1  exact A=0.1666666666666667 (rel_gap=2.000e-13) | prod p=-  exact p=-
+  N=      10: prod A=7.314814814815e0  exact A=7.314814814814815 (rel_gap=2.532e-14) | prod p=-  exact p=-
+  N=     100: prod A=5.431954732510e2  exact A=543.1954732510288 (rel_gap=5.303e-14) | prod p=1.870753  exact p=1.87075280627
+  N=    1000: prod A=4.719363328761e4  exact A=47193.63328760860 (rel_gap=2.974e-14) | prod p=1.938927  exact p=1.93892727151
+  N=   10000: prod A=4.336882552939e6  exact A=4336882.552939084 (rel_gap=1.948e-14) | prod p=1.963294  exact p=1.96329424760
+  N=  100000: prod A=3.869537282242e8  exact A=386953728.2242177 (rel_gap=4.585e-14) | prod p=1.950481  exact p=1.95048137417
+  N= 1000000: prod A=3.435862578323e10  exact A=34358625783.23072 (rel_gap=2.099e-14) | prod p=1.948377  exact p=1.94837674999
+  N=10000000: prod A=3.050950965337e12  exact A=3050950965337.466 (rel_gap=1.529e-13) | prod p=1.948399  exact p=1.94839944240
+Across all 55 grid points up to 1e7:
+  max relative discrepancy in A(N) (vs printed 13-sig-digit float): 4.270e-13 at N=562341
+  max absolute discrepancy in p(N) (vs printed 6-decimal float):   4.709e-07 at N=75
+
+Exact max |b_n| for n <= 1e7: at n = 9175040, exact fraction numerator_digits=11, denom=3
+  exact decimal = 10646156970.6666667 (producer printed: max |b_n| = 1.064616e10 at n = 9175040)
+
+Independent Z_NaCl(s) evaluation (Bessel-K 50-digit vs Ewald lambda=0.73 vs Ewald lambda=1.37):
+  s=0.5  : Bessel=-1.747564594633182190765 | Ewald(0.73)=-1.747564594633182190636 | |Bessel-Ewald|=1.29e-19 | |Ew(0.73)-Ew(1.37)|<=1.36e-72
+  s=1.5  : Bessel=-3.238624766051777097337 | Ewald(0.73)=-3.238624766051777097847 | |Bessel-Ewald|=5.09e-19 | |Ew(0.73)-Ew(1.37)|<=1.22e-58
+  s=1.6  : Bessel=-3.371909383770362323962 | Ewald(0.73)=-3.371909383770362324648 | |Bessel-Ewald|=6.86e-19 | |Ew(0.73)-Ew(1.37)|<=1.49e-69
+  s=1.752: Bessel=-3.566669337179603750873 | Ewald(0.73)=-3.566669337179603751931 | |Bessel-Ewald|=1.06e-18 | |Ew(0.73)-Ew(1.37)|<=1.41e-69
+  s=2.0  : Bessel=-3.863163807196585484339 | Ewald(0.73)=-3.863163807196585486423 | |Bessel-Ewald|=2.08e-18 | |Ew(0.73)-Ew(1.37)|<=1.31e-69
+  s=2.24 : Bessel=-4.124279496557938957507 | Ewald(0.73)=-4.124279496557938961421 | |Bessel-Ewald|=3.91e-18 | |Ew(0.73)-Ew(1.37)|<=1.41e-68
+  s=2.5  : Bessel=-4.37860114993344109538 | Ewald(0.73)=-4.378601149933441102934 | |Bessel-Ewald|=7.55e-18 | |Ew(0.73)-Ew(1.37)|<=2.77e-58
+  s=3.0  : Bessel=-4.788443713891422002555 | Ewald(0.73)=-4.788443713891422027441 | |Bessel-Ewald|=2.49e-17 | |Ew(0.73)-Ew(1.37)|<=7.68e-68
+
+--- M2 Check (s = 2.5) ---
+  N= 1000000: our B_partial(DD) = -0.228382576278597933, prod B_partial = -2.283825762786e-01, diff = 2.067e-15
+             |Z(2.5)*B(N) - 1|: our = 3.788881769e-6, prod_float = 3.788882e-06
+  N=10000000: our B_partial(DD) = -0.228383558212293690, prod B_partial = -2.283835582123e-01, diff = 6.310e-15
+             |Z(2.5)*B(N) - 1|: our = 5.106142401e-7, prod_float = 5.106143e-07
+
+--- M3 Check (s = 1.6) ---
+  N=  100000: our B_partial(DD) = -0.477792329038223621, prod B_partial = -4.777923290382e-01, diff = 2.362e-14
+             Z(1.6)*B(N): our = 1.61107243778, prod_float = 1.611072438
+  N= 1000000: our B_partial(DD) = -0.0638334502388790266, prod B_partial = -6.383345023888e-02, diff = 9.734e-16
+             Z(1.6)*B(N): our = 0.215240609859, prod_float = 0.215240610
+  N=10000000: our B_partial(DD) = -0.558506101282489587, prod B_partial = -5.585061012825e-01, diff = 1.041e-14
+             Z(1.6)*B(N): our = 1.88323196381, prod_float = 1.883231964
+  Pairwise differences: |P(1e5)-P(1e6)| = 1.3958318, |P(1e6)-P(1e7)| = 1.6679914, |P(1e5)-P(1e7)| = 0.27215953 (all > 0.1? True)
+
+--- M4 Audit ---
+In doubled integer coordinates (n = |x|^2 in Z): CsCl has a(1)=a(2)=0, a(3)=-8; ZnS has a(1)=a(2)=0, a(3)=-4.
+Since c_1 = 0, the preregistered recursion b_1 = 1/c_1 divides by zero.
+Note: if rescaled so nearest-neighbor squared distance is n' = |x|^2 / 3 = 1, CsCl has shells at n' = 1, 4/3, 8/3, 3, 11/3, 4... and ZnS at n' = 1, 8/3, 11/3, 4... which are NON-INTEGER rationals m/3, hence a general Dirichlet series sum a_k lambda_k^(-s) whose inverse involves denominators 3^j (monoid generated by {m/3}), NOT an ordinary Dirichlet series sum_{n<=1e7} b_n n^(-s)!

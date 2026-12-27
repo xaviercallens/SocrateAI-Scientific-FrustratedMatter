@@ -1,0 +1,24 @@
+C3 NaCl shells: PASS 
+C3 CsCl shells: PASS 
+C2 published bounds: PASS D(0.2)=0.00752876 D(0.5)=0.0073923 D(1)=0.00692836 D(2)=0.00538609 | e^xD(2)=0.03980 e^xD(8)=0.37461 e^xD(20)=0.88331 e^xD(40)=0.99466
+C1 single-pair identity: PASS rel 4.44e-16
+
+p | D_p direct (R=400) | D_p integral | error bar of the [0,0.2] piece | relative difference
+6 | 0.1880503998 | 0.1880503998 | 2.0e-08 | 1.09e-10
+9 | 0.3685505185 | 0.3685505185 | 4.8e-13 | 3.01e-16
+12 | 0.5417284589 | 0.5417284589 | 3.9e-18 | 3.69e-15
+Y1: HELD
+C4 mutant Gamma(p): Y1 fails: PASS 
+
+p | D_p integral | D_p direct (absolutely convergent for p > 3; tail not bounded here)
+3.5 | 0.06849336 +- 4.1e-05 | 0.06849503
+4 | 0.08835118 +- 1.0e-05 | 0.08835127
+5 | 0.13465404 +- 5.1e-07 | 0.13465404
+6 | 0.18805040 +- 2.0e-08 | 0.18805040
+9 | 0.36855052 +- 4.8e-13 | 0.36855052
+12 | 0.54172846 +- 3.9e-18 | 0.54172846
+24 | 0.90638378 +- 2.5e-41 | 0.90638378
+Y2: HELD
+C5 large p: PASS D_60=0.999464
+estimates: D_6 in [0.15,0.25]: True ; D_12 in [0.50,0.58]: True ; D_24=0.9064 (estimate 0.90)
+failed controls: []

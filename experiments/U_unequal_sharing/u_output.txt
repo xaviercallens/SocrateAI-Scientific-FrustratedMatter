@@ -1,0 +1,52 @@
+[PASS] control: CsCl sites and coordination: 8 + 8 sites, Z = [8]:[8], 64 contacts
+[PASS] control: Th3P4 sites and coordination: 12 + 16 sites, Z = [8]:[6], 96 contacts
+[PASS] control: NaCl sites and coordination: 32 + 32 sites, Z = [6]:[6], 192 contacts
+
+== U2: thresholds of full bonding under free sharing (exact max-flow) ==
+[PASS] U2 CsCl: feasible at phi = 1/8 (1/phi = 8.0000), infeasible at phi + 1e-6: True, False
+[PASS] U2 Th3P4: feasible at phi = 7/48 (1/phi = 6.8571), infeasible at phi + 1e-6: True, False
+[PASS] U2 NaCl: feasible at phi = 1/6 (1/phi = 6.0000), infeasible at phi + 1e-6: True, False
+
+== negative control: equal sharing puts the Th3P4 threshold back at 1/8 ==
+[PASS] equal sharing, cap 8: all 96 contacts of Th3P4 stable only if k = 8: 96 of 96
+[PASS] equal sharing, cap 7: all 96 contacts of Th3P4 stable only if k = 8: 84 of 96
+[PASS] equal sharing, cap 6: all 96 contacts of Th3P4 stable only if k = 8: 72 of 96
+
+== U1: equal sharing, E_Th3P4 = (6/7) E_CsCl for every cap k and every m ==
+  k = 1: stable contacts per particle CsCl 1/2, Th3P4 3/7, NaCl 1/2
+  k = 2: stable contacts per particle CsCl 1, Th3P4 6/7, NaCl 1
+  k = 3: stable contacts per particle CsCl 3/2, Th3P4 9/7, NaCl 3/2
+  k = 4: stable contacts per particle CsCl 2, Th3P4 12/7, NaCl 2
+  k = 5: stable contacts per particle CsCl 5/2, Th3P4 15/7, NaCl 5/2
+  k = 6: stable contacts per particle CsCl 3, Th3P4 18/7, NaCl 3
+  k = 7: stable contacts per particle CsCl 7/2, Th3P4 3, NaCl 3
+  k = 8: stable contacts per particle CsCl 4, Th3P4 24/7, NaCl 3
+[PASS] U1 on the real graphs: identity holds and Th3P4 is never strictly lowest (k = 1..8, m in {0.1, 0.5, 1, 3, 10}): exact rationals
+
+== U3: free sharing, Th3P4 strictly lowest at phi = 7/48 for every m > 0 ==
+  m =    0.01: E_Th3P4 = -3.4286, E_CsCl >= -3.4229, E_NaCl = -3.0000; sufficient window (0.14559, 0.14583], i.e. 1/phi in [6.857, 6.868)
+  m =    0.10: E_Th3P4 = -3.4286, E_CsCl >= -3.3714, E_NaCl = -3.0000; sufficient window (0.14366, 0.14583], i.e. 1/phi in [6.857, 6.961)
+  m =    0.50: E_Th3P4 = -3.4286, E_CsCl >= -3.1429, E_NaCl = -3.0000; sufficient window (0.13816, 0.14583], i.e. 1/phi in [6.857, 7.238)
+  m =    1.00: E_Th3P4 = -3.4286, E_CsCl >= -2.8571, E_NaCl = -3.0000; sufficient window (0.13462, 0.14583], i.e. 1/phi in [6.857, 7.429)
+  m =    3.00: E_Th3P4 = -3.4286, E_CsCl >= -1.7143, E_NaCl = -3.0000; sufficient window (0.12963, 0.14583], i.e. 1/phi in [6.857, 7.714)
+  m =   10.00: E_Th3P4 = -3.4286, E_CsCl >= 2.2857, E_NaCl = -3.0000; sufficient window (0.12664, 0.14583], i.e. 1/phi in [6.857, 7.896)
+  m =  100.00: E_Th3P4 = -3.4286, E_CsCl >= 53.7143, E_NaCl = -3.0000; sufficient window (0.12518, 0.14583], i.e. 1/phi in [6.857, 7.989)
+[PASS] U3 at phi = 7/48: Th3P4 strictly below CsCl (budget bound), NaCl and the empty state
+
+== order of the winners as phi grows (budget bound used as an equality for partly bonded structures: mean field) ==
+  m =  0.10: CsCl from phi = 0.1000 -> Th3P4 from phi = 0.1440 -> NaCl from phi = 0.1650
+  m =  1.00: CsCl from phi = 0.1000 -> Th3P4 from phi = 0.1350 -> NaCl from phi = 0.1560 -> empty from phi = 0.3335
+  m = 10.00: CsCl from phi = 0.1000 -> Th3P4 from phi = 0.1270 -> NaCl from phi = 0.1480 -> empty from phi = 0.1835
+
+== exploratory (seen before freezing): the preprint's numbers ==
+  symmetric systems, all contacts stable in the observed lattice but not in the next denser one: lambda in (0.735, 0.794]
+  CaF2 (1), valencies 3.5 / 4.3 on sites 8 / 4: v_A/Z_A + v_B/Z_B = 1.512; all contacts stable iff lambda <= 0.756
+  CaF2 (2), 3.2 / 6.2 on 8 / 4: v_A/Z_A + v_B/Z_B = 1.950; all contacts stable iff lambda <= 0.975
+  UH3, 3.7 / 11.5 on 4 / 12: v_A/Z_A + v_B/Z_B = 1.883; all contacts stable iff lambda <= 0.942
+  UH3, other assignment 3.7 / 11.5 on 12 / 4: v_A/Z_A + v_B/Z_B = 3.183; all contacts stable iff lambda <= 1.592
+
+failed: []
+
+real	0m1.807s
+user	0m1.780s
+sys	0m0.022s

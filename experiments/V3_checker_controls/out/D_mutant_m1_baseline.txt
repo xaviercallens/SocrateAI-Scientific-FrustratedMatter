@@ -1,0 +1,7 @@
+tail control N0 = 10000: bound 3.826332e-06 >= absolute sum over (N0, N] + lower bound beyond N = 3.823676e-06, and within 10 % -> PASS
+tail control N0 = 50000: bound 4.126271e-07 >= absolute sum over (N0, N] + lower bound beyond N = 4.125590e-07, and within 10 % -> PASS
+N = 100000, primes with a phase: 9592, centre 2.3814423 + 0 i, radius 0.002, M = 64
+L = 1.116392, tail T = 1.581503e-07, arc term L r pi/M = 1.096015e-04
+  sample 0: |Z_N| = 1.728785e-03
+FAIL at sample 1: the sample lies left of the abscissa where L and the tail are evaluated
+exit 1

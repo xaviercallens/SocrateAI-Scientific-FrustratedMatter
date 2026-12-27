@@ -1,0 +1,1 @@
+K1: a(n) of the Rust table against (1/2)[(1 - i tau) chi(n) + (1 + i tau) conj chi(n)], n <= 2000: mismatches 0 -> PASS

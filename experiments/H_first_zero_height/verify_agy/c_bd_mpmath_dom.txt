@@ -1,0 +1,25 @@
+Computing independent r_3(0..400000) via ordered-triple symmetry...
+Independent r_3 verified against brute-force (-R..R)^3 for n <= 3000; sum_{1..100000} r_3 = 132459676
+Loaded 9592 prime phases <= 100000 from <repo>/experiments/C_cubic_frontier/out/sc_1e5_best_phases.txt
+
+=== 6-Point Independent mpmath (50 dps) vs Arb (128-bit) Comparison ===
+k=  0: mpmath Z_N = (0.307958837331806, -0.02498789866109838), |Z_N|_mp = 0.3089709380674097, |Z_N|_arb = 3.089709380674097e-01 +- 1.24e-34, |diff| <= 6.155e-35 (rad ~ 1.324e-34), in_ball=True
+k= 40: mpmath Z_N = (0.2063387574983694, 0.2396728083896244), |Z_N|_mp = 0.3162573918935975, |Z_N|_arb = 3.162573918935975e-01 +- 9.04e-35, |diff| <= 4.452e-35 (rad ~ 1.285e-34), in_ball=True
+k= 88: mpmath Z_N = (-0.1510573286551225, 0.299645860751936), |Z_N|_mp = 0.3355681129162757, |Z_N|_arb = 3.355681129162757e-01 +- 1.36e-34, |diff| <= 6.702e-35 (rad ~ 1.802e-34), in_ball=True
+k=128: mpmath Z_N = (-0.3426484085903178, 0.02642352141813788), |Z_N|_mp = 0.343665730606955, |Z_N|_arb = 3.436657306069550e-01 +- 1.22e-34, |diff| <= 5.999e-35 (rad ~ 1.303e-34), in_ball=True
+k=176: mpmath Z_N = (-0.1358179180192452, -0.3019687043086582), |Z_N|_mp = 0.3311066372589536, |Z_N|_arb = 3.311066372589536e-01 +- 1.32e-34, |diff| <= 6.535e-35 (rad ~ 1.723e-34), in_ball=True
+k=217: mpmath Z_N = (0.1710424192760525, -0.2644973401542408), |Z_N|_mp = 0.3149830981822249, |Z_N|_arb = 3.149830981822249e-01 +- 1.36e-34, |diff| <= 6.727e-35 (rad ~ 1.847e-34), in_ball=True
+Summary: all 6 points strictly inside Arb 128-bit balls = True; max |mpmath - arb.mid| = 6.727e-35
+
+=== Dominance Abscissa Audit (Task C(d)) ===
+sc  sigma=2.2895 (2*sigma=4.57900): sum_{n>=2} r_3(n) n^-sigma in [6.00016184, 6.00016608] vs r_3(1)=6
+sc  sigma=2.28950 (2*sigma=4.57900): sum_{n>=2} r_3(n) n^-sigma in [6.00016184, 6.00016608] vs r_3(1)=6
+sc  sigma=2.28952 (2*sigma=4.57904): sum_{n>=2} r_3(n) n^-sigma in [5.99996532, 5.99996957] vs r_3(1)=6
+sc  sigma=2.28953 (2*sigma=4.57906): sum_{n>=2} r_3(n) n^-sigma in [5.99986707, 5.99987132] vs r_3(1)=6
+sc  sigma=2.28955 (2*sigma=4.57910): sum_{n>=2} r_3(n) n^-sigma in [5.99967057, 5.99967482] vs r_3(1)=6
+sc  sigma=2.2896 (2*sigma=4.57920): sum_{n>=2} r_3(n) n^-sigma in [5.99917938, 5.99918362] vs r_3(1)=6
+fcc sigma=2.0425 (2*sigma=4.08500): sum_{n>=2} r_3(2n) n^-sigma in [11.99234717, 11.99263466] vs r_3(2)=12
+fcc sigma=2.04255 (2*sigma=4.08510): sum_{n>=2} r_3(2n) n^-sigma in [11.99089211, 11.99117942] vs r_3(2)=12
+fcc sigma=2.0426 (2*sigma=4.08520): sum_{n>=2} r_3(2n) n^-sigma in [11.98943734, 11.98972446] vs r_3(2)=12
+fcc sigma=2.04265 (2*sigma=4.08530): sum_{n>=2} r_3(2n) n^-sigma in [11.98798284, 11.98826978] vs r_3(2)=12
+fcc sigma=2.0427 (2*sigma=4.08540): sum_{n>=2} r_3(2n) n^-sigma in [11.98652862, 11.98681537] vs r_3(2)=12

@@ -1,0 +1,72 @@
+coefficients: sum r_3 = 132459676 (lattice count 132459676), sum n r_3 = 7947520716780 -> PASS
+tail control N0 = 10000: bound 2.998162e-01 >= absolute sum over (N0, N] + lower bound beyond N = 2.891676e-01, and within 10 % -> PASS
+tail control N0 = 50000: bound 1.482469e-01 >= absolute sum over (N0, N] + lower bound beyond N = 1.450297e-01, and within 10 % -> PASS
+N = 100000, primes with a phase: 9592, centre 1.9414 + 0 i, radius 0.015, M = 512
+L = 32.776384, tail T = 1.098463e-01, arc term L r pi/M = 3.016701e-03
+  sample 0: |Z_N| = 1.364361e-01
+  sample 8: |Z_N| = 1.364358e-01
+  sample 16: |Z_N| = 1.364629e-01
+  sample 24: |Z_N| = 1.365172e-01
+  sample 32: |Z_N| = 1.365982e-01
+  sample 40: |Z_N| = 1.367055e-01
+  sample 48: |Z_N| = 1.368381e-01
+  sample 56: |Z_N| = 1.369950e-01
+  sample 64: |Z_N| = 1.371750e-01
+  sample 72: |Z_N| = 1.373767e-01
+  sample 80: |Z_N| = 1.375983e-01
+  sample 88: |Z_N| = 1.378381e-01
+  sample 96: |Z_N| = 1.380941e-01
+  sample 104: |Z_N| = 1.383638e-01
+  sample 112: |Z_N| = 1.386451e-01
+  sample 120: |Z_N| = 1.389354e-01
+  sample 128: |Z_N| = 1.392318e-01
+  sample 136: |Z_N| = 1.395318e-01
+  sample 144: |Z_N| = 1.398323e-01
+  sample 152: |Z_N| = 1.401304e-01
+  sample 160: |Z_N| = 1.404231e-01
+  sample 168: |Z_N| = 1.407075e-01
+  sample 176: |Z_N| = 1.409804e-01
+  sample 184: |Z_N| = 1.412391e-01
+  sample 192: |Z_N| = 1.414808e-01
+  sample 200: |Z_N| = 1.417027e-01
+  sample 208: |Z_N| = 1.419025e-01
+  sample 216: |Z_N| = 1.420779e-01
+  sample 224: |Z_N| = 1.422269e-01
+  sample 232: |Z_N| = 1.423478e-01
+  sample 240: |Z_N| = 1.424392e-01
+  sample 248: |Z_N| = 1.425001e-01
+  sample 256: |Z_N| = 1.425299e-01
+  sample 264: |Z_N| = 1.425281e-01
+  sample 272: |Z_N| = 1.424948e-01
+  sample 280: |Z_N| = 1.424305e-01
+  sample 288: |Z_N| = 1.423360e-01
+  sample 296: |Z_N| = 1.422123e-01
+  sample 304: |Z_N| = 1.420609e-01
+  sample 312: |Z_N| = 1.418836e-01
+  sample 320: |Z_N| = 1.416824e-01
+  sample 328: |Z_N| = 1.414595e-01
+  sample 336: |Z_N| = 1.412175e-01
+  sample 344: |Z_N| = 1.409589e-01
+  sample 352: |Z_N| = 1.406865e-01
+  sample 360: |Z_N| = 1.404032e-01
+  sample 368: |Z_N| = 1.401119e-01
+  sample 376: |Z_N| = 1.398154e-01
+  sample 384: |Z_N| = 1.395168e-01
+  sample 392: |Z_N| = 1.392189e-01
+  sample 400: |Z_N| = 1.389245e-01
+  sample 408: |Z_N| = 1.386364e-01
+  sample 416: |Z_N| = 1.383572e-01
+  sample 424: |Z_N| = 1.380893e-01
+  sample 432: |Z_N| = 1.378351e-01
+  sample 440: |Z_N| = 1.375967e-01
+  sample 448: |Z_N| = 1.373763e-01
+  sample 456: |Z_N| = 1.371755e-01
+  sample 464: |Z_N| = 1.369961e-01
+  sample 472: |Z_N| = 1.368396e-01
+  sample 480: |Z_N| = 1.367071e-01
+  sample 488: |Z_N| = 1.365997e-01
+  sample 496: |Z_N| = 1.365184e-01
+  sample 504: |Z_N| = 1.364637e-01
+least |Z_N| on the samples = 1.364325e-01; margin least - arc - tail >= 2.356955e-02
+winding number of Z_N = 1
+CERTIFIED: Z_chi has exactly 1 zero(s) in |s - (1.9414 + 0 i)| < 0.015; real part > 1.926400

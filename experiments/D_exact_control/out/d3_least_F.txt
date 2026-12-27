@@ -1,0 +1,2 @@
+K3 N = 10000: least |F| reached at sigma = 2.39228611 over 8 starts = 8.542837e-3 -> PASS
+exit 0

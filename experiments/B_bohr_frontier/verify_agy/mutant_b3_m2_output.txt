@@ -1,0 +1,17 @@
+=== Mutant B3-M2 g3cert on [1.976250, 1.976875] ===
+strip [1.976250, 1.976875] N = 100000 K0 = 2000: leaves 1, covered fraction of the torus 0.000122070312, undecided 0, least lower bound 2.469892e-2, slack C+E+T+delta = 0.220681 -> CERTIFIED
+
+=== g3_controls.py on Mutant B3-M2 ===
+[PASS] K6a identity A + sum B_k + rest = partial sum at chi = 1, sigma = 2.5: -4.378601148146 vs -4.378601148146
+[PASS] K6a mutant: dropping the group k = 11 breaks the identity: difference +0.051272
+[PASS] K6b grouped bound >= plain bound on 1000 random theta, sigma = 2.5: least gain 0.019977
+[PASS] K6c constants of the strip file dominate the Arb values: C 0.157373 >= 0.157373, E 0.007876, T 0.055431
+[PASS] K6c Arb lower bound positive on 1 sampled leaves: least Arb bound 2.470e-02
+failed: []
+
+=== Mutant B3-M2 g3cert on impossible strip [1.920000, 1.945000] (contains zero!) ===
+strip [1.920000, 1.945000] N = 100000 K0 = 2000: leaves 1, covered fraction of the torus 0.000015258789, undecided 0, least lower bound 4.603152e-2, slack C+E+T+delta = 0.777125 -> CERTIFIED
+
+=== strips_cover.py on impossible strip log ===
+certified strips read: 2; chain from 1.945 down to 1.920000 uses 1 strips, 1 leaves, least lower bound 4.603e-02
+COVERED: [1.920000, 1.945]

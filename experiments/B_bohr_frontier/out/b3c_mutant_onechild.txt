@@ -1,0 +1,1 @@
+strip [1.920000, 1.945000] N = 100000 K0 = 2000: leaves 1, covered fraction of the torus 0.000015258789, undecided 0, least lower bound 4.603152e-2, slack C+E+T+delta = 0.777125, exact volume units 1048576/68719476736 -> NOT CERTIFIED

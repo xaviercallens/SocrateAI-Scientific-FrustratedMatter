@@ -1,0 +1,5 @@
+C PASS: baseline certified (M = 256): L = 43.872261, T = 2.721610e-01, least = 3.089624e-01, margin >= 2.064963e-02, winding 1
+C PASS: planted run with M_f = 101 samples is refused (exit 1)
+C PASS: mutant M1 (right edge) is refused by the edge control (exit 1)
+C PASS: mutant M2 (arc over M squared) certifies the planted run that the correct script refuses (exit 0): separated
+exit 0

@@ -1,0 +1,55 @@
+[baseline sc M=8]
+lattice sc; coefficients: sum r_3 = 132459676 (lattice count 132459676), sum n r_3 = 7947520716780 -> PASS
+tail control N0 = 10000: bound 6.391802e-01 >= absolute sum over (N0, N] + lower bound beyond N = 6.176791e-01, and within 10 % -> PASS
+tail control N0 = 50000: bound 3.511166e-01 >= absolute sum over (N0, N] + lower bound beyond N = 3.439119e-01, and within 10 % -> PASS
+N = 100000, primes with a phase: 9592, centre 1.8918 + 0 i, radius 0.03, M = 8
+L = 43.872261, tail T = 2.721610e-01, arc term L r pi/M = 5.168579e-01
+FAIL at sample 0: |Z_N| = 3.089709e-01 does not exceed arc term + tail
+EXIT=1
+[baseline sc notail]
+lattice sc; coefficients: sum r_3 = 132459676 (lattice count 132459676), sum n r_3 = 7947520716780 -> PASS
+tail control N0 = 10000: bound 0.000000e+00 >= absolute sum over (N0, N] + lower bound beyond N = 6.176791e-01, and within 10 % -> FAIL
+tail control N0 = 50000: bound 0.000000e+00 >= absolute sum over (N0, N] + lower bound beyond N = 3.439119e-01, and within 10 % -> FAIL
+EXIT=1
+[baseline sc shift]
+lattice sc; coefficients: sum r_3 = 132459676 (lattice count 132459676), sum n r_3 = 7947520716780 -> PASS
+tail control N0 = 10000: bound 2.000578e-01 >= absolute sum over (N0, N] + lower bound beyond N = 1.927463e-01, and within 10 % -> PASS
+tail control N0 = 50000: bound 9.337796e-02 >= absolute sum over (N0, N] + lower bound beyond N = 9.129238e-02, and within 10 % -> PASS
+N = 100000, primes with a phase: 9592, centre 1.8918 + 0 i, radius 0.03, M = 256
+L = 28.276826, tail T = 6.750214e-02, arc term L r pi/M = 1.041027e-02
+  sample 0: |Z_N| = 1.150298e+00
+  sample 8: |Z_N| = 1.147455e+00
+  sample 16: |Z_N| = 1.138534e+00
+  sample 24: |Z_N| = 1.123578e+00
+  sample 32: |Z_N| = 1.102671e+00
+  sample 40: |Z_N| = 1.075971e+00
+  sample 48: |Z_N| = 1.043742e+00
+  sample 56: |Z_N| = 1.006406e+00
+  sample 64: |Z_N| = 9.646118e-01
+  sample 72: |Z_N| = 9.193117e-01
+  sample 80: |Z_N| = 8.718572e-01
+  sample 88: |Z_N| = 8.240876e-01
+  sample 96: |Z_N| = 7.783902e-01
+  sample 104: |Z_N| = 7.376764e-01
+  sample 112: |Z_N| = 7.051869e-01
+  sample 120: |Z_N| = 6.840462e-01
+  sample 128: |Z_N| = 6.765877e-01
+  sample 136: |Z_N| = 6.836844e-01
+  sample 144: |Z_N| = 7.044634e-01
+  sample 152: |Z_N| = 7.365975e-01
+  sample 160: |Z_N| = 7.769764e-01
+  sample 168: |Z_N| = 8.223801e-01
+  sample 176: |Z_N| = 8.699194e-01
+  sample 184: |Z_N| = 9.172254e-01
+  sample 192: |Z_N| = 9.624703e-01
+  sample 200: |Z_N| = 1.004306e+00
+  sample 208: |Z_N| = 1.041774e+00
+  sample 216: |Z_N| = 1.074216e+00
+  sample 224: |Z_N| = 1.101194e+00
+  sample 232: |Z_N| = 1.122430e+00
+  sample 240: |Z_N| = 1.137750e+00
+  sample 248: |Z_N| = 1.147057e+00
+least |Z_N| on the samples = 6.765877e-01; margin least - arc - tail >= 5.986753e-01
+winding number of Z_N = 0
+NO ZERO in this disc (winding number 0)
+EXIT=3

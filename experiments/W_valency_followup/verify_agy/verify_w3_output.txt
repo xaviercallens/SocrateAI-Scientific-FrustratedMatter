@@ -1,0 +1,18 @@
+=== 1. Verify 3:4 Bonding Identity & Like-Charge Sums vs 3:4 Mean ===
+3:4 bonding identity verified to < 1e-15 across all saturation regimes.
+x= 8: r_CsCl=2.608535e-04, r_Th3P4=2.065523e-04, r_NaCl=5.196345e-05, r_ZnS=7.803481e-06 | 3:4_mean=1.414877e-04 | r_Th3P4 > mean: True (excess +6.5065e-05)
+x=12: r_CsCl=2.505390e-06, r_Th3P4=2.247925e-06, r_NaCl=1.809474e-07, r_ZnS=1.134525e-08 | 3:4_mean=1.177137e-06 | r_Th3P4 > mean: True (excess +1.0708e-06)
+x=16: r_CsCl=2.461856e-08, r_Th3P4=2.782867e-08, r_NaCl=6.319562e-10, r_ZnS=1.651852e-11 | 3:4_mean=1.091193e-08 | r_Th3P4 > mean: True (excess +1.6917e-08)
+
+=== 2. Grid Search Replay & Tie / Tolerance Audit ===
+Grid dimensions: len(lams)=101, len(rhos)=472, total pairs=47672, rho_max=50.118723
+measured (0.11, 0.17, 0.21), x=12: prod_hits=0/47672, strict_hits=0/47672, any_consistent_tiebreak_hits=0/47672 | pairs with Th3P4 tied for global min at f2 (all at rho=0): 52 | pairs with rho>0 misclassified by 1e-12 tol: 0
+measured (0.11, 0.17, 0.21), x= 8: prod_hits=0/47672, strict_hits=0/47672, any_consistent_tiebreak_hits=0/47672 | pairs with Th3P4 tied for global min at f2 (all at rho=0): 52 | pairs with rho>0 misclassified by 1e-12 tol: 0
+measured (0.11, 0.17, 0.21), x=16: prod_hits=0/47672, strict_hits=0/47672, any_consistent_tiebreak_hits=0/47672 | pairs with Th3P4 tied for global min at f2 (all at rho=0): 52 | pairs with rho>0 misclassified by 1e-12 tol: 682
+   coarse grid producer (1e-12): [(('cscl', 'cscl', 'cscl'), 791), (('cscl', 'nacl', 'zns'), 616), (('cscl', 'nacl', 'nacl'), 514), (('cscl', 'cscl', 'nacl'), 437)]
+   coarse grid exact    (0 tol): [(('cscl', 'cscl', 'cscl'), 791), (('cscl', 'nacl', 'zns'), 644), (('cscl', 'nacl', 'nacl'), 483), (('cscl', 'cscl', 'nacl'), 437)]
+variant (1/8, 1/7, 1/6), x=12: prod_hits=0/47672, strict_hits=0/47672, any_consistent_tiebreak_hits=0/47672 | pairs with Th3P4 tied for global min at f2 (all at rho=0): 34 | pairs with rho>0 misclassified by 1e-12 tol: 0
+variant (1/8, 1/7, 1/6), x= 8: prod_hits=0/47672, strict_hits=0/47672, any_consistent_tiebreak_hits=0/47672 | pairs with Th3P4 tied for global min at f2 (all at rho=0): 34 | pairs with rho>0 misclassified by 1e-12 tol: 0
+variant (1/8, 1/7, 1/6), x=16: prod_hits=0/47672, strict_hits=0/47672, any_consistent_tiebreak_hits=0/47672 | pairs with Th3P4 tied for global min at f2 (all at rho=0): 34 | pairs with rho>0 misclassified by 1e-12 tol: 22
+   coarse grid producer (1e-12): [(('cscl', 'cscl', 'cscl'), 1251), (('cscl', 'cscl', 'nacl'), 391), (('cscl', 'nacl', 'nacl'), 391), (('nacl', 'nacl', 'nacl'), 369)]
+   coarse grid exact    (0 tol): [(('cscl', 'cscl', 'cscl'), 1251), (('cscl', 'cscl', 'nacl'), 391), (('cscl', 'nacl', 'nacl'), 391), (('nacl', 'nacl', 'nacl'), 368)]

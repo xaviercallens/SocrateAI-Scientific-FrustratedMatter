@@ -1,0 +1,4 @@
+K1 lattice sc: first coefficients [6.0, 12.0, 8.0]; mismatches against brute force for n <= 2000: 0 -> PASS
+K1 lattice fcc: first coefficients [12.0, 6.0, 24.0]; mismatches against brute force for n <= 2000: 0 -> PASS
+K3 N = 10000: least |F| reached at sigma = 2.3095 over 8 starts = 2.606480e0 -> PASS
+K3 N = 10000: least |F| reached at sigma = 2.0626 over 8 starts = 6.443065e0 -> PASS

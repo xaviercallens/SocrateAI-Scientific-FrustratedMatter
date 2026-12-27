@@ -1,0 +1,23 @@
+=== 1. Compile lean/BudgetModel.lean ===
+'BudgetModel.th3p4_never_strictly_lowest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BudgetModel.th3p4_strictly_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BudgetModel.contacts_le_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_BUDGET=0
+=== 2. Compile Mutant1_DropHr.lean (expected FAIL) ===
+<repo>/experiments/W_valency_followup/verify_agy/Mutant1_DropHr.lean:15:4: error: linarith failed to find a contradiction
+f ρ rC rT rN : ℝ
+hρ : 0 ≤ ρ
+a✝ : -((12 * bond f 8 + 16 * bond f 6) / 28) + ρ * rT < (3 * (-bond f 8 + ρ * rC) + 4 * (-bond f 6 + ρ * rN)) / 7
+⊢ False
+failed
+EXIT_MUT1=1
+=== 3. Compile Mutant2_WeakRho.lean (expected FAIL) ===
+<repo>/experiments/W_valency_followup/verify_agy/Mutant2_WeakRho.lean:16:4: error: linarith failed to find a contradiction
+f ρ rC rT rN : ℝ
+hρ : 0 ≤ ρ
+hr : (3 * rC + 4 * rN) / 7 < rT
+h : ρ * ((3 * rC + 4 * rN) / 7) ≤ ρ * rT
+a✝ : -((12 * bond f 8 + 16 * bond f 6) / 28) + ρ * rT ≤ (3 * (-bond f 8 + ρ * rC) + 4 * (-bond f 6 + ρ * rN)) / 7
+⊢ False
+failed
+EXIT_MUT2=1
