@@ -14,8 +14,8 @@ and what a minimal ligand-budget model cannot do}
 \small Prepared with AI assistance: Claude Code (Anthropic) as producer,\\ \small agy (Google Gemini) as cross-family verifier.\\
 \small Repository: \texttt{SocrateAI-Scientific-FrustratedMatter}, folders \texttt{experiments/V\_spontaneous\_valency}
 and \texttt{W\_valency\_followup}}
-\date{Version 1.1, 26 December 2026 --- not peer reviewed --- no epistemic tier set\\[0.2em]
-\small \href{https://doi.org/10.5281/zenodo.25668762}{doi:10.5281/zenodo.25668762}}
+\date{Version 1.2 (draft, not deposited), 27 December 2026 --- not peer reviewed --- no epistemic tier set\\[0.2em]
+\small deposited version 1.1: \href{https://doi.org/10.5281/zenodo.25668762}{doi:10.5281/zenodo.25668762}}
 
 \begin{document}
 \maketitle
@@ -79,6 +79,20 @@ terms})-\tfrac12(\text{negative terms with }r>1)$, and the last group decreases 
 Controls: agreement with direct shell sums ($3\cdot10^{-8}$ to $10^{-13}$ relative), $D(0)=0.0075551$ from the Madelung
 constants, independence of $\eta$, and two mutants (no reciprocal sum; a planted sign change, which is not certified).
 At $x=0$ the difference is the classical one between the Madelung constants $1.762675$ and $1.747565$.
+
+\paragraph{From one screening length to a family of potentials (added in version 1.2).} The certificate is linear in the
+pair potential. Let $\phi(r)=\int_{(0,\infty)}e^{-\kappa r}r^{-1}\,d\mu(\kappa)$ with $\mu$ a non-zero positive measure such that
+$\int_{(0,1]}\kappa^{-2}d\mu+\int_{(1,\infty)}e^{-\kappa}d\mu<\infty$ (this is exactly absolute convergence of the lattice
+sums). Then, by Tonelli on the absolute values and Fubini,
+$E_{\mathrm{NaCl}}[\phi]-E_{\mathrm{CsCl}}[\phi]=\int D\,d\mu>0$ at equal contact: CsCl is below NaCl for the whole family.
+It contains every finite mixture of screening lengths, $e^{-\kappa r}/r^{p}$ with $\kappa>0$, $p\ge1$, and the inverse powers
+$r^{-p}$, $p>3$ ($d\mu=\kappa^{p-2}d\kappa/\Gamma(p-1)$). As a check of the normalisation, direct sums of $q_iq_jr^{-p}$ and the
+integral agree to $10^{-10}$ at $p=6,9,12$; the difference per ion is $0.0884$, $0.1881$, $0.3686$, $0.5417$ at
+$p=4,6,9,12$ and tends to $1$. A second model family reproduced these values in ball arithmetic by another method and
+corrected our first statement of the class, which was too wide. This is an elementary corollary and very likely known;
+we searched no literature for it. It does not cover a repulsion acting alike on like and unlike pairs (Born term,
+polymer brush), hard cores, unequal charges, or finite temperature. For~\cite{S} it says only this: changing the
+screening law, within pairwise potentials of this class, cannot by itself put NaCl below CsCl at equal contact.
 
 \section{The baseline of the SI of~\cite{S}, with complete sums}\label{sec:si}
 We use their pair potential (screened Coulomb with charges at the edge of the corona, plus the Alexander--de Gennes brush

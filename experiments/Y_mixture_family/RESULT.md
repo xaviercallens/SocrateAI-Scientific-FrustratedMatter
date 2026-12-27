@@ -32,7 +32,7 @@ Producer's estimates made before computing: D_6 in [0.15, 0.25] (0.1881), D_12 i
 Unit: energy per ion, charges 1, contact distance 1; D_p tends to 1 as p grows (8 neighbours against 6).
 
 ## Controls (all passed on the first run)
-C1 single-pair identity (relative 4.4e-16); C2 the twelve published bounds of the certificate (for example D(0.2) =
+C1 single-pair identity (relative 4.4e-16); C2 the three published bounds of the certificate, tested as 13 inequalities at 11 values of k (for example D(0.2) =
 0.00752876, e^8 D(8) = 0.37461, e^40 D(40) = 0.99466); C3 shell counts of both crystals; C4 mutant with Gamma(p): Y1 fails
 as it must; C5 D_60 = 0.999464.
 
@@ -49,6 +49,27 @@ as it must; C5 D_60 = 0.999464.
   (Born, Madelung, Lennard-Jones and Ingham); the statement may well be known. Nothing is called new.
 
 ## Tier proposed and verification request
-B proposed for the table; L proposed for the one-line argument. **Request**: check the argument (is absolute convergence
+X for the producer's table (floating point) and C for the argument, as corrected below. **Request**: check the argument (is absolute convergence
 needed where I say; is the class stated correctly), recompute D_p for three values of p with another code, and judge
 whether the sentence about [S] is supported.
+
+## Corrections after cross-family verification (27 Dec 2026)
+Verifier: agy (Gemini family), report copied in `verify_agy/REPORT.md` (machine paths replaced by markers, nothing else
+changed). Verdict: **accept with corrections**. Every number of the table was reproduced, and the verifier certified
+D_p in ball arithmetic by an independent method (theta functions), e.g. D_4 = 0.0883511909, D_6 = 0.1880503998. I
+checked each finding below by reasoning before accepting it. The text above is left as first written, except the two
+sentences replaced in "Controls" and "Tier proposed".
+1. **The class was stated too widely.** "Any positive mixture of screening lengths" is wrong: a mixture that puts too
+   much weight on long screening lengths has divergent lattice sums (for example dmu = dk on (0, 1)). Correct statement:
+   mu is a non-zero positive measure on k > 0 with integral over (0,1] of k^(-2) dmu + integral over (1,inf) of
+   exp(-k) dmu finite. Every finite mixture qualifies. In exp(-kappa r)/r^p the screening kappa must be > 0.
+2. **The argument is Tonelli then Fubini**, not Tonelli alone: Tonelli on the absolute values gives integrability,
+   Fubini exchanges the signed sum and the integral.
+3. "Equivalently, r phi(r) completely monotone" is inexact: complete monotonicity also allows a pure Coulomb part
+   (an atom at k = 0), which the convergence condition excludes.
+4. The count "twelve" was wrong (corrected above).
+5. **Tiers**: the producer's table is floating point, so X, not B (the verifier's own table is in ball arithmetic);
+   the argument is a hand proof, so C, not L. No tier is set by an AI.
+6. The sentence about [S] was judged supported. On prior art the verifier says the statement is "very likely known or
+   considered folklore" (classical lattice sums of inverse powers; no reference checked). Nothing is called new.
+Not checked by the verifier: the upstream certificate of article 4 was not re-run; 1 < p <= 3 not examined.
