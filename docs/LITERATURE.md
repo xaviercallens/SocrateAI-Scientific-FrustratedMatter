@@ -25,6 +25,11 @@ Not yet searched: martensitic Landau theory, microgel and star-polymer effective
   Soft Matter 18, 2176 (2022) [full text] already explain Th3P4 by the osmotic pressure of like neighbours;
   Angioletti-Uberti et al., arXiv:1406.2870 [full text] is the closest budget model. No lattice model with unequal
   sharing found. No novelty is claimed beyond the three thresholds and their Lean arithmetic.
+- (K, 2026-12-27) Stackings of triangular layers under Gaussian and completely monotone potentials: Betermin-Petrache,
+  arXiv:1607.08716 (2017) [six pages read in the source repository of track K, NOT re-read here]: minimiser among
+  periodic stackings for large alpha, for every alpha among stackings of bounded period, FCC below hcp for every alpha.
+  Coulangeon-Schurmann, arXiv:1802.02072 [read in FO, not re-read]. Whether "ABC lowest and AB highest among all
+  periodic stackings, for every alpha" follows from them was not established. No novelty is claimed for track K.
 
 ## Tracks C, D, H (26 Dec 2026) — primary sources read by a sub-agent, not by the producer
 
