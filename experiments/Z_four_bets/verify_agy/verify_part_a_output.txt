@@ -1,0 +1,74 @@
+=== A2: CRYSTALLOGRAPHIC GEOMETRY & SYMMETRY VERIFICATION ===
+NaCl: site-by-site match vs z_bets.py on 925 grid pts (mismatches=0); cation==anion env up to r=4.5 (18 shells); first 5 shells (r, like, opp, net): [(1.0, 0, 6, -6), (1.414214, 12, 0, 12), (1.732051, 0, 8, -8), (2.0, 6, 0, 6), (2.236068, 0, 24, -24)]
+CsCl: site-by-site match vs z_bets.py on 4729 grid pts (mismatches=0); cation==anion env up to r=4.5 (21 shells); first 5 shells (r, like, opp, net): [(1.0, 0, 8, -8), (1.154701, 6, 0, 6), (1.632993, 12, 0, 12), (1.914854, 0, 24, -24), (2.0, 8, 0, 8)]
+ZnS : site-by-site match vs z_bets.py on 4729 grid pts (mismatches=0); cation==anion env up to r=4.5 (15 shells); first 5 shells (r, like, opp, net): [(1.0, 0, 4, -4), (1.632993, 12, 0, 12), (1.914854, 0, 12, -12), (2.309401, 6, 0, 6), (2.516611, 0, 12, -12)]
+CuAu: site-by-site match vs z_bets.py on 2553 grid pts (mismatches=0); cation==anion env up to r=4.5 (19 shells); first 5 shells (r, like, opp, net): [(1.0, 4, 8, -4), (1.414214, 6, 0, 6), (1.732051, 8, 16, -8), (2.0, 12, 0, 12), (2.236068, 8, 16, -8)]
+
+=== CROSS-CHECK: 1D JACOBI-THETA vs 3D EXPLICIT ENUMERATION & CERTIFIED ARB EWALD ===
+NaCl: |theta(3.0)-3D(3.0)|=1.22e-15 | |u0_1.3-u0_2.7|(0.05)=2.67e-51 | |theta(0)-Arb(0)|=0.00e+00 (rad=4.48e-53) | |theta(6.5)-ArbDirect(6.5)|=4.18e-53 (rad=2.89e-54)
+CsCl: |theta(3.0)-3D(3.0)|=1.98e-15 | |u0_1.3-u0_2.7|(0.05)=0.00e+00 | |theta(0)-Arb(0)|=2.67e-51 (rad=4.68e-53) | |theta(6.5)-ArbDirect(6.5)|=3.13e-53 (rad=3.56e-54)
+ZnS : |theta(3.0)-3D(3.0)|=6.66e-16 | |u0_1.3-u0_2.7|(0.05)=1.34e-51 | |theta(0)-Arb(0)|=2.67e-51 (rad=4.40e-53) | |theta(6.5)-ArbDirect(6.5)|=4.41e-50 (rad=2.62e-50)
+CuAu: |theta(3.0)-3D(3.0)|=8.60e-16 | |u0_1.3-u0_2.7|(0.05)=0.00e+00 | |theta(0)-Arb(0)|=2.67e-51 (rad=4.08e-53) | |theta(6.5)-ArbDirect(6.5)|=6.26e-53 (rad=1.64e-54)
+
+=== MADELUNG CONSTANTS AT x = 0 (M_X = -2 * e_X(0), contact distance d = 1) ===
+  CsCl: e(0) = -0.8813373865354941989678367 | M_CsCl = 1.7626747730709883979356733206386443 (rad=9.35e-53)
+  NaCl: e(0) = -0.8737822973165910953181060 | M_NaCl = 1.7475645946331821906362120355443974 (rad=8.96e-53)
+  ZnS : e(0) = -0.8190275266943947118750174 | M_ZnS = 1.6380550533887894237500347763586195 (rad=8.81e-53)
+  CuAu: e(0) = -0.7971836814210154081640556 | M_CuAu = 1.5943673628420308163281111653529611 (rad=8.17e-53)
+  Identity check e_ZnS(0) == 1/2 e_CsCl(0) + sqrt(3)/4 e_NaCl(2x/sqrt(3)): diff = 1.34e-51
+  Identity check e_ZnS(0.05) == 1/2 e_CsCl(0.05) + sqrt(3)/4 e_NaCl(2x/sqrt(3)): diff = 0.00e+00
+  Identity check e_ZnS(0.2) == 1/2 e_CsCl(0.2) + sqrt(3)/4 e_NaCl(2x/sqrt(3)): diff = 1.34e-51
+  Identity check e_ZnS(1.5) == 1/2 e_CsCl(1.5) + sqrt(3)/4 e_NaCl(2x/sqrt(3)): diff = 6.68e-52
+
+=== SMALL SCREENING x IN [0, 0.2] (CERTIFIED ARB, NOT COVERED BY PRODUCER) ===
+     x |   B1: ZnS-NaCl | B6a: CuAu-CsCl | B6b: CuAu-NaCl |     CuAu-ZnS | B2a: Na-Zn(eq) | B2b: Cs-Na(eq)
+     0 |   +0.054754771 |   +0.084153705 |   +0.076598616 |  +0.02184385 |   +0.071949229 |   +0.066048547
+ 0.001 |   +0.054754764 |   +0.084153694 |   +0.076598605 |  +0.02184384 |   +0.071949222 |   +0.066048539
+ 0.005 |   +0.054754594 |   +0.084153415 |   +0.076598342 |  +0.02184375 |   +0.071949061 |   +0.066048347
+  0.01 |   +0.054754064 |   +0.084152544 |   +0.076597521 |  +0.02184346 |   +0.071948560 |   +0.066047748
+  0.02 |   +0.054751945 |   +0.084149061 |   +0.076594236 |  +0.02184229 |   +0.071946553 |   +0.066045350
+  0.05 |   +0.054737111 |   +0.084124686 |   +0.076571246 |  +0.02183413 |   +0.071932507 |   +0.066028571
+   0.1 |   +0.054684175 |   +0.084037704 |   +0.076489208 |  +0.02180503 |   +0.071882369 |   +0.065968686
+  0.15 |   +0.054596085 |   +0.083892980 |   +0.076352716 |  +0.02175663 |   +0.071798900 |   +0.065869025
+  0.19 |   +0.054500439 |   +0.083735869 |   +0.076204549 |  +0.02170411 |   +0.071708221 |   +0.065760801
+   0.2 |   +0.054473048 |   +0.083690882 |   +0.076162124 |  +0.02168908 |   +0.071682244 |   +0.065729806
+
+=== FULL INDEPENDENT ARB CERTIFIED SCAN (219 points on [0, 60], including 41 points in [0, 0.2]) ===
+Not-certified-positive counts (testing strict Arb > 0 on all [0, 60]): {'B1': 0, 'B6a': 0, 'B6b_pos': 0, 'B2a': 0, 'B2b': 0, 'D_CsNa': 0}
+Minima of exp(x)*diff on [0, 60] (attained at x = 0!): {'B1': (0.054754770622196386, 0.0), 'B6a': (0.0841537051144788, 0.0), 'B6b': (0.07659861589557569, 0.0)}
+Is exp(x)*diff strictly increasing across all 217 points on [0, 60]?: {'B1': False, 'B6a': False, 'B6b': False, 'D_CsNa': False}
+Exact infinite-lattice values at x = 0.2 (diff, exp(0.2)*diff): {'B1': (0.054473048051063185, 0.06653353113496004), 'B6a': (0.08369088170108677, 0.10222027374256386), 'B6b': (0.07616212409372501, 0.09302462843541286), 'B2a': (0.07168224385559244, 0.08755289035633049), 'B2b': (0.06572980592584071, 0.08028256625115453), 'D': 0.007528757607361754}
+Exact infinite-lattice exp(60)*diff at x = 60: {'B1': 0.9999999999317354, 'B6a': 1.9997581665257127, 'B6b': 0.9999999999658676, 'B2a': 7151.2652029840565, 'B2b': 2.984522342805796}
+
+=== B2: EQUAL-DENSITY INVERSE POWERS (INFINITE-LATTICE THETA-MELLIN vs PRODUCER R=120) ===
+  p= 4: ZnS=-2.76128703583 (prod -2.761287, err=-3.58e-08) | NaCl=-1.9315819036 (prod -1.931581, err=-9.04e-07) | CsCl=-1.42508618629 (prod -1.425086, err=-1.86e-07) | ordered=True
+  p= 6: ZnS=-4.25758175131 (prod -4.257582, err=+2.49e-07) | NaCl=-2.39422185695 (prod -2.394222, err=+1.43e-07) | CsCl=-1.53023541142 (prod -1.530235, err=-4.11e-07) | ordered=True
+  p= 9: ZnS=-7.09412436196 (prod -7.094124, err=-3.62e-07) | NaCl=-2.76233181898 (prod -2.762332, err=+1.81e-07) | CsCl=-1.42823961312 (prod -1.428240, err=+3.87e-07) | ordered=True
+  p=12: ZnS=-11.1570468506 (prod -11.157047, err=+1.49e-07) | NaCl=-2.91151389445 (prod -2.911514, err=+1.06e-07) | CsCl=-1.21266123793 (prod -1.212661, err=-2.38e-07) | ordered=True
+
+=== B5: DIRECT THETA-MELLIN ANALYTIC CONTINUATION OF D_p = E_NaCl(p) - E_CsCl(p) ===
+  sub/near-Coulomb p= 0.1: E_NaCl=-0.5353966667, E_CsCl=-0.5358161047, D_p=0.000419437982123469, rel_gap=0.078280%
+  sub/near-Coulomb p=0.25: E_NaCl=-0.5895801400, E_CsCl=-0.5907544332, D_p=0.00117429327420484, rel_gap=0.198779%
+  sub/near-Coulomb p= 0.5: E_NaCl=-0.6823114952, E_CsCl=-0.6851058345, D_p=0.00279433933156283, rel_gap=0.407870%
+  sub/near-Coulomb p=0.75: E_NaCl=-0.7773216050, E_CsCl=-0.7822288743, D_p=0.00490726928251485, rel_gap=0.627344%
+  sub/near-Coulomb p= 1.0: E_NaCl=-0.8737822973, E_CsCl=-0.8813373865, D_p=0.0075550892189031, rel_gap=0.857230%
+  sub/near-Coulomb p=1.01: E_NaCl=-0.8776597660, E_CsCl=-0.8853324283, D_p=0.00767266230971283, rel_gap=0.866642%
+  sub/near-Coulomb p=1.02: E_NaCl=-0.8815382640, E_CsCl=-0.8893294164, D_p=0.00779115238364877, rel_gap=0.876070%
+  sub/near-Coulomb p=1.05: E_NaCl=-0.8931794633, E_CsCl=-0.9013316090, D_p=0.00815214563097388, rel_gap=0.904456%
+  All 41 B5 points checked: decreases=[], max 5-dec diff vs z_output.txt = 0.00e+00
+  Exact D_1.05 = 0.0081521456309739 | D_2 = 0.024133233484748 | D_3 = 0.05109696376305 | D_3.5 = 0.068493427441994 | D_4 = 0.088351190932522 | D_24 = 0.90638378440757
+  B5 [0, 0.2] head weight at p=1.05: head=0.00716005 (87.8% of D_p=0.00815215)
+  B5 [0, 0.2] head weight at p=1.1: head=0.00675974 (77.1% of D_p=0.00877234)
+  B5 [0, 0.2] head weight at p=1.5: head=0.00380984 (26.1% of D_p=0.01459504)
+  B5 [0, 0.2] head weight at p=2.0: head=0.00150926 (6.3% of D_p=0.02413323)
+  B5 [0, 0.2] head weight at p=3.0: head=0.00015084 (0.3% of D_p=0.05109696)
+
+=== A4: ARTICLE 4 SECTION 3 PIECE-3 LARGE-X CROSSOVER THRESHOLDS ===
+  Ref: NaCl - CsCl (eq contact, Art. 4)     : Piece-3 closes for x >= 6.678 (bound at x=8: +0.2155, at x=10: +0.4387)
+  B1:  ZnS - NaCl (eq contact)              : Piece-3 closes for x >= 3.880 (bound at x=8: +0.8430, at x=10: +0.9322)
+  B6a: CuAu - CsCl (eq contact, net shells) : Piece-3 closes for x >= 3.818 (bound at x=8: +1.2157, at x=10: +1.4387)
+  B6b: CuAu - NaCl (eq contact, net shells) : Piece-3 closes for x >= 3.991 (bound at x=8: +0.8384, at x=10: +0.9310)
+  B2a: NaCl - ZnS (eq density)              : Piece-3 closes for x >= 4.068 (bound at x=8: +1.2268, at x=10: +1.5056)
+  B2b: CsCl - NaCl (eq density)             : Piece-3 closes for x >= 4.795 (bound at x=8: +1.0757, at x=10: +1.4586)
+
+Completed Part A verification in 314.55 s.

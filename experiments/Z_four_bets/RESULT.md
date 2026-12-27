@@ -40,3 +40,25 @@ caught by the shell-count control and breaks B1 (`z_mutant_output.txt`). All pas
 ## Request for verification
 Recompute the four comparisons with another code on another grid, including x below 0.2 by an Ewald or theta method;
 say whether "for all x" can be certified for NaCl against ZnS and CsCl against CuAu with the method of article 4.
+
+## Corrections after cross-family verification (27 Dec 2026)
+Verifier: agy (Gemini family); report in `verify_agy/REPORT.md` (machine paths replaced by markers, nothing else changed;
+the report also covers four bets of another repository). Verdicts: B6 accepted; B1, B2, B5 accepted with corrections.
+The verifier recomputed everything by another method (theta functions and Ewald sums in ball arithmetic) at 219 values
+of x from 0 to 60, **including x = 0 and 40 values below 0.2, which this run did not cover**: no wrong sign anywhere.
+The text above is left as first written. What must be corrected in it:
+1. B1 row: exp(x) times the difference is not monotone on [0, 60]; "goes from 0.0665 to 1.00000" gives its values at the
+   two ends of the grid, not a monotone path.
+2. B2: at p = 4 the printed E_NaCl = -1.931581 should read -1.931582 (truncation at R = 120; the order is unaffected).
+3. B5: "the Coulomb case p = 1 is the one where the two are closest" holds for p >= 1 only; below 1 the gap keeps
+   decreasing to 0 (verifier: D_0.5 = 0.002794). At p = 1.05, 87.8 % of our value came from the quadratic model on
+   [0, 0.2], which the verifier's direct method confirms.
+4. "What the bets add up to": the family statement applies only to inequalities proved for all x. At this date that is
+   CsCl < NaCl only. The class is the one of track Y as corrected (non-zero measure, absolutely convergent sums). This
+   run did not scan CsCl against NaCl on its grid; that inequality comes from article 4.
+5. CuAu: "c/a = 1" means the four-ion tetragonal cell (c/a = sqrt 2 in the two-ion primitive cell).
+Added by the verifier, not by us: the Madelung constant of this CuAu structure, 1.5943673628 (ball arithmetic); zinc
+blende is also below CuAu at equal contact at the points it tested; all five inequalities look certifiable for all x
+with the method of article 4, the equal-density CsCl/NaCl one being the hardest; a route to prove B5 for all p > 1
+(D_p is the mean of exp(k) D(k) under a Gamma law, so it suffices that exp(k) D(k) be increasing). None of these is
+checked by us yet. Tier: X for our grid; the verifier's points are in ball arithmetic. No tier is set by an AI.
