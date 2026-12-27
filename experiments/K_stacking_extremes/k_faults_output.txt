@@ -1,0 +1,17 @@
+none (positive control): control passes; 18 pass, 0 fail
+no_shift: caught; 3 pass, 15 fail
+      FAIL K2a theta of AB = th_hcp of p6lib, t = 1 | 1.27396869186
+      FAIL K2b theta of ABC at ideal spacing = theta of FCC (p6lib th_direct), t = 1 | 1.27396869186
+      FAIL K2a theta of AB = th_hcp of p6lib, t = 0.7 | 1.81332971630
+rho_swapped: caught; 3 pass, 15 fail
+      FAIL K2a theta of AB = th_hcp of p6lib, t = 1 | 0.977119106086
+      FAIL K2b theta of ABC at ideal spacing = theta of FCC (p6lib th_direct), t = 1 | 0.977134577347
+      FAIL K2a theta of AB = th_hcp of p6lib, t = 0.7 | 1.71120544809
+k1_two_for_three: caught; 17 pass, 1 fail
+      FAIL K1a sum (rho_k - [3|k]) x^(k^2) > 0 for every non-cubic word, = 0 for the cubic ones | violations 25935; cubic cases 76; least value / x^4 >= 0.000000 (word -, x = 0
+k1_no_neighbour_rule: caught; 16 pass, 2 fail
+      FAIL K1a sum (rho_k - [3|k]) x^(k^2) > 0 for every non-cubic word, = 0 for the cubic ones | violations 323; cubic cases 399; least value / x^4 >= 0.002548 (word ABACBC, x
+      FAIL K1b sum (rho_k - [2|k]) x^(k^2) < 0 for every non-hexagonal word, = 0 for the hexagonal ones | violations 5137; hexagonal cases 209; least |value| / x^4 >= 0.011699 
+k1_strict_everywhere: caught; 17 pass, 1 fail
+      FAIL K1a sum (rho_k - [3|k]) x^(k^2) > 0 for every non-cubic word, = 0 for the cubic ones | violations 76; cubic cases 0; least value / x^4 >= 0.002548 (word ABACBC, x = 
+exit 0
