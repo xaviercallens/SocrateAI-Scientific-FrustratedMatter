@@ -14,8 +14,8 @@ and an out-of-sample test of the two-shell rule for the heights of the zeros}
 \author{Xavier Callens (SocrateAI Lab)\\[0.2em]
 \small Prepared with AI assistance: Claude Code (Anthropic) as producer,\\ \small agy (Google Gemini) as cross-family verifier.\\
 \small Repository: \texttt{SocrateAI-Scientific-FrustratedMatter}, folders \texttt{experiments/} and \texttt{article3/}}
-\date{Version 1.1, 27 December 2026 --- not peer reviewed --- no epistemic tier set\\[0.2em]
-\small \href{https://doi.org/10.5281/zenodo.25677946}{doi:10.5281/zenodo.25677946}}
+\date{Version 1.2 (draft, not deposited), 27 December 2026 --- not peer reviewed --- no epistemic tier set\\[0.2em]
+\small version 1.1: \href{https://doi.org/10.5281/zenodo.25677946}{doi:10.5281/zenodo.25677946}}
 
 \begin{document}
 \maketitle
@@ -39,7 +39,7 @@ few cases.
 (4)~\emph{Folded in from a separate note (version 1.1):} for the 24 even unimodular lattices of rank 24, the same kind of
 lattice sum depends on the lattice through its Coxeter number only, so it sees one of the 23 non-trivial eigen-directions
 of the Kneser neighbour operator; two predictions built on that picture were refuted, and a numerical ``band'' of window
-averages with all zeros on the critical line disappears at height 160.
+averages with all zeros on the critical line disappears at height 160. Added in version 1.2: the partial sums of the Dirichlet inverse of these lattice sums change sign infinitely often for Coxeter numbers 2 to 9 (Landau's theorem with a ball-arithmetic certificate), although for $h=9$ a single change is seen up to $10^6$.
 Nothing here is claimed to be new physics or new mathematics; several predictions of the authors failed and are reported.
 \end{abstract}
 
@@ -53,6 +53,7 @@ Section~\ref{sec:AB}: \ABstatus\ Section~\ref{sec:N}: produced and cross-checked
 in the repository of the first article, folder \texttt{research/article2-kneser/}); it was first deposited as a separate
 note~\cite{A2} and is folded in here, shortened, because its one bet that could have made it an article of its own was
 lost (Section~\ref{sec:N}, last paragraph).
+The paragraph on sign changes in Section~\ref{sec:N} and the completed count of the last section: produced and cross-checked on 27 December 2026 (repository of the first article, folders \texttt{experiments/L3\_landau/verify\_agy/} and \texttt{experiments/L2\_four\_bets/verify\_agy/}).
 No epistemic tier is set; that decision is the owner's. No third party was contacted.
 
 \section{Setting}
@@ -219,6 +220,27 @@ for each of the 92 values of $a$ tried); at height 320, at least 38 out of about
 counts. Limits: counts are sampled, not certified; height 320 and 89 of the 92 values were not recounted; this slice is
 not the Weng zeta function.
 
+\paragraph{Sign changes of the inverted sum: infinitely many for $h\le9$ (added in version 1.2).} The question of
+Section~\ref{sec:M} can be asked here. Write $Z_h(s)=\sum a(n)n^{-s}$ for the lattice sum of a Niemeier lattice of
+Coxeter number $h$, $1/Z_h(s)=\sum m(n)n^{-s}$ for its Dirichlet inverse and $M_h(x)=\sum_{n\le x}m(n)$. An exact count
+shows a sharp contrast: up to $x=10^6$, $M_h$ changes sign $173$ to $16\,996$ times for $h=2,\dots,8$, and exactly once (at
+$n=2$) for each of the eleven values $h\ge9$ that occur. One is tempted to say ``never again'' for $h=9$. That is false.
+By Landau's theorem (1905), if $M_h$ kept one sign from some point on, the abscissa of convergence of
+$\int_1^\infty M_h(x)x^{-s-1}dx=1/(sZ_h(s))$ would be a real singularity, that is, a real zero of $Z_h$, and no zero of
+$Z_h$ could lie to its right. For $h=2,\dots,9$ we have a complex zero certified in ball arithmetic (real parts between
+$11.50$ and $12.44$, heights between $1083$ and $1770$) and a certificate that $Z_h$ has no real zero to the right of it:
+$Z_h>0$ beyond $12$ because its coefficients are positive (Deligne's bound), and $Z_h<0$ on up to 249 boxes between the
+zero and the pole at $12$. Hence $M_h$ changes sign infinitely often for $h=2,\dots,9$. For $h=9$ the real zero is at
+$11.4453$ and the complex one at $11.5074$: a gap of $0.062$, which is why nothing shows below $10^6$ (the next change is
+not located). For $h\ge10$ the real zero ($11.5145$ at $h=10$, $11.9103$ at $h=46$) lies to the right of every complex
+zero we have certified, and the argument does not conclude; whether $M_h$ keeps its sign for ever is \emph{open}, since
+zeros were searched up to height $2000$ only, in floating point. Landau's argument is the classical one for the Mertens
+function; no novelty is claimed beyond the computation for these series. \emph{Review.} The idea of using Landau's
+theorem came from the second model family while it checked the count; we then wrote the certificate, and it re-derived
+the argument, certified the eight complex zeros again directly on $Z_h$ with its own code, recomputed the real zeros, and
+found two mutants that our controls missed (since fixed). Repository of the first article, folder
+\texttt{experiments/L3\_landau/}.
+
 \paragraph{Corrections made by the verifier.} A note of ours said that averaging over the genus ``removes the zeros off the
 line'': false as written, it removes those to the right of 12 only. Several miscopied numbers were corrected. Details
 in~\cite{A2}.
@@ -229,7 +251,12 @@ abscissa of rock salt is enclosed, not determined, and nothing is said on that o
 cases. A third has since been run (repository of the first article, folder \texttt{experiments/L1\_two\_shell\_radius/}): a
 two-shell lemma with an explicit stability radius is proved in Lean~4, and its hypothesis is satisfied by \emph{none} of
 315 pairs of shells of 21 series, rock salt among them, because all pairs of shells balance at the same height, to the
-left of absolute convergence. So the two-shell rule of Section~\ref{sec:AB} remains an empirical regularity about heights;
+left of absolute convergence. (Version 1.2: the count is now complete. The first round excluded 8 pairs and left 307
+undecided; all 315 hypotheses are false: 296 because the series has a real pole inside the half-plane required, 8 by a
+mean-value argument of Bohr, and the 11 remaining pairs of charged rock salt by Bohr's theorem of 1913, since a bounded
+Dirichlet series converges uniformly, the abscissa of absolute convergence, $3/2$ here, exceeds that of uniform
+convergence by at most $1/2$, and the 11 balance heights are at most $1$, an exact integer test. This concerns the
+half-plane form of the lemma and the first six shells only; reviewed and accepted by the second model family.) So the two-shell rule of Section~\ref{sec:AB} remains an empirical regularity about heights;
 it is not the shadow of a two-term dominance. Preregistered, and reviewed by the second model family (accepted with
 corrections). In Section~\ref{sec:N}, the 22 invisible eigen-directions were not examined in any other invariant.
 
