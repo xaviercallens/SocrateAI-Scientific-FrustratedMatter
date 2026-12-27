@@ -39,3 +39,20 @@ NaCl/CsCl gives D(0) = 0.0075550892189031 and D(1) = 0.0069283596374782120, as i
 ## Verification request
 Check the lattice data of zinc blende and CuAu (real shells, reciprocal points and weights, tail constants), recompute
 F at a few x by another method, write mutants of your own, and re-run the certificate.
+
+## Corrections after cross-family verification (27 Dec 2026)
+Verifier: agy (Gemini family); report in `verify_agy/REPORT.md` (machine paths replaced by markers, nothing else changed;
+it also covers work of another repository). Verdict for ZC-1 and ZC-2: **accept with corrections**. The verifier rebuilt
+the four structures from their unit cells (all shells and reciprocal weights match), recomputed F at ten values of x by
+theta functions (agreement below 4e-57), checked the tail bounds, the monotonicity and piece 3 by hand, re-ran the
+certificate (output identical byte for byte) and judged the paragraph "What follows" justified. It also says that the
+ordering itself is textbook or folklore (Madelung constants; Leunissen 2005, Hynninen 2006) and that only the
+certificate for every x is likely new. The text above is left as first written. Its findings, all on the controls:
+1. Three of its seven mutants passed all 25 controls: Ewald tail set to zero; tails dropped in the assembly; signs of
+   zinc-blende shells flipped for 20 < r <= 30. Reason: C4 did not test the reciprocal tail nor call the assembled tail,
+   and no control tests the outer shells of the shell route beyond the tails. Version 2 of the script adds C8
+   (reciprocal tail against an actual remainder, assembled tail non-zero; `zc_controls_output_v2.txt`, 27 of 27 pass).
+   **Still open:** no control would catch a tail dropped inside `certify`, nor a wrong sign in shells 20 < r <= 30.
+   The verifier's independent recomputation covers the values, not these two code paths.
+2. C1 and C2 compare midpoints of balls, not upper bounds (harmless at this precision; not changed).
+The certificate lines of the script are unchanged between version 1 and version 2.

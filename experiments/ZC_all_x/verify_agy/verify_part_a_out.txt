@@ -1,0 +1,63 @@
+=== 1. CRYSTALLOGRAPHIC & RECIPROCAL LATTICE AUDIT ===
+[PASS] NaCl cell charge neutrality (M=8)
+[PASS] NaCl all 8 basis ions isometric & contact d = 1: min_n=1, scale=1
+[PASS] NaCl all real shells to r = 40 match zc_cert.py: count=1335 vs zc=1335
+[PASS] NaCl reciprocal radii & weights match zc_cert.py: radii=20 vs 20, max_dk=1.73e-58, max_dw=0.00e+00
+[PASS] NaCl tail constants rt & kt verified: nt=1, w_max=1.00000 (exact=1.00000)
+[PASS] CsCl cell charge neutrality (M=2)
+[PASS] CsCl all 2 basis ions isometric & contact d = 1: min_n=3, scale=3
+[PASS] CsCl all real shells to r = 40 match zc_cert.py: count=1602 vs zc=1602
+[PASS] CsCl reciprocal radii & weights match zc_cert.py: radii=21 vs 21, max_dk=4.45e-58, max_dw=2.30e-57
+[PASS] CsCl tail constants rt & kt verified: nt=2, w_max=1.29904 (exact=1.29904)
+[PASS] ZnS cell charge neutrality (M=8)
+[PASS] ZnS all 8 basis ions isometric & contact d = 1: min_n=3, scale=3
+[PASS] ZnS all real shells to r = 40 match zc_cert.py: count=1152 vs zc=1152
+[PASS] ZnS reciprocal radii & weights match zc_cert.py: radii=48 vs 48, max_dk=4.49e-58, max_dw=1.15e-57
+[PASS] ZnS tail constants rt & kt verified: nt=8, w_max=0.649519 (exact=0.649519)
+[PASS] CuAu cell charge neutrality (M=4)
+[PASS] CuAu all 4 basis ions isometric & contact d = 1: min_n=2, scale=2
+[PASS] CuAu all real shells to r = 40 match zc_cert.py: count=2268 vs zc=2268
+[PASS] CuAu reciprocal radii & weights match zc_cert.py: radii=41 vs 41, max_dk=3.56e-58, max_dw=5.60e-58
+[PASS] CuAu tail constants rt & kt verified: nt=4, w_max=1.41421 (exact=1.41421)
+
+=== 2. INDEPENDENT RECOMPUTATION AT 10 VALUES OF x IN [0, 10] (JACOBI THETA + SUPERPOSITION) ===
+[PASS] 1D Jacobi-theta Poisson identity for NaCl at t=1.15: diff=2.23e-67
+[PASS] 1D Jacobi-theta Poisson identity for CsCl at t=1.15: diff=5.79e-66
+[PASS] 1D Jacobi-theta Poisson identity for ZnS at t=1.15: diff=3.56e-66
+[PASS] 1D Jacobi-theta Poisson identity for CuAu at t=1.15: diff=8.90e-67
+
+--- Table of 10 values for F(x) = e_ZnS(x) - e_NaCl(x) ---
+   x |    Verifier 1D-Theta (Arb) |          zc_cert Ewald | |Theta-Ewald| |   zc_cert Shell (x>=2) | |Theta-Shell|
+   0 |    0.054754770622196383443 |    0.05475477062219638 |      1.63e-57 |    (divergent/slow <2) |             -
+ 0.5 |    0.053022447951567372406 |    0.05302244795156737 |      1.79e-58 |    (divergent/slow <2) |             -
+   1 |    0.048208725166956870164 |    0.04820872516695687 |      6.57e-59 |    (divergent/slow <2) |             -
+ 1.5 |    0.041302782079641086351 |    0.04130278207964109 |      4.85e-59 |    (divergent/slow <2) |             -
+   2 |    0.033522131232767270960 |    0.03352213123276727 |      2.89e-59 |    0.03352213123276727 |      5.22e-35
+ 3.5 |    0.013806330274149993379 |    0.01380633027414999 |      3.33e-59 |    0.01380633027414999 |      9.41e-60
+   5 |   0.0043518315093019288510 |   0.004351831509301929 |      3.81e-59 |   0.004351831509301929 |      4.08e-59
+ 6.5 |   0.0011780559609747795616 |   0.001178055960974780 |      3.68e-59 |   0.001178055960974780 |      3.64e-59
+   8 |  0.00029290984160205856450 |  0.0002929098416020586 |      3.25e-59 |  0.0002929098416020586 |      3.24e-59
+  10 |   4.2688956221298607787e-5 |   4.268895622129861e-5 |      2.70e-59 |   4.268895622129861e-5 |      2.70e-59
+[PASS] ZnS-NaCl 10-point comparison (1D-Theta Arb vs Ewald & Shell): max |Theta - Ewald| = 1.63e-57 (tail bound 2.63e-15), max |Theta - Shell(x>=2)| = 5.22e-35
+
+--- Table of 10 values for F(x) = e_CuAu(x) - e_NaCl(x) ---
+   x |    Verifier 1D-Theta (Arb) |          zc_cert Ewald | |Theta-Ewald| |   zc_cert Shell (x>=2) | |Theta-Shell|
+   0 |    0.076598615895575687154 |    0.07659861589557569 |      2.92e-59 |    (divergent/slow <2) |             -
+ 0.5 |    0.073919569320188064324 |    0.07391956932018806 |      2.36e-59 |    (divergent/slow <2) |             -
+   1 |    0.066538643766615461120 |    0.06653864376661546 |      2.61e-59 |    (divergent/slow <2) |             -
+ 1.5 |    0.056121226935083114755 |    0.05612122693508311 |      3.80e-59 |    (divergent/slow <2) |             -
+   2 |    0.044647481472489709845 |    0.04464748147248971 |      2.74e-59 |    0.04464748147248971 |      1.08e-34
+ 3.5 |    0.017108532990864205119 |    0.01710853299086421 |      3.55e-57 |    0.01710853299086421 |      3.56e-57
+   5 |   0.0050334665559098467118 |   0.005033466555909847 |      1.19e-59 |   0.005033466555909847 |      9.97e-60
+ 6.5 |   0.0012920985507137164674 |   0.001292098550713716 |      2.70e-59 |   0.001292098550713716 |      2.68e-59
+   8 |  0.00030979069702457064945 |  0.0003097906970245706 |      2.37e-59 |  0.0003097906970245706 |      2.37e-59
+  10 |   4.3873408853467457480e-5 |   4.387340885346746e-5 |      1.89e-59 |   4.387340885346746e-5 |      1.89e-59
+[PASS] CuAu-NaCl 10-point comparison (1D-Theta Arb vs Ewald & Shell): max |Theta - Ewald| = 3.55e-57 (tail bound 1.54e-35), max |Theta - Shell(x>=2)| = 1.08e-34
+[PASS] All 8 printed F(x) values in zc_output.txt match 1D-Theta to < 0.5 ULP
+
+=== 3. PIECE 3 ([8, inf)) INDEPENDENT VERIFICATION & MONOTONICITY CHECK ===
+[PASS] Piece 3 (ZnS-NaCl, x >= 8): c1 = 1, neg_r>1(8) = 0.156991254, tail(8) = 4.0907e-107, lower_bound = 0.843008746
+[PASS] Piece 3 (CuAu-NaCl, x >= 8): c1 = 1, neg_r>1(8) = 0.168311250, tail(8) = 1.4859e-117, lower_bound = 0.831688750
+[PASS] Strict decrease of Fr(x, eta, r) and Gk(x, eta, k) on [0, 2]
+
+ALL PART A INDEPENDENT VERIFICATION CHECKS PASSED.

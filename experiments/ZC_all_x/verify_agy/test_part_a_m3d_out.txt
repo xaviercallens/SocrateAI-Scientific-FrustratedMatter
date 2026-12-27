@@ -1,0 +1,10 @@
+[A_M3d controls] exit=1, FAIL=8
+   [FAIL] C1 first shells of ZnS: [(1.0, 4, -1), (1.632993, 12, -1)]
+   [FAIL] C1 ZnS-NaCl at x = 0 against the verifier: -0.0989850183236 vs 0.054754771; Ewald tail bound 2.629e-15
+   [FAIL] C2 ZnS-NaCl eta 1.0 against 1.3 at x = 0: difference -1.34e-01
+   [FAIL] C2 ZnS-NaCl eta 1.0 against 1.3 at x = 1: difference -1.09e-01
+   [FAIL] C2 ZnS-NaCl eta 1.0 against 1.3 at x = 2: difference -5.89e-02
+   [FAIL] C3 ZnS-NaCl shell sum against Ewald at x = 2: |difference| = 2.10e-01, allowed 2.63e-15; F = -0.0373602670529
+   [FAIL] C3 ZnS-NaCl shell sum against Ewald at x = 5: |difference| = 1.65e-04, allowed 2.63e-15; F = 0.00242620876223
+   [FAIL] C3 ZnS-NaCl shell sum against Ewald at x = 8: |difference| = 3.52e-09, allowed 2.63e-15; F = 0.000277332282308
+[A_M3d cert slice] exit=1

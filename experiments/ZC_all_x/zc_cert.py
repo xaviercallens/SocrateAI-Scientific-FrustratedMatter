@@ -151,6 +151,12 @@ for A, B, ref in PAIRS:
     check(f"C4 {A}-{B} real-space tail at R = 12 dominates the terms 12 < r <= 14", bool(tr > rem) and bool(rem > 0), f"remainder {float(rem.mid()):.3e}, bound {float(tr.mid()):.3e}")
     Pa, Na = shell_groups(A, B, arb(2), rmin=30); rem2 = (Pa + Na) / 2; ts = shell_tail(A, B, 2, R=30)
     check(f"C4 {A}-{B} shell tail at R = 30 dominates the terms 30 < r <= 40 at x = 2", bool(ts > rem2) and bool(rem2 > 0), f"remainder {float(rem2.mid()):.3e}, bound {float(ts.mid()):.3e}")
+    # C8 (version 2, after the cross-family review): reciprocal tail against an actual remainder, and ewald_tail is non-zero
+    rec1 = lambda u0: 4 * PI * (2 / u0) * (-(u0 * u0) / 4).exp(); remk = arb(0); tk = arb(0)
+    for n_ in (A, B):
+        remk += sum((w * Gk(arb(1), arb(1), k) for k, w in ST[n_]["rec"] if k > 30), arb(0))
+        wm, vk, dk = ST[n_]["kt"]; tk += wm * lattice_tail(vk, dk, arb(30), rec1)
+    check(f"C8 {A}-{B} reciprocal tail at K = 30 dominates the terms 30 < k <= 40, and ewald_tail > 0", bool(tk > remk) and bool(remk > 0) and bool(ewald_tail(A, B, arb(1)) > 0), f"remainder {float(remk.mid()):.3e}, bound {float(tk.mid()):.3e}")
     dm = F_point(A, B, "0", drop_rec=True); check(f"C5 mutant {A}-{B}: without the reciprocal sums C1 fails", abs(float(dm.mid()) - ref) > 6e-10, f"{dm.str(8, radius=False)}")
     grp = lambda xq, A=A, B=B: ewald_groups(A, B, qarb(xq), arb(1))
     nb, md, worst, und = certify(grp, T1, Q(9, 10), Q(11, 10), Q(1, 1000), shift=F_point(A, B, "1"))
