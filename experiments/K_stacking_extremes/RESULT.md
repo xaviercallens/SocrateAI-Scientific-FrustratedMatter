@@ -13,10 +13,10 @@ every positive mixture of Gaussians, hence for f_{a,u} with u > 0 at every a and
 `PROPOSITION.md` (finite Fourier analysis, Jacobi's triple product, Jensen and a chord bound; hand proof, tier C).
 
 **What it gives here.** The ABC stacking of given layers is a Bravais lattice (FCC at the ideal spacing, rhombohedral
-otherwise). So hexagonal close packing, at any c/a, and every other stacking of triangular layers, lies strictly
-above a lattice, for all a, u > 0 and densities. P6-10 ("hcp lies above the lower of FCC and BCC", tier X, four
+otherwise). So hexagonal close packing, at any c/a, and every other periodic stacking of triangular layers, lies
+strictly above a lattice, for all a, u > 0 and densities. P6-10 ("hcp lies above the lower of FCC and BCC", tier X, four
 points) then holds **in sign** for all parameters; its sizes (4.453e-6 and so on) stay tier X/Arb as they are. And
-no stacking of triangular layers can be a non-lattice competitor in C8 / N.
+no periodic stacking of triangular layers can be a non-lattice competitor in C8 / N.
 
 ## Frozen predictions
 | Prediction | Outcome | Verdict |
@@ -46,8 +46,11 @@ no stacking of triangular layers can be a non-lattice competitor in C8 / N.
   (-4.63e-6, -9.26e-6, -1.85e-5 at a = 3, 0.9 rho*): at these parameters the difference between stackings comes
   almost entirely from the wide Gaussian. The control shows that the sign of the weights matters; it is not a
   statement about any attractive model.
-- **K1 fault `k1_no_neighbour_rule`.** Both inequalities fail when equal consecutive letters are allowed (323 and
-  5137 violations among words of period 2..6): the hypothesis "consecutive layers differ" is used.
+- **K1 fault `k1_no_neighbour_rule`** (corrected after the merge). When equal consecutive letters are allowed (363 words
+  of period 2..6, 6897 cases), the second inequality fails in 5137 cases: the upper bound uses the hypothesis
+  "consecutive layers differ". The first inequality does not fail: its sum is never negative. The 323 cases counted for
+  K1a are 3-periodic words other than ABC (AAA, AAB, ...), whose sum is positive instead of zero. There the hypothesis
+  is used for the equality case only.
 - **Least gap in K3**: 0.0349 of E(AB) - E(ABC), for ABACBC at a = 16, 2 rho*, u = 2, spacing 0.92 x ideal. Between
   the two extremes the order of two stackings depends on the scale (H105 of the source repository; not re-run here).
 
