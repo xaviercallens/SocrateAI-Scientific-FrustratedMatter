@@ -234,7 +234,16 @@ zero and the pole at $12$. Hence $M_h$ changes sign infinitely often for $h=2,\d
 $11.4453$ and the complex one at $11.5074$: a gap of $0.062$, which is why nothing shows below $10^6$ (the next change is
 not located). For $h\ge10$ the real zero ($11.5145$ at $h=10$, $11.9103$ at $h=46$) lies to the right of every complex
 zero we have certified, and the argument does not conclude; whether $M_h$ keeps its sign for ever is \emph{open}, since
-zeros were searched up to height $2000$ only, in floating point. Landau's argument is the classical one for the Mertens
+zeros were searched up to height $2000$ only, in floating point. \emph{Note added on 27 December 2026, after the version 1.2 draft; not yet accepted by a verifier.}
+A scan up to height $10^6$ followed by a ball-arithmetic certificate finds a complex zero to the right of the real zero
+for $h=10$ ($11.524475+3210.0862\,i$), $h=12$ ($11.621285+143713.306\,i$) and $h=13$ ($11.650345+735838.928\,i$), with
+the same real certificate; if this stands, $M_h$ changes sign infinitely often for these three heights as well. A second
+model family recomputed the three zeros and the real certificates with its own code, but its review was interrupted
+before any report was written, so the claim is \emph{provisional}. Nothing was found for $h\ge14$ up to $10^6$:
+undecided. A proof for all eighteen heights (Voronin's universality theorem with Rouch\'e's and Landau's) has been
+written by the producer and is \emph{unverified}; it is not used anywhere in this paper. The frozen prediction for
+this round was missed in part (it also named $h=14,16,18$). Files: experiments \texttt{L4\_high\_h} and
+\texttt{L5\_all\_heights} of the companion repository. Landau's argument is the classical one for the Mertens
 function; no novelty is claimed beyond the computation for these series. \emph{Review.} The idea of using Landau's
 theorem came from the second model family while it checked the count; we then wrote the certificate, and it re-derived
 the argument, certified the eight complex zeros again directly on $Z_h$ with its own code, recomputed the real zeros, and
