@@ -5,3 +5,4 @@
 - [ ] Add sigma_dom table to P6 physical implications once verified.
 - [ ] Quasicrystal and 4D orders (upstream roadmap items 4-5).
 - [x] Decide with Xav: push this repo (done: the repository is public).
+- [ ] Track Q (charged honeycomb, 27 Dec 2026): independent verification by another family owed (VERIFY.md); the "dyadic 4A2 crystal" stays blocked until a lattice definition is given.
