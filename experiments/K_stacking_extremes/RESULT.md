@@ -74,3 +74,28 @@ article 3 draft C: the proof needs positive weights); no real material. Not clai
 2. A reading of the two papers above to decide whether the statement is in the literature.
 3. Owner's decision: whether the article sentence on hexagonal close packing and the row P6-10 are reworded, and
    whether FOUNDATIONS gets an entry. **Nothing was changed in the article, in P6 or in FOUNDATIONS.**
+
+## After the cross-family reading (27 Dec 2026)
+`VERIFY.md` is now written: one run of `agy` (Gemini Carbon, High) on commit `5c1041a`, verdict `accept_with_notes`;
+its full text is `V2_agy/REPORT.md`. Item 1 of "Owed" is done for the text as it was at that commit. No tier is set
+or promoted. What the text above gets wrong or leaves out, apart from the remark already corrected:
+
+- **Two printed bounds are rounded the wrong way.** "least value / x^4 >= 0.002548" and "least absolute value / x^4
+  >= 0.166667" come from `k_output.txt`, where the number after ">=" is rounded to six decimals, upwards in both
+  cases. The exact least values are 0.0025476083... (ABACBC, x = 19/20) and 1/6 + 2.6e-17 (ABABABABABAC, x = 1/20).
+  Both lie in the registered windows ([0.0025, 0.0026]; 1/6 within 1e-4). `kcheck.py` and its outputs are those of
+  the registered run and are not changed.
+- **"P6-10 then holds in sign for all parameters"** needs "at the ideal spacing", as the preregistration says: at
+  another c/a the ABC stacking of the same layers is rhombohedral, not FCC, and this track does not compare hcp at
+  that c/a with FCC or BCC. And "every alpha, every layer spacing, every in-plane scale" means positive ones.
+- **Mixtures of Gaussians.** The statement needs a measure that is not zero and convergent sums; the precise form
+  and its proof are in the section added at the end of `PROPOSITION.md`. The two-Gaussian family f_{a,u}, u > 0, is
+  not concerned.
+- **Limits of the checks (verifier's finding F5-1, not re-run by the producer).** K1a and K1b pass when there is no
+  violation; they do not test the registered values of the least sums (the values are printed and were read by
+  hand). K3, K4 and K5 see only differences of energies between stackings, K5 at u = 1 only: an error in the
+  energy that keeps these differences would not be seen by `kcheck.py`. The verifier checked the formulas of
+  `klib.py` by reading them.
+- **Still owed.** The reading of Betermin-Petrache and of Coulangeon-Schurmann; a second reading of the complements
+  added to `PROPOSITION.md` after this one.
+

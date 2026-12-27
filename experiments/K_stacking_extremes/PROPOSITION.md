@@ -82,3 +82,42 @@ distance whose sums converge (Bernstein), and in particular for f_{a,u} of FOUND
 | 1, 3, 4, 5 | elementary (finite Fourier analysis, Jensen, chord bound) | K1: both inequalities and both equality cases, exact, 1365 words, 19 values of x |
 | 2 | Jacobi triple product (tier L) | not separately; K1 would see a wrong sign |
 | corollary | Poisson summation (tier L) | K2: the layer formula against p6lib and plain enumeration; K3: the order on a grid, certified |
+
+## Complements after the cross-family reading (27 Dec 2026)
+The reading by a model of another family (`VERIFY.md`, `V2_agy/REPORT.md`) found no error in the statement and asked
+for the fills below. The text above is left as it was. **These complements are producer text again: the verifier
+has not read them.**
+
+**Step 1, notation.** In F_a(j) the sum runs over the positions m in Z/L and the exponent is -2 pi sqrt(-1) m j / L.
+
+**Step 2, strict convexity without differentiating an infinite product.** Write Phi_n(u) = (1 - x^(2n)) (1 + 2
+x^(2n-1) u + x^(4n-2)). On [-1, 1] its least value is Phi_n(-1) = (1 - x^(2n)) (1 - x^(2n-1))^2, a number of (0, 1)
+(the text above gave (1 - x^(2n-1))^2, which forgets the first bracket; positivity is not affected). Let
+f = Phi_1 Phi_2 and g_N = Phi_3 ... Phi_N. On [-1, 1]: f > 0 and f' > 0 (a product of two positive increasing affine
+functions), f'' = 8 x^4 (1 - x^2)(1 - x^4) > 0 (a constant); g_N > 0, g_N' >= 0, g_N'' >= 0 (a product of positive,
+non-decreasing, convex polynomials). Since every Phi_n(-1) is in (0, 1) and sum_n (x^(2n) + 2 x^(2n-1)) converges,
+the numbers g_N(-1) decrease to a limit gamma > 0. So, with c = f'' gamma > 0,
+
+    (f g_N)'' = f'' g_N + 2 f' g_N' + f g_N'' >= f'' g_N(-1) >= c     on [-1, 1], for every N.
+
+Hence u -> f(u) g_N(u) - c u^2 / 2 is convex on [-1, 1] for every N, and so is its pointwise limit Theta(u) - c u^2/2.
+Theta is strictly convex. (The partial products converge to Theta at every u of [-1, 1] because sum_n x^n converges.)
+
+**Corollary, the shift.** tau is the shift between two *different* positions: 3 tau is in Lambda and tau is not.
+Poisson summation gives, with Lambda* the dual lattice,
+
+    theta_0(alpha) - theta_tau(alpha) = (pi / (alpha covol Lambda)) sum_{xi in Lambda*} exp(-pi^2 |xi|^2 / alpha) (1 - cos(2 pi xi.tau)),
+
+a sum of non-negative terms, and one of them is positive because tau is not in Lambda (some xi has xi.tau not an
+integer). The statement is for alpha > 0, h > 0 and a positive scale.
+
+**Corollary, mixtures.** The precise statement is: let mu be a positive measure on (0, infinity), not zero, let
+phi(r^2) = integral of exp(-alpha r^2) d mu(alpha), and suppose the energy of the stacking AB for phi is finite. Then
+E(ABC) <= E(s) <= E(AB) for phi, with equality only for the cubic, resp. hexagonal, stacking. Proof: write the energy
+per particle as a sum over the *other* particles, so that every term exp(-alpha |q - p|^2) is positive; by Tonelli
+the sum and the integral may be exchanged, E^phi(s) = integral of E_s(alpha) d mu(alpha), where E_s(alpha) > 0 is
+the Gaussian energy above. Since E_s(alpha) <= E_AB(alpha) for every alpha, all these integrals are finite, and the
+differences E^phi(s) - E^phi(ABC), E^phi(AB) - E^phi(s) are integrals of functions that are >= 0, and > 0 at every
+alpha when s is not cubic, resp. not hexagonal; mu is not zero, so they are > 0. Without "not zero" the equality
+cases fail (phi = 0), and without convergence the statement has no meaning (phi(r^2) = r^(-2) has divergent sums in
+dimension 3). For f_{a,u} with a > 0 and u > 0 the measure has two atoms and only finite sums are exchanged.
