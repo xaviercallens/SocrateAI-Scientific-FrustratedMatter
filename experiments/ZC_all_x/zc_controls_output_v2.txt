@@ -1,0 +1,32 @@
+NaCl: 165 real shells to r = 14, 1335 to r = 40, 20 reciprocal radii
+CsCl: 198 real shells to r = 14, 1602 to r = 40, 21 reciprocal radii
+ZnS: 142 real shells to r = 14, 1152 to r = 40, 48 reciprocal radii
+CuAu: 279 real shells to r = 14, 2268 to r = 40, 41 reciprocal radii
+[PASS] C1 first shells of ZnS: [(1.0, 4, -1), (1.632993, 12, 1)]
+[PASS] C1 first shells of CuAu: [(1.0, 8, -1), (1.0, 4, 1), (1.414214, 6, 1)]
+[PASS] C7 pair NaCl/CsCl reproduces track W: D(0) = 0.0075550892189031, D(1) = 0.0069283596374782120
+[PASS] C1 ZnS-NaCl at x = 0 against the verifier: 0.0547547706222 vs 0.054754771; Ewald tail bound 2.629e-15
+[PASS] C2 ZnS-NaCl eta 1.0 against 1.3 at x = 0: difference 6.07e-60
+[PASS] C2 ZnS-NaCl eta 1.0 against 1.3 at x = 1: difference 3.11e-61
+[PASS] C2 ZnS-NaCl eta 1.0 against 1.3 at x = 2: difference 5.29e-60
+[PASS] C3 ZnS-NaCl shell sum against Ewald at x = 2: |difference| = 5.22e-35, allowed 2.63e-15; F = 0.0335221312328
+[PASS] C3 ZnS-NaCl shell sum against Ewald at x = 5: |difference| = 2.66e-60, allowed 2.63e-15; F = 0.00435183150930
+[PASS] C3 ZnS-NaCl shell sum against Ewald at x = 8: |difference| = 5.89e-62, allowed 2.63e-15; F = 0.000292909841602
+[PASS] C4 ZnS-NaCl real-space tail at R = 12 dominates the terms 12 < r <= 14: remainder 8.315e-64, bound 1.837e-06
+[PASS] C4 ZnS-NaCl shell tail at R = 30 dominates the terms 30 < r <= 40 at x = 2: remainder 1.002e-23, bound 3.688e-17
+[PASS] C8 ZnS-NaCl reciprocal tail at K = 30 dominates the terms 30 < k <= 40, and ewald_tail > 0: remainder 2.347e-100, bound 3.622e-08
+[PASS] C5 mutant ZnS-NaCl: without the reciprocal sums C1 fails: 0.052432820
+[PASS] C6 mutant ZnS-NaCl: planted sign change is NOT certified on [0.9, 1.1]: 813 boxes undecided, 126 certified
+[PASS] C1 CuAu-NaCl at x = 0 against the verifier: 0.0765986158956 vs 0.076598616; Ewald tail bound 1.541e-35
+[PASS] C2 CuAu-NaCl eta 1.0 against 1.3 at x = 0: difference 3.11e-61
+[PASS] C2 CuAu-NaCl eta 1.0 against 1.3 at x = 1: difference 9.02e-60
+[PASS] C2 CuAu-NaCl eta 1.0 against 1.3 at x = 2: difference -1.56e-60
+[PASS] C3 CuAu-NaCl shell sum against Ewald at x = 2: |difference| = 1.08e-34, allowed 6.11e-29; F = 0.0446474814725
+[PASS] C3 CuAu-NaCl shell sum against Ewald at x = 5: |difference| = 1.90e-60, allowed 1.54e-35; F = 0.00503346655591
+[PASS] C3 CuAu-NaCl shell sum against Ewald at x = 8: |difference| = 3.49e-62, allowed 1.54e-35; F = 0.000309790697025
+[PASS] C4 CuAu-NaCl real-space tail at R = 12 dominates the terms 12 < r <= 14: remainder 1.503e-63, bound 2.028e-21
+[PASS] C4 CuAu-NaCl shell tail at R = 30 dominates the terms 30 < r <= 40 at x = 2: remainder 1.486e-23, bound 1.659e-19
+[PASS] C8 CuAu-NaCl reciprocal tail at K = 30 dominates the terms 30 < k <= 40, and ewald_tail > 0: remainder 6.331e-100, bound 3.622e-08
+[PASS] C5 mutant CuAu-NaCl: without the reciprocal sums C1 fails: 0.071112490
+[PASS] C6 mutant CuAu-NaCl: planted sign change is NOT certified on [0.9, 1.1]: 814 boxes undecided, 128 certified
+failed: []
