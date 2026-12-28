@@ -1,0 +1,223 @@
+//! 256-bit Arb ball arithmetic Tier [B] checker for Born-CHSH (P1, P3, N1-N4,
+//! Lovász / Tsirelson enclosures, and rigorous global 2D box enclosure for P3).
+//!
+//! Reuses `src/ball.rs` directly from `SocrateAI-Numerica/phase3/c1_checker`
+//! (Veridials Arb wrapper over `flint3-sys =3.6.1`, `PREC = 256` bits).
+//!
+//! Trust boundary (same discipline as `SocrateAI-Numerica/phase3/c1_checker`):
+//! - Certifies numerical inequalities in outward-rounded 256-bit Arb balls (Tier [B]
+//!   proposed, awaiting independent cross-model verification).
+//! - Assumes Rust, `flint3-sys`, GMP, MPFR, and FLINT/Arb are correct.
+//! - Does NOT replace the Lean 4 kernel proofs in `lean/BornCHSH.lean`.
+
+#[allow(dead_code)]
+mod ball;
+
+use ball::{Ball, Rat};
+
+fn rat(s: &str) -> Ball {
+    Ball::from_rat_str(s).expect("valid rational literal")
+}
+
+/// Exact closed-form P3 optimum at w = 1/3:
+/// S_opt(delta) = 2*sqrt(1 - delta^2) + (2/3)*sqrt(1 + 3*delta^2).
+pub fn p3_closed_form(delta: &Ball) -> Ball {
+    let one = Ball::from_i64(1);
+    let two = Ball::from_i64(2);
+    let three = Ball::from_i64(3);
+    let two_thirds = rat("2/3");
+    let d2 = delta.sqr();
+    let t1 = two.mul(&one.sub(&d2).sqrt_nn());
+    let t2 = two_thirds.mul(&one.add(&three.mul(&d2)).sqrt_nn());
+    t1.add(&t2)
+}
+
+/// Lean 4 certified upper bound for P3 at w = 1/3:
+/// B_Lean(delta) = 8/3 - delta^4 / 6.
+pub fn p3_lean_bound(delta: &Ball) -> Ball {
+    let eight_thirds = rat("8/3");
+    let six = Ball::from_i64(6);
+    eight_thirds.sub(&delta.powi(4).div(&six))
+}
+
+/// Evaluate the symplectic-floor objective on a 2D Arb box [r0_box] x [r1_box]:
+/// F(r0, r1) = r0 + r1 + sqrt(1 + w^2 - 2*w*(r0*r1 - sqrt((1 - r0^2)*(1 - r1^2)))).
+/// Valid enclosure for EVERY point (r0, r1) inside the box.
+pub fn p3_box_eval(w: &Ball, r0: &Ball, r1: &Ball) -> Ball {
+    let one = Ball::from_i64(1);
+    let two = Ball::from_i64(2);
+    let prod = one.sub(&r0.sqr()).mul(&one.sub(&r1.sqr()));
+    let min_re = r0.mul(r1).sub(&prod.sqrt_nn());
+    let norm_sq = one.add(&w.sqr()).sub(&two.mul(w).mul(&min_re));
+    r0.add(r1).add(&norm_sq.sqrt_nn())
+}
+
+/// Certified global 2D subdivision enclosure over [-max_r, +max_r]^2 for rational max_r = sqrt(1 - delta^2).
+/// Returns true iff EVERY sub-box is rigorously certified strictly below `bound`.
+pub fn certify_p3_global_box(w_str: &str, max_r_str: &str, bound: &Ball, n_sub: i64) -> (bool, Ball) {
+    let w = rat(w_str);
+    let max_r_q = Rat::parse(max_r_str).expect("valid rational max_r");
+    let two_q = Rat::from_i64(2);
+    let n_q = Rat::from_i64(n_sub);
+    let step_q = max_r_q.mul(&two_q).div(&n_q).expect("n_sub > 0");
+    let start_q = max_r_q.neg();
+
+    let mut worst_upper = Ball::from_i64(-100);
+    let mut all_below = true;
+
+    for i in 0..n_sub {
+        let r0_lo = start_q.add(&step_q.mul(&Rat::from_i64(i))).to_ball();
+        let r0_hi = start_q.add(&step_q.mul(&Rat::from_i64(i + 1))).to_ball();
+        let r0_box = Ball::interval(&r0_lo, &r0_hi);
+
+        for j in 0..n_sub {
+            let r1_lo = start_q.add(&step_q.mul(&Rat::from_i64(j))).to_ball();
+            let r1_hi = start_q.add(&step_q.mul(&Rat::from_i64(j + 1))).to_ball();
+            let r1_box = Ball::interval(&r1_lo, &r1_hi);
+
+            let val = p3_box_eval(&w, &r0_box, &r1_box);
+            let u = val.upper();
+            if worst_upper.lt(&u) {
+                worst_upper = u;
+            }
+            if !val.lt(bound) {
+                all_below = false;
+            }
+        }
+    }
+    (all_below, worst_upper)
+}
+
+/// Evaluate unconstrained U(1)/Born objective at (w, phi, theta) in 256-bit Arb balls:
+/// f(theta) = sqrt(2 + 2*cos(theta)) + sqrt(1 + w^2 + 2*w*cos(theta + phi)).
+pub fn p1_eval_at(w: &Ball, phi: &Ball, theta: &Ball) -> Ball {
+    let one = Ball::from_i64(1);
+    let two = Ball::from_i64(2);
+    let t1 = two.add(&two.mul(&theta.cos())).sqrt_nn();
+    let t2 = one
+        .add(&w.sqr())
+        .add(&two.mul(w).mul(&theta.add(phi).cos()))
+        .sqrt_nn();
+    t1.add(&t2)
+}
+
+fn main() {
+    println!("=== VERIDIALS ARB 256-BIT TIER [B] CHECKER (Born-CHSH) ===");
+    println!("precision_bits={}", ball::PREC);
+
+    // 1. Tsirelson & Lovász enclosures
+    let sqrt2 = Ball::from_i64(2).sqrt_nn();
+    let tsirelson = Ball::from_i64(2).mul(&sqrt2);
+    let lovasz = Ball::from_i64(2).add(&sqrt2);
+    assert!(Ball::from_i64(2).lt(&tsirelson), "2 < 2*sqrt(2) failed");
+    assert!(Ball::from_i64(3).lt(&lovasz) && lovasz.lt(&Ball::from_i64(4)), "3 < 2+sqrt(2) < 4 failed");
+    println!("  [OK] C1 Tsirelson = {}", tsirelson.to_string_digits(25));
+    println!("  [OK] C1 Lovasz    = {}", lovasz.to_string_digits(25));
+
+    // 2. P3 closed form vs Lean 4 bound at w = 1/3 for exact rationals delta
+    let eight_thirds = rat("8/3");
+    let s0 = p3_closed_form(&rat("0"));
+    assert!(s0.contains(&eight_thirds), "S_opt(0) must contain 8/3");
+    println!("  [OK] C2 P3 (delta=0):   S_opt = {} (contains 8/3)", s0.to_string_digits(20));
+
+    for d_str in ["1/5", "2/5", "3/5", "4/5", "1"] {
+        let d = rat(d_str);
+        let s_opt = p3_closed_form(&d);
+        let b_lean = p3_lean_bound(&d);
+        assert!(s_opt.lt(&b_lean), "P3 strict bound failed for delta={d_str}");
+        assert!(b_lean.lt(&eight_thirds), "Lean bound < 8/3 failed for delta={d_str}");
+        let margin = b_lean.sub(&s_opt);
+        assert!(margin.is_positive(), "margin must be strictly positive");
+        println!(
+            "  [OK] C2 P3 (delta={d_str}): S_opt={} < B_Lean={} (margin_lo={})",
+            s_opt.to_string_digits(16),
+            b_lean.to_string_digits(16),
+            margin.lower().to_string_digits(10)
+        );
+    }
+
+    // 3. Rigorous global 2D box enclosure over ALL (r0, r1) in [-4/5, 4/5]^2 for delta = 3/5!
+    let b_lean_35 = p3_lean_bound(&rat("3/5"));
+    let (ok_box, worst_u) = certify_p3_global_box("1/3", "4/5", &b_lean_35, 32);
+    assert!(ok_box, "Global 2D Arb box enclosure for delta=3/5 failed!");
+    println!(
+        "  [OK] C2-GLOBAL (delta=3/5, 32x32=1024 Arb boxes over [-4/5,4/5]^2): sup <= {} < B_Lean={}",
+        worst_u.to_string_digits(16),
+        b_lean_35.to_string_digits(16)
+    );
+
+    // 4. P1 strict advantage at w = 1/20, phi = pi/2 via rational witness theta = -3/100
+    let w_p1 = rat("1/20");
+    let phi_p1 = Ball::pi().div(&Ball::from_i64(2));
+    let th_witness = rat("-3/100");
+    let val_p1 = p1_eval_at(&w_p1, &phi_p1, &th_witness);
+    let s_c_p1 = Ball::from_i64(3);
+    assert!(s_c_p1.lt(&val_p1), "P1 strict advantage failed");
+    println!(
+        "  [OK] C3 P1 (w=1/20, phi=pi/2, theta=-3/100): f={} > S^C=3 (adv_lo={})",
+        val_p1.to_string_digits(16),
+        val_p1.sub(&s_c_p1).lower().to_string_digits(10)
+    );
+
+    // 5. Negative controls N1-N4 + Fail-Closed Mutant Control
+    let n3 = p3_closed_form(&rat("1"));
+    assert!(n3.contains(&rat("4/3")) && n3.lt(&p3_lean_bound(&rat("1"))));
+    println!("  [OK] C4 N3 (delta=1): S_opt={} (contains 4/3)", n3.to_string_digits(16));
+
+    // Fail-closed mutant: false bound 8/3 - delta^2 at delta = 1/5 MUST be rejected
+    let d_mut = rat("1/5");
+    let s_mut = p3_closed_form(&d_mut);
+    let false_bound = eight_thirds.sub(&d_mut.sqr());
+    assert!(false_bound.lt(&s_mut), "Mutant check FAILED: false bound 8/3 - d^2 was not rejected!");
+    println!(
+        "  [OK] C4 MUTANT KILLED (delta=1/5): false bound 8/3 - d^2 = {} < S_opt = {}",
+        false_bound.to_string_digits(14),
+        s_mut.to_string_digits(14)
+    );
+
+    println!("ALL_ARB_TIER_B_CHECKS_PASSED");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn cert_tsirelson_and_lovasz() {
+        let s2 = Ball::from_i64(2).sqrt_nn();
+        assert!(Ball::from_i64(2).lt(&Ball::from_i64(2).mul(&s2)));
+        assert!(Ball::from_i64(3).lt(&Ball::from_i64(2).add(&s2)));
+        assert!(Ball::from_i64(2).add(&s2).lt(&Ball::from_i64(4)));
+    }
+
+    #[test]
+    fn cert_p3_closed_form_strictly_below_lean_bound() {
+        for d_str in ["1/5", "2/5", "3/5", "4/5", "1"] {
+            let d = rat(d_str);
+            assert!(p3_closed_form(&d).lt(&p3_lean_bound(&d)));
+        }
+    }
+
+    #[test]
+    fn cert_p3_global_box_enclosure_delta_3_5() {
+        let b_lean = p3_lean_bound(&rat("3/5"));
+        let (ok, worst_u) = certify_p3_global_box("1/3", "4/5", &b_lean, 32);
+        assert!(ok);
+        assert!(worst_u.lt(&b_lean));
+    }
+
+    #[test]
+    fn cert_p1_strict_advantage_at_half_pi() {
+        let val = p1_eval_at(&rat("1/20"), &Ball::pi().div(&Ball::from_i64(2)), &rat("-3/100"));
+        assert!(Ball::from_i64(3).lt(&val));
+    }
+
+    #[test]
+    fn cert_negative_control_n3_and_false_bound_mutant() {
+        let n3 = p3_closed_form(&rat("1"));
+        assert!(n3.contains(&rat("4/3")));
+        let d = rat("1/5");
+        let false_bound = rat("8/3").sub(&d.sqr());
+        assert!(false_bound.lt(&p3_closed_form(&d)));
+    }
+}

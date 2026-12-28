@@ -28,3 +28,11 @@ Enregistrement de toutes les erreurs rencontrées et corrigées (`AGENTS.md` rè
   5. Avertissement linter `unused variable hw` dans `born_series_resistance_necessary` → renommé `_hw`.
 - Rebuild final : `lake build BornCHSH` → `Build completed successfully (3059 jobs)`, **0 erreur, 0 avertissement**, SHA-256 `9823ec8867ae59e960344120673abd06eb42a4b1619aa239e5817d5b4e2dda55`.
 - Mutants Parties 7–8 : **2/2 tués** (`M7_p7_weaken_iff_le`, `M8_p8_lovasz_tighter`), soit **8/8 tués** au total sur `BornCHSH.lean`.
+
+## 28 déc. 2026 — Audit `DoubleFieldTheory` et mini-checker Rust Arb 256 bits (`arb_checker/`)
+- Audit `Agora-LeanMaster/DoubleFieldTheory` : 13 fichiers, 173 théorèmes, 0 `sorry` après retrait des commentaires (20 occurrences brutes = docstrings). Compilation verbatim Lean `4.26.0` OK pour `OddMetricInvariance.lean` (`[propext, Quot.sound]`) et `RationalTDuality.lean`.
+- Build `arb_checker/` (`flint3-sys = "=3.6.1"`, `CARGO_TARGET_DIR` en scratch, `taskset -c 2,3 nice -n 10`) — **2 incidents d'infrastructure rencontrés et résolus** :
+  1. Première passe (`cargo test --release`) arrêtée par la limite de 600 s du runner après compilation complète de `gmp-mpfr-sys` et de 2 618 fichiers `.o` de FLINT.
+  2. Reprise incrémentale de `make -C .../flint -j2 libflint.a` : échec `ar: error reading build/fmpz_mpoly_merged.o: file truncated` (fichier en cours d'écriture lors de l'arrêt précédent). Suppression de `build/fmpz_mpoly_merged.o` et `libflint.a`, reconstruction de `libflint.a` en quelques secondes.
+- Exécution finale (`cargo test --release && cargo run --release`) : **5/5 tests passés en 0,01 s**, `ALL_ARB_TIER_B_CHECKS_PASSED` (0 warning, 0 erreur) ; `C2-GLOBAL` certifié sur 1 024 boîtes Arb 2D ; mutant fail-closed tué à $\delta = 1/5$.
+

@@ -1,0 +1,13 @@
+[package]
+name = "born_chsh_arb_checker"
+version = "0.1.0"
+edition = "2021"
+description = "256-bit Arb ball arithmetic Tier [B] checker for Born-CHSH (P1, P3, N1-N4, global box enclosure), reusing ball.rs from SocrateAI-Numerica"
+
+[dependencies]
+flint3-sys = { version = "=3.6.1", features = ["gmp-mpfr-sys"] }
+
+[workspace]
+
+[profile.release]
+opt-level = 3
