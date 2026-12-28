@@ -94,9 +94,20 @@
 - **Validation croisée Python stdlib (`tools/born_tlm_rigidity_check.py` + `tests/test_born_tlm_rigidity.py`)** : 500 quadruples aléatoires `H`-unitaires (graine `20261228`) + témoins exacts, **4/4 tests pytest verts**.
 - **Inventaire global modulaire** : **13 modules Lean 4** tous `≤ 390` lignes (**158 théorèmes propres, `0` quarantaine**).
 
-## 11. Limites et demande de vérification indépendante
+## 11. Phase 10 : Théorème universel de relèvement symplectique `BornUniversalLift`, Arb C8 & manuscrit (`PAPER_DRAFT.md`, **proposed tier A / B**)
+- Préréglage figé : `prereg/P_BORN_UNIVERSAL_SYMPLECTIC_LIFT.md` (SHA-256 `eb20ac77bf19963236e6e4e25f4f0e28e99cda001749b3171562e01c07e0edeb`).
+- `lean/BornUniversalLift.lean` (283 lignes, **14 théorèmes**, `0 sorry`, 0 warning, axiomes `[propext, Classical.choice, Quot.sound]`, **5/5 mutants tués** → **46/46 mutants tués** au total) :
+  - **Rotation algébrique $SO(2) \cong U(1)$ (`rotCS`)** : `H_rotCS_self`, `rotCS_unit`, `eta_rotCS_left`, `omega_rotCS_left` sans aucune trigonométrie.
+  - **Théorème universel (`born_universal_symplectic_lift`)** : pour TOUTE matrice de Bell bipartite finie `M : Fin m → Fin n → ℝ` et toute borne de Tsirelson `bellEta M u v ≤ C`, on obtient automatiquement `(bellEta M u v)² + (bellOmega M u v)² ≤ C²`, l'annulation symplectique à saturation (`born_universal_saturation_forces_omega_zero`), l'orbite complète `(c·C, -s·C)` sur le cercle (`born_universal_circle_orbit`), et la monogamie universelle (`born_universal_monogamy`, `C² ≤ 2 L² ∧ |B_ω| > L ⇒ |B_η| < L`).
+  - **Instanciations immédiates** : 6-cycle Braunstein–Caves (`born_six_cycle_symplectic_circle` : `S_{η,6}² + S_{ω,6}² ≤ 27`, `born_six_cycle_monogamy` : `|S_{ω,6}| > 4 ⇒ |S_{η,6}| < 4`) et 4-cycle pondéré sous le seuil des résistances en série (`born_weighted_series_symplectic_circle` : `S_{η,w}² + S_{ω,w}² ≤ (u + v + t - w)²`).
+- **Extension Arb 256 bits C8** (`arb_checker/src/main.rs`, 395 lignes, **9/9 tests PASS en 0,01 s**, `ALL_ARB_TIER_B_CHECKS_PASSED`) : certifie le cercle du 6-cycle `27` (mutant `26` tué), la monogamie `|S_{ω,6}| > 4 ⇒ |S_{η,6}| < 4` et l'orbite `(8/3)² = 64/9`.
+- **Validation croisée Python stdlib** (`tools/born_universal_lift_check.py` + `tests/test_born_universal_lift.py`) : 500 tirages aléatoires + orbites exactes 6-cycle & `(1,1,1,1/3)`, **3/3 tests pytest verts**.
+- **Manuscrit synthétique** : `experiments/EPR_born_chsh/PAPER_DRAFT.md` (index complet des **14 modules Lean 4**, **172 théorèmes propres**, 0 quarantaine, frontières bibliographiques et épistémologiques explicites).
+
+## 12. Limites et demande de vérification indépendante
 - Les modules `Born*` et `arb_checker/` ont uniquement subi l'auto-audit du producteur (`agy` / Gemini) : **une vérification indépendante par une autre famille de modèles (Claude Code / Hermes via AMCP + PRs V1) est requise avant toute promotion officielle aux tiers `[A]` / `[B]` (`H-TIER`)**.
 - L'exécution GPU effective sur la Tesla T4 (`socreateai-agora-hermes-node1`) relève de la souveraineté humaine (`H-GCP`, label `agora:t4` non posé automatiquement).
+
 
 
 
