@@ -36,3 +36,15 @@ Enregistrement de toutes les erreurs rencontrées et corrigées (`AGENTS.md` rè
   2. Reprise incrémentale de `make -C .../flint -j2 libflint.a` : échec `ar: error reading build/fmpz_mpoly_merged.o: file truncated` (fichier en cours d'écriture lors de l'arrêt précédent). Suppression de `build/fmpz_mpoly_merged.o` et `libflint.a`, reconstruction de `libflint.a` en quelques secondes.
 - Exécution finale (`cargo test --release && cargo run --release`) : **5/5 tests passés en 0,01 s**, `ALL_ARB_TIER_B_CHECKS_PASSED` (0 warning, 0 erreur) ; `C2-GLOBAL` certifié sur 1 024 boîtes Arb 2D ; mutant fail-closed tué à $\delta = 1/5$.
 
+## 28 déc. 2026 — Phases 3, 4 et 5 (`BornDFTBridge.lean`, `BornCHSH_Phi.lean`, `lean_corpus_gate.py`, boucle ASH)
+- Préréglages figés avant codage : `prereg/P_BORN_DFT_BRIDGE.md` (`893da7ba…`), `prereg/P_BORN_PHI_P1_P2.md` (`7686c0c5…`).
+- Phase 3 (`BornDFTBridge.lean` + `OddMetricInvariance.lean` verbatim) : compilation du premier coup (`lake build OddMetricInvariance BornDFTBridge`, `EXIT=0`, 0 erreur, 0 warning, 15 théorèmes, axiomes `[propext, Classical.choice, Quot.sound]`).
+- Phase 4 (`BornCHSH_Phi.lean`, P1 + P2 + N1–N3) — **2 erreurs tactiques mineures au premier build** :
+  1. L. 273 (`born_phi_dimensional_collapse`) : `rw [H_J_invariant]` réécrivait `H (J v0) (J v1)` avant `H (J v0) (J v0)` → précisé `rw [H_J_invariant v0 v0, H_J_invariant v1 v1, ...]`.
+  2. L. 373 (`born_phi_pi_eq_bornWeighted`) : ordre des paramètres de `BornCHSH.bornWeighted` est `(w3, w1, w2, w4)` (terme `u` sur `eta u1 v0`) → aligné l'énoncé sur `bornWeighted w3 w1 w2 w4`.
+  - Rebuild : `lake build BornCHSH_Phi` → `Build completed successfully (3060 jobs)`, 0 erreur, 0 warning, 17 théorèmes, axiomes `[propext, Classical.choice, Quot.sound]`.
+- Suite de mutation (Phases 3 + 4) : **10/10 mutants tués** (`DFT_M1..M5` + `PHI_M1..M5`, tous `rc=1`).
+- Phase 5 (`tools/lean_corpus_gate.py`) : `--self-test` 5/5 PASS ; audit strict sur `experiments/EPR_born_chsh/lean/` (6 fichiers, 99 thms, 0 quarantaine) et multi-dépôts (198 fichiers, 814 thms, 0 quarantaine).
+- Incident ASH `egm-verify` sur VM distante : écriture par défaut vers `/mnt/disks/disk-socrateai-local-1/agora_control/egm_goldfish_verifier` (`PermissionError`, disque T4 absent). Résolu en passant `AGORA_CONTROL_ROOT` et `--work-dir` vers `scratch/` (`status: pass`, `drift_clean: true`, `receipt_sha256: 9bd8f7b0…`).
+
+

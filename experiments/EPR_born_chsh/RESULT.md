@@ -41,12 +41,27 @@
   - **C4 (N3 + mutant fail-closed)** : inclusion de $4/3$ à $\delta = 1$ ; le mutant de borne fausse $8/3 - \delta^2$ à $\delta = 1/5$ est rejeté (`2.6266666666667 < S_opt = 2.6651254771771`).
 - **Frontière de confiance** : suppose la correction du compilateur Rust et de la bibliothèque C FLINT/Arb 3.6.1 ; **proposed tier B** uniquement tant qu'un vérificateur indépendant n'a pas rejoué `cargo test --release`.
 
-## 5. Audit du pont `Agora-LeanMaster/DoubleFieldTheory` ↔ `BornCHSH.lean`
-- Enregistré dans `AUDIT_DOUBLEFIELDTHEORY_BRIDGE.md` (SHA-256 `3dc674926f9a488e165ce36f81d0d586ebe38ed610af7352ac5cc10ac24553a8`) et planifié dans `IMPLEMENTATION_PLAN.md` et `ROADMAP.md`.
-- **13 fichiers, 173 théorèmes, 0 `sorry`** (audit statique après retrait des commentaires) ; compilation verbatim vérifiée en Lean `4.26.0` pour `OddMetricInvariance.lean` (`[propext, Quot.sound]`, sans `Classical.choice`) et `RationalTDuality.lean`.
-- Plongement canonique `embed : GenVec2 → BornVec` préservant $\eta$ et identifiant `factorizedT1 ∘ factorizedT2` à `BornCHSH.J` ; le cisaillement de champ $B$ `bShear b` de $O(2,2;\mathbb{Z})$ préserve $\eta$ tout en injectant un décalage symplectique $2b(x_1 y_2 - x_2 y_1)$ sur $\omega$, reliant directement le $B$-field au plancher $\delta > 0$ de P3.
+## 5. Pont formel Lean 4 `Agora-LeanMaster/DoubleFieldTheory` ↔ `BornCHSH.lean` (Phase 3, **proposed tier A**)
+- Préréglage figé : `prereg/P_BORN_DFT_BRIDGE.md` (SHA-256 `893da7ba624c2b5a53cfc516f1845d301a46e4f72cab82f357f53ae269d16d53`) ; audit : `AUDIT_DOUBLEFIELDTHEORY_BRIDGE.md` (`3dc67492…`).
+- Modules compilés sous Lean `4.26.0` + Mathlib `v4.26.0` (`lake build OddMetricInvariance BornDFTBridge` : **0 erreur, 0 warning**) :
+  - `lean/OddMetricInvariance.lean` (verbatim `Agora-LeanMaster`, SHA-256 `cb8f9417db7544a64dbdac1d5ecd1bf34eabc78626c6b64097d0fe18eac32d0c`, 9 thms) : validé également par ASH `agora-ctl lean-verify` (`status: pass`, axiomes `[propext, Quot.sound]`).
+  - `lean/BornDFTBridge.lean` (SHA-256 `2484d9b852c810b4e8ee15b0ad5defaf4412dc46ff298d2aff5ee3e256b8d708`, **15 théorèmes**, `0 sorry`, axiomes `[propext, Classical.choice, Quot.sound]`, **5/5 mutants tués**) : certifie `embed_eta`, `embed_T1_T2_eq_J`, l'invariance compacte de `bornCHSHOf` sous `T1`/`T2`/`J`, la loi exacte `omega_bShear_shift`, les contrôles négatifs (`omega_bShear_zero_eq`, `symmetric_bShift_breaks_born_eta`) et le témoin entier rationnel `bShear_activates_symplectic_floor_P3` (`b = 0 ⇒ ω = 0`, `b = 1 ⇒ δ = 2/3 > 0 ⇒ S_(1,1,1,1/3) ≤ 8/3 - (2/3)^4/6 < 8/3`).
 
-## 6. Limites et demande de vérification indépendante
-- `BornCHSH.lean` (Parties 1–8) et `arb_checker/` ont uniquement subi l'auto-audit du producteur (`agy` / Gemini) : **une vérification indépendante par une autre famille de modèles (Claude Code / Hermes via AMCP + PR) est requise avant toute promotion aux tiers `[A]` / `[B]`**.
-- Les preuves P1 (absence de seuil pour $\Phi \in (0, \pi)$) et P2 (effondrement dimensionnel $S_w^B = S_w^{U1}$) restent au tier `[C]` (preuves analytiques non mécanisées, avec témoin numérique certifié `[B]` pour P1 à $w = 1/20, \Phi = \pi/2$).
+## 6. Mécanisation Lean 4 de P1 et P2 pour `Φ ∈ (0, π)` (Phase 4, **proposed tier A**)
+- Préréglage figé : `prereg/P_BORN_PHI_P1_P2.md` (SHA-256 `7686c0c5c6dffc8b7188cb5a7d7c27adff536654f3f2e2299184c0327dc09d89`).
+- `lean/BornCHSH_Phi.lean` (SHA-256 `20da8650868d2d52f0e8246027d862b4a19347717a07ee38f49dc5991c78e805`, **17 théorèmes**, `0 sorry`, `lake build BornCHSH_Phi` : **0 erreur, 0 warning**, axiomes `[propext, Classical.choice, Quot.sound]`, **5/5 mutants tués**) :
+  - **P1 (`born_phi_strict_advantage_open_interval`)** : pour tout `Φ ∈ (0, π)` et tous poids `w1, w2, w3, w4 > 0`, un quadruple `H`-unitaire du secteur `U(1)` bat strictement toutes les 16 assignations de signes classiques `±1` (le seuil `1/3` est strictement singulier en `Φ = π`).
+  - **P2 (`born_phi_dimensional_collapse`)** : pour tout `Φ` avec `0 ≤ sin Φ` et tout quadruple `H`-unitaire 4D `BornVec`, il existe un quadruple `H`-unitaire `U(1)` de valeur supérieure ou égale (`S_w^B(Φ) = S_w^{U1}(Φ)`).
+  - **Témoins négatifs N1–N3** : `born_phi_zero_le_sum` (`Φ = 0`), `born_phi_pi_eq_bornWeighted` (`Φ = π`), `born_phi_tree_w4_zero` (`w4 = 0`).
+
+## 7. Porte d'hygiène corpus Lean 4 & boucle AgoraSwarmHermes (Phase 5)
+- `tools/lean_corpus_gate.py` (Python 3 stdlib, retrait des commentaires imbriqués `/- ... -/` et `-- ...`, `--self-test` : **5/5 PASS**) :
+  - Scan strict sur `experiments/EPR_born_chsh/lean/` : **6 fichiers propres, 99 théorèmes, `0 sorry` / `0 admit` / `0 native_decide` / `0 axiom`**.
+  - Scan multi-dépôts (`FrustratedMatter` + `SocrateAI-Numerica` + `Agora-LeanMaster/DoubleFieldTheory`) : **198 fichiers propres, 814 théorèmes, `0` quarantaine** (manifeste prêt pour RAG CPU / `Goal G3` sur `socreateai-agora-hermes-node1`).
+- Contrôles ASH (`AgoraSwarmHermes`) : Elenchus gate (`penalty_energy: 0.0`), `lean-verify` (`OddMetricInvariance.lean` PASS), EGM dry-run (`status: pass`, `drift_clean: true`, `receipt_sha256: 9bd8f7b03eff61ac32d53710046dde16df23807c0ed80059fb1a24b7eab84fda`), contrat PR `agora_task` validé (`agora_pr_loop.py check` + `agora-ctl loop plan` : `accepted: true`).
+
+## 8. Limites et demande de vérification indépendante
+- `BornCHSH.lean`, `BornDFTBridge.lean`, `BornCHSH_Phi.lean` et `arb_checker/` ont uniquement subi l'auto-audit du producteur (`agy` / Gemini) : **une vérification indépendante par une autre famille de modèles (Claude Code / Hermes via AMCP + PR) est requise avant toute promotion officielle aux tiers `[A]` / `[B]` (`H-TIER`)**.
+- L'exécution GPU effective sur la Tesla T4 (`socreateai-agora-hermes-node1`) relève de la souveraineté humaine (`H-GCP`, label `agora:t4` non posé automatiquement).
+
 

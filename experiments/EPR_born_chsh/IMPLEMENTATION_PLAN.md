@@ -23,26 +23,21 @@ Ce plan précise la feuille de route opérationnelle de `ROADMAP.md` (Track II),
   - `C4` : contrôle négatif N3 ($\delta = 1 \implies 4/3$) et mutant fail-closed ($8/3 - \delta^2$ rejeté en $\delta = 1/5$).
 - **Frontière de confiance** : identique à `SocrateAI-Numerica/phase3/c1_checker` (Tier `[B]` proposé, ne remplace pas Lean Tier `[A]`, suppose Rust/FLINT/Arb corrects).
 
-## Phase 3 — Pont formel Lean 4 `Agora-LeanMaster/DoubleFieldTheory` ↔ `BornCHSH.lean`
+## Phase 3 — Pont formel Lean 4 `Agora-LeanMaster/DoubleFieldTheory` ↔ `BornCHSH.lean` *(implémenté, proposed tier A — en attente V2)*
+- **Préréglage figé** : `prereg/P_BORN_DFT_BRIDGE.md` (`.sha256`).
 - **Constat d'audit (`AUDIT_DOUBLEFIELDTHEORY_BRIDGE.md`)** : les 13 fichiers de `DoubleFieldTheory` (173 théorèmes) ont **`0 sorry` en code**, et `OddMetricInvariance.lean` + `RationalTDuality.lean` compilent **verbatim sous Lean `4.26.0`**.
-- **Module cible `BornDFTBridge.lean`** (après préréglage dédié) :
-  1. Plongement `embed : GenVec2 → BornVec := fun u => ⟨(u.x1, u.x2), (u.p1, u.p2)⟩`.
-  2. `embed_eta : (eta2 u v : ℝ) = BornCHSH.eta (embed u) (embed v)`.
-  3. `embed_T1_T2_eq_J : embed (factorizedT1 (factorizedT2 u)) = BornCHSH.J (embed u)`.
-  4. `omega_bShear_shift : omega (embed (bShear b u)) (embed (bShear b v)) = omega (embed u) (embed v) + 2 * b * (u.x1 * v.x2 - u.x2 * v.x1)` — démontrant formellement qu'un cisaillement $B$-field $O(2,2;\mathbb{Z})$ induit un plancher symplectique $\delta > 0$ activant P3.
-  5. `bornCHSH_ODD22_compact_invariant` : invariance de `bornCHSHOf` sous le sous-groupe compact $O(2,2;\mathbb{Z}) \cap O(4)$.
+- **Module livré `lean/BornDFTBridge.lean`** (15 théorèmes, `0 sorry`, 5/5 mutants tués, axiomes standards) : `embed_eta`, `embed_T1_T2_eq_J`, `bornCHSH_factorizedT1/T2_invariant`, `omega_bShear_shift`, contrôles négatifs et `bShear_activates_symplectic_floor_P3` (`b = 0 ⇒ ω = 0`, `b = 1 ⇒ δ = 2/3 > 0`).
 
-## Phase 4 — Mécanisation Lean 4 de P1 et P2 ($\Phi \in (0, \pi)$, Partie 9 optionnelle)
-- Préréglage avant codage ; formaliser en Lean 4 + Mathlib :
-  - **P1** : pour tout $\Phi \in (0, \pi)$ et tous poids $(w_1, w_2, w_3, w_4) > 0$, il existe un déphasage $U(1)$ battant strictement la borne des signes réels $S^C(\Phi)$ (via paramétrisation stéréographique ou $\cos/\sin$ au premier ordre en $\sin \Phi > 0$).
-  - **P2** : pour tout $z = x + iy$ avec $x^2 + y^2 \le 1$ et $\Phi \in (0, \pi)$, $f(x, y) \le f(x, -\sqrt{1 - x^2})$, certifiant $S_w^B(\Phi) = S_w^{U1}(\Phi)$.
+## Phase 4 — Mécanisation Lean 4 de P1 et P2 (`Φ ∈ (0, π)`, Partie 9) *(implémenté, proposed tier A — en attente V2)*
+- **Préréglage figé** : `prereg/P_BORN_PHI_P1_P2.md` (`.sha256`).
+- **Module livré `lean/BornCHSH_Phi.lean`** (17 théorèmes, `0 sorry`, 5/5 mutants tués, axiomes standards) :
+  - **P1 (`born_phi_strict_advantage_open_interval`)** : pour tout $\Phi \in (0, \pi)$ et tous poids $(w_1, w_2, w_3, w_4) > 0$, un quadruple $U(1)$ bat strictement toutes les 16 assignations classiques $\pm 1$.
+  - **P2 (`born_phi_dimensional_collapse`)** : pour tout $\Phi$ avec $\sin\Phi \ge 0$ et tout quadruple `BornVec` 4D, il existe un quadruple $U(1)$ de valeur $\ge$ ($S_w^B(\Phi) = S_w^{U1}(\Phi)$).
+  - **Témoins négatifs N1–N3** : `Φ = 0`, `Φ = π` (coïncidence exacte avec `BornCHSH.bornWeighted`), `w4 = 0`.
 
-## Phase 5 — Unification Lean & usine à preuves sur la **Tesla T4 GCP** (`socreateai-agora-hermes-node1`)
-1. **Unification toolchain & cache partagé Disk-2** : migrer progressivement les dépôts actifs (`SocrateAI-Lean-Lib`, `Agora-LeanMaster`, `FrustratedMatter`, `Numerica`) vers **une toolchain stable unique** avec `ELAN_HOME` et cache Mathlib Azure partagés sous `/mnt/disks/disk-socrateai-local-1/lean_shared/` (~20 Go économisés).
-2. **Corpus Lean 4 interne filtré au noyau (`0 sorry`, `lean_axioms_gate.py`)** :
-   - Ingérer uniquement les modules vérifiés noyau (`SocrateAI-Numerica` 176 fichiers, `SocrateAI-Lean-Lib` 40+ modules, `DoubleFieldTheory` 173 thms, `QuantumComputing` 124 triplets, `FrustratedMatter` 57 thms, `ASH lean_ramp` 90 tâches).
-   - Quarantaine stricte des ~595 lignes `sorry` (`NewDiscoveries`, `Lean-Verification`, `DualScale-Solver`, `rusty-SUNDIALS/*.lean`).
-3. **Pile T4 (`<= 7 500 MiB` VRAM, `>= 4 300 MiB` libres, `SM 7.5` `Q4_K_M` / `FP16`)** :
-   - Index RAG CPU (0 MiB VRAM) sur Mathlib4 + Lean-Workbook-Plus + corpus interne propre (Second Brain `Goal G3`, Loogle/LeanDojo).
-   - Serveur tactique CPU (`Pantograph` / `LeanREPL` sur cœurs `2-7`).
-   - Prover local 7B/8B `Q4_K_M` (`Goedel-Prover-V2-8B` ou `DeepSeek-Prover-V2-7B`) sous `GWAYA-Lite` (`keep_alive: 0`), évalué en **pass@k réel au noyau** (Wilson 95 % CI) sur `lean_ramp` (test) + sous-ensemble `MiniF2F-Lean4` avant toute promotion d'adaptateur.
+## Phase 5 — Unification Lean & usine à preuves sur la **Tesla T4 GCP** (`socreateai-agora-hermes-node1`) *(porte d'hygiène & contrat ASH livrés ; run T4 soumis à `H-GCP`)*
+1. **Porte d'hygiène corpus livrée (`tools/lean_corpus_gate.py` + `T4_LEAN_CORPUS_WORKFLOW.md`)** : scan sans commentaires (`--self-test` 5/5 PASS), **198 fichiers propres / 814 théorèmes / 0 quarantaine** sur `FrustratedMatter` + `SocrateAI-Numerica` + `DoubleFieldTheory`.
+2. **Unification toolchain & cache partagé Disk-2 (sur T4 GCP)** : migrer progressivement les dépôts actifs (`SocrateAI-Lean-Lib`, `Agora-LeanMaster`, `FrustratedMatter`, `Numerica`) vers une toolchain stable unique avec `ELAN_HOME` et cache Mathlib Azure partagés sous `/mnt/disks/disk-socrateai-local-1/lean_shared/`.
+3. **Quarantaine stricte** des ~595 lignes `sorry` (`NewDiscoveries`, `Lean-Verification`, `DualScale-Solver`, `rusty-SUNDIALS/*.lean`) via `lean_corpus_gate.py --strict`.
+4. **Pile T4 (`<= 4 800 MiB` VRAM, `>= 4 300 MiB` libres, `07:00–16:59 UTC`, `gpu_lease.py`, label `agora:t4` sur décision propriétaire `H-GCP`)** : index RAG CPU (`Goal G3`), `Pantograph` / `LeanREPL` sur cœurs `2-7`, prover local 7B/8B `Q4_K_M` sous `GWAYA-Lite` évalué en pass@k réel au noyau (Wilson 95 % CI) sur `lean_ramp` + `MiniF2F-Lean4`.
+
