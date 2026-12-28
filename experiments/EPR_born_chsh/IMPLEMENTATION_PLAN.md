@@ -37,7 +37,7 @@ Ce plan précise la feuille de route opérationnelle de `ROADMAP.md` (Track II),
 
 ## Phase 5 — Unification Lean & usine à preuves sur la **Tesla T4 GCP** (`socreateai-agora-hermes-node1`) *(porte d'hygiène & contrat ASH livrés ; run T4 soumis à `H-GCP`)*
 1. **Porte d'hygiène corpus livrée (`tools/lean_corpus_gate.py` + `T4_LEAN_CORPUS_WORKFLOW.md`)** : scan sans commentaires (`--self-test` 5/5 PASS), **198 fichiers propres / 814 théorèmes / 0 quarantaine** sur `FrustratedMatter` + `SocrateAI-Numerica` + `DoubleFieldTheory`.
-2. **Unification toolchain & cache partagé Disk-2 (sur T4 GCP)** : migrer progressivement les dépôts actifs (`SocrateAI-Lean-Lib`, `Agora-LeanMaster`, `FrustratedMatter`, `Numerica`) vers une toolchain stable unique avec `ELAN_HOME` et cache Mathlib Azure partagés sous `/mnt/disks/disk-socrateai-local-1/lean_shared/`.
+2. **Unification toolchain & cache partagé Disk-2 (sur T4 GCP)** : migrer progressivement les dépôts actifs (`SocrateAI-Lean-Lib`, `Agora-LeanMaster`, `FrustratedMatter`, `Numerica`) vers une toolchain stable unique avec `ELAN_HOME` et cache Mathlib Azure partagés sous `${DISK2_ROOT}/lean_shared/`.
 3. **Quarantaine stricte** des ~595 lignes `sorry` (`NewDiscoveries`, `Lean-Verification`, `DualScale-Solver`, `rusty-SUNDIALS/*.lean`) via `lean_corpus_gate.py --strict`.
 4. **Pile T4 (`<= 4 800 MiB` VRAM, `>= 4 300 MiB` libres, `07:00–16:59 UTC`, `gpu_lease.py`, label `agora:t4` sur décision propriétaire `H-GCP`)** : index RAG CPU (`Goal G3`), `Pantograph` / `LeanREPL` sur cœurs `2-7`, prover local 7B/8B `Q4_K_M` sous `GWAYA-Lite` évalué en pass@k réel au noyau (Wilson 95 % CI) sur `lean_ramp` + `MiniF2F-Lean4`.
 

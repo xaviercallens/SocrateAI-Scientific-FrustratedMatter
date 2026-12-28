@@ -45,7 +45,7 @@ Enregistrement de toutes les erreurs rencontrées et corrigées (`AGENTS.md` rè
   - Rebuild : `lake build BornCHSH_Phi` → `Build completed successfully (3060 jobs)`, 0 erreur, 0 warning, 17 théorèmes, axiomes `[propext, Classical.choice, Quot.sound]`.
 - Suite de mutation (Phases 3 + 4) : **10/10 mutants tués** (`DFT_M1..M5` + `PHI_M1..M5`, tous `rc=1`).
 - Phase 5 (`tools/lean_corpus_gate.py`) : `--self-test` 5/5 PASS ; audit strict sur `experiments/EPR_born_chsh/lean/` (6 fichiers, 99 thms, 0 quarantaine) et multi-dépôts (198 fichiers, 814 thms, 0 quarantaine).
-- Incident ASH `egm-verify` sur VM distante : écriture par défaut vers `/mnt/disks/disk-socrateai-local-1/agora_control/egm_goldfish_verifier` (`PermissionError`, disque T4 absent). Résolu en passant `AGORA_CONTROL_ROOT` et `--work-dir` vers `scratch/` (`status: pass`, `drift_clean: true`, `receipt_sha256: 9bd8f7b0…`).
+- Incident ASH `egm-verify` sur VM distante : écriture par défaut vers le répertoire Disk-2 `agora_control/egm_goldfish_verifier` (`PermissionError`, disque T4 absent). Résolu en passant `AGORA_CONTROL_ROOT` et `--work-dir` vers `scratch/` (`status: pass`, `drift_clean: true`, `receipt_sha256: 9bd8f7b0…`).
 
 ## 28 déc. 2026 — Phase 6 (`BornCyclesP4.lean`, Arb C5 6-cycle, `ash_goal_loop.py`)
 - Préréglage figé avant codage : `prereg/P_BORN_2N_CYCLES_P4.md` (`9d8f9889…`).

@@ -14,7 +14,7 @@ taskset -c 2,3 nice -n 10 python3 experiments/EPR_born_chsh/tools/lean_corpus_ga
 ## 2. Contraintes d'exécution sur la Tesla T4 GCP (`socreateai-agora-hermes-node1`)
 - **Fenêtre horaire GPU** : `07:00–16:59 UTC` uniquement (respect de la file nocturne `17:00–07:00 UTC`).
 - **Bail GPU exclusif** : `gpu_lease.py acquire` avant tout run GPU et `release` garanti ; VRAM `<= 4 800 MiB` (`>= 4 300 MiB` libres), `FP16 / NF4` (`bf16=False`), `taskset -c 2-7`.
-- **Disk-2 partagé** : `ELAN_HOME=/mnt/disks/disk-socrateai-local-1/lean_shared/elan` et `HERMES_HOME=/mnt/disks/disk-socrateai-local-1/agora_control/hermes_home`.
+- **Disk-2 partagé** : `ELAN_HOME=${DISK2_ROOT}/lean_shared/elan` et `HERMES_HOME=${AGORA_CONTROL_ROOT}/hermes_home`.
 - **Souveraineté humaine (`H-GCP`, `H-TIER`)** : ne jamais appliquer le label `agora:t4` ni promouvoir un tier ni merger sans décision explicite du propriétaire.
 
 ## 3. Boucle vérificateur / coach avec AgoraSwarmHermes
