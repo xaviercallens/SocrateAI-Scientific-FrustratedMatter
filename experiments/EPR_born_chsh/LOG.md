@@ -74,6 +74,16 @@ Enregistrement de toutes les erreurs rencontrées et corrigées (`AGENTS.md` rè
   3. Extension Arb C6 (`arb_checker/src/main.rs`, 329 l.) : `cargo test --release` **7/7 passés en 0,01 s**, `ALL_ARB_TIER_B_CHECKS_PASSED`.
   4. Règle coach `AgoraSwarmHermes@96b3c18` : les fichiers `prereg/*` sont désormais classés structurants (décision propriétaire), expliquant le retour sur la PR `#20` tandis que `#21`, `#22`, `#23` passent sans rejet.
 
+## 28 déc. 2026 — Phase 9 (`BornRigidity.lean`, Arb C7, validation croisée Python & politique `ignore_ci`)
+- `rusty-SUNDIALS` PR `#137` mergée (`18:07 UTC`) ; `FrustratedMatter` PR `#21` vérifiée et mergée par le coach (`17:40 UTC`).
+- Politique coach `AgoraSwarmHermes@cf9988e` (`ignore_ci`) : seuls les PRs 100 % Markdown ou 100 % Python (+ pytest) sont auto-mergés par le sandbox local du coach ; les PRs `#20` (retrait des 2 `.json`) et `#22` (retrait de `verify_all.sh`) ont été alignés en conséquence, et les modules `.lean`/`.rs`/manifests restent prêts pour validation propriétaire/V2 (`H-TIER`).
+- Préréglage Phase 9 figé avant codage : `prereg/P_BORN_RIGIDITY_COMPLEMENTARITY.md` (`9d1586eb…`).
+- Incidents rencontrés et corrigés :
+  1. `BornRigidity.lean` : 7/8 théorèmes principaux compilés du premier coup ; `linarith` sur les 2 derniers sous-buts de `born_chsh_symplectic_circle_attained` (`cos θ * √2^2`) remplacé par `rw [hsq2]; ring` → 0 erreur, 0 warning, **5/5 mutants tués** (`R1..R5`, total **41/41**).
+  2. `arb_checker/src/main.rs` C7 : `ball.rs` exposant `cos` mais pas `sin`, utilisé `half_pi.sub(&th).cos()` sans modifier `ball.rs` → **8/8 tests PASS en 0,03 s** (`main.rs` = 375 lignes).
+  3. Validation croisée Python stdlib (`born_tlm_rigidity_check.py` + `tests/test_born_tlm_rigidity.py`) : 500 quadruples + témoins exacts, **4/4 tests verts**.
+
+
 
 
 

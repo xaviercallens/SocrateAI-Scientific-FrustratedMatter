@@ -222,6 +222,26 @@ fn main() {
         rhs_real.to_string_digits(10)
     );
 
+    // -----------------------------------------------------------------------
+    // C7: Phase 9 BornRigidity — Complementarity Circle & Asymmetric Overlap
+    // -----------------------------------------------------------------------
+    let th = rat("3/5");
+    let half_pi = Ball::pi().div(&Ball::from_i64(2));
+    let s2 = Ball::from_i64(2).sqrt_nn();
+    let s_eta = Ball::from_i64(2).mul(&s2).mul(&th.cos());
+    let s_omg = Ball::from_i64(2).mul(&s2).mul(&half_pi.sub(&th).cos());
+    let circ = s_eta.sqr().add(&s_omg.sqr());
+    assert!(circ.contains(&Ball::from_i64(8)), "Failed S_eta^2 + S_omega^2 = 8 on circle");
+    assert!(Ball::from_i64(7).lt(&circ), "C7 mutant check failed: false bound 7 not rejected");
+    let b2 = rat("2");
+    let ov2 = b2.sqr().sub(&Ball::from_i64(1)).div(&b2.sqr().add(&Ball::from_i64(1)));
+    assert!(ov2.contains(&rat("3/5")), "Failed asymmetric self-testing overlap at beta=2");
+    println!(
+        "  [OK] C7 Complementarity circle (theta=3/5): S_eta^2+S_omega^2={} (contains 8) ; overlap(beta=2)={}",
+        circ.to_string_digits(20),
+        ov2.to_string_digits(12)
+    );
+
     println!("ALL_ARB_TIER_B_CHECKS_PASSED");
 }
 
@@ -325,5 +345,31 @@ mod tests {
         let lhs_herm = c.sqr().sub(&w.sqr()); // 16/25 - 9/25 = 7/25
         assert!(lhs_herm.contains(&rat("7/25")));
         assert!(lhs_herm.lt(&one));
+    }
+
+    #[test]
+    fn cert_born_rigidity_circle_and_overlap() {
+        let s2 = Ball::from_i64(2).sqrt_nn();
+        let half_pi = Ball::pi().div(&Ball::from_i64(2));
+        for th_str in ["0", "3/5", "1", "3/2"] {
+            let th = rat(th_str);
+            let s_eta = Ball::from_i64(2).mul(&s2).mul(&th.cos());
+            let s_omg = Ball::from_i64(2).mul(&s2).mul(&half_pi.sub(&th).cos());
+            let circ = s_eta.sqr().add(&s_omg.sqr());
+            assert!(circ.contains(&Ball::from_i64(8)));
+            assert!(Ball::from_i64(7).lt(&circ));
+        }
+        // Monogamy check at theta = 1: |S_omega| > 2 => |S_eta| < 2
+        let th1 = rat("1");
+        let s_eta1 = Ball::from_i64(2).mul(&s2).mul(&th1.cos());
+        let s_omg1 = Ball::from_i64(2).mul(&s2).mul(&half_pi.sub(&th1).cos());
+        assert!(Ball::from_i64(2).lt(&s_omg1));
+        assert!(s_eta1.lt(&Ball::from_i64(2)));
+        // Exact asymmetric self-testing overlap (beta^2 - 1)/(beta^2 + 1)
+        for (b_str, ov_str) in [("1/2", "-3/5"), ("1", "0"), ("2", "3/5"), ("3", "4/5")] {
+            let b2 = rat(b_str).sqr();
+            let ov = b2.sub(&Ball::from_i64(1)).div(&b2.add(&Ball::from_i64(1)));
+            assert!(ov.contains(&rat(ov_str)));
+        }
     }
 }
