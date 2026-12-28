@@ -83,9 +83,21 @@
 - **Extension Arb 256 bits C6** (`arb_checker/src/main.rs`, 329 lignes, `cargo test --release` : **7/7 passés en 0,01 s**, `ALL_ARB_TIER_B_CHECKS_PASSED`) : certifie `2 max(β, 1) < 2√(1 + β²)` pour `β ∈ {1/5, 1/2, 1, 2, 5}` et la contraction symplectique TLM `0 < 9/25`.
 - **Modularisation conforme au coach AgoraSwarmHermes (`≤ 400` lignes de code/PR)** : découpage propre en **12 modules Lean 4** (`FrustratedCycle`, `FrustratedCycleReal`, `OddMetricInvariance`, `BornCHSH`, `BornCHSH_Series`, `BornCHSH_Lovasz`, `BornDFTBridge`, `BornCHSH_Phi`, `BornSixCycle`, `BornGeneralCycles`, `BornCyclesPhi`, `BornTLM` ; **144 théorèmes propres, `0` quarantaine**).
 
-## 10. Limites et demande de vérification indépendante
+## 10. Phase 9 : Cercle de complémentarité Born–Symplectique & Rigidité d'auto-test (`BornRigidity.lean` + Arb C7 + Python, **proposed tier A / B**)
+- Préréglage figé : `prereg/P_BORN_RIGIDITY_COMPLEMENTARITY.md` (SHA-256 `9d1586eb828fb85cdd1f382b0658c691dbfc8c3c1ff3541da3a84294ea3bbf14`).
+- `lean/BornRigidity.lean` (287 lignes, **14 théorèmes**, `0 sorry`, 0 warning, axiomes `[propext, Classical.choice, Quot.sound]`, **5/5 mutants tués** → **41/41 mutants tués** au total) :
+  - **Cercle de complémentarité Born–Symplectique (`born_chsh_symplectic_circle`, `born_asym_chsh_symplectic_circle`)** : `S_η² + S_ω² ≤ 8` et `S_{η,β}² + S_{ω,β}² ≤ 4(1 + β²)` pour tous vecteurs `H`-unitaires et tout `β ∈ ℝ`, atteint sur tout le cercle `(2√2 cos θ, 2√2 sin θ)` (`born_chsh_symplectic_circle_attained`).
+  - **Monogamie Bell–Symplectique (`born_symplectic_nonlocality_monogamy`)** : `|S_ω| > 2 ⇒ |S_η| < 2` (toute violation CHSH symplectique interdit la violation Bell réelle).
+  - **Rigidité quantitative d'auto-test sans racine carrée** : `born_tsirelson_bob_orthogonality_bound` (`S_η² + 2 H(v0, v1)² ≤ 8`), `born_tsirelson_alice_orthogonality_bound` (`S_η² + 2 H(u0, u1)² ≤ 8`), `born_tsirelson_exact_rigidity` (`S_η² = 8 ⇒ H u0 u1 = 0 ∧ H v0 v1 = 0 ∧ S_ω = 0`).
+  - **Rigidité exacte CHSH asymétrique (`born_asymmetric_chsh_exact_rigidity`)** : `S_{η,β}² = 4(1 + β²) ⇒ H(v0, v1) = (β² - 1)/(β² + 1) ∧ S_{ω,β} = 0 ∧ (β ≠ 0 ⇒ H(u0, u1) = 0)` (art antérieur Woodhead–Acín–Pironio 2021 / Wooltorton–Brown–Colbeck 2024 reconnu).
+- **Extension Arb 256 bits C7** (`arb_checker/src/main.rs`, 375 lignes, **8/8 tests PASS en 0,03 s**, `ALL_ARB_TIER_B_CHECKS_PASSED`) : certifie `S_η² + S_ω² = 8` sur le cercle, la monogamie à `θ = 1`, et le recouvrement `(β² - 1)/(β² + 1)` pour `β ∈ {1/2, 1, 2, 3}` (mutant `≤ 7` tué).
+- **Validation croisée Python stdlib (`tools/born_tlm_rigidity_check.py` + `tests/test_born_tlm_rigidity.py`)** : 500 quadruples aléatoires `H`-unitaires (graine `20261228`) + témoins exacts, **4/4 tests pytest verts**.
+- **Inventaire global modulaire** : **13 modules Lean 4** tous `≤ 390` lignes (**158 théorèmes propres, `0` quarantaine**).
+
+## 11. Limites et demande de vérification indépendante
 - Les modules `Born*` et `arb_checker/` ont uniquement subi l'auto-audit du producteur (`agy` / Gemini) : **une vérification indépendante par une autre famille de modèles (Claude Code / Hermes via AMCP + PRs V1) est requise avant toute promotion officielle aux tiers `[A]` / `[B]` (`H-TIER`)**.
 - L'exécution GPU effective sur la Tesla T4 (`socreateai-agora-hermes-node1`) relève de la souveraineté humaine (`H-GCP`, label `agora:t4` non posé automatiquement).
+
 
 
 
