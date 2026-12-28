@@ -1,0 +1,70 @@
+# LOG — `experiments/EPR_born_chsh` (27–28 déc. 2026)
+
+Enregistrement de toutes les erreurs rencontrées et corrigées (`AGENTS.md` règle 8).
+
+## 27 déc. 2026 — Compilation et audit de `BornCHSH.lean` (Parties 1–6)
+- Toolchain installée en scratch : `elan 4.5.0`, `leanprover/lean4:v4.26.0`, Mathlib `v4.26.0` (cache précompilé 7 727 `.olean`).
+- Exécution verbatim de `BornCHSH.lean` (Parties 1–5) — **4 erreurs syntaxiques/tactiques** :
+  1. L. 51 (`omega_J_anti_invariant`) : `simp [omega, J, dot2]` fermait déjà le but, faisant échouer `; ring` (`No goals to be solved`). Corrigé en `simp only [omega, J, dot2]; ring`.
+  2. L. 81 (`chsh_graph_frustration`) : `decide` sur `∀ m : Fin 256` atteignait `maxRecDepth`. Corrigé par décomposition `m = 16 * (m / 16) + m % 16` (`∀ q r : Fin 16`, `decide`), conservant l'énoncé exact sans `native_decide` ni `Classical.choice` (`[propext, Quot.sound]`).
+  3. L. 260 (`bornWeightedOneThird`) : `1 / 3 : ℝ` non calculable (`Real.instDivInvMonoid`). Marqué `noncomputable def`.
+  4. L. 300 (`born_weighted_one_third_gap`, `hbw`) : `simp only [eta_eq_H_J, a, b, c]` laissait `... - 2 * 1 = ... - 2`. Ajouté `ring`.
+- Exécution verbatim de la Partie 6 (`born_symplectic_floor_non_vacuous`) — **1 erreur** :
+  - `v0_w`, `v1_w` dépendent de `Real.instDivInvMonoid`. Marqués `noncomputable def`. Preuve passée verbatim.
+- Mutants Parties 1–6 : **6/6 tués** (`M1_graph_alpha_le_2`, `M2_chsh_classical_le_1`, `M3_tsirelson_sq_le_7`, `M4_tsirelson_drop_unit`, `M5_p3_bound_delta_sq`, `M6_p3_drop_floor`).
+
+## 27 déc. 2026 — Vérification indépendante de `EPR_cycle_frustre.zip`
+- `FrustratedCycle.lean` (verbatim, Lean `4.26.0` sans Mathlib) : `EXIT=0`, 0 erreur, 5/5 mutants tués.
+- `FrustratedCycleReal.lean` (verbatim, Mathlib `v4.26.0`) — **1 erreur** :
+  - L. 17 : `open RealInnerProductSpace` entre en conflit avec la notation `⟪x, y⟫_ℝ` (`unexpected identifier`). Corrigé en `open scoped InnerProductSpace` (1 ligne ; énoncés et corps de preuves 100 % inchangés). Recompilation : `EXIT=0`, 0 erreur, 5/5 mutants tués.
+- Vérification numérique P2/P3 : `numpy` absent du Python par défaut de la VM ; ré-implémenté en Python stdlib pur (graine `2026122799`), 0 exception sur 500 4-cycles et 200 6-cycles, accord machine `≤ 1.11e-16` sur P3.
+
+## 28 déc. 2026 — Extensions Tier B (`BornCHSH.lean` Parties 7–8)
+- Première compilation des Parties 7–8 — **5 erreurs tactiques mineures** :
+  1. `H_self_nonneg` : `positivity` ne reconnaissait pas `a * a` (au lieu de `a ^ 2`) → `nlinarith [mul_self_nonneg ...]`.
+  2. `hR_eq` et `hsum` : `field_simp` refermait déjà le but (`No goals to be solved` sur `; ring`) → retiré `; ring`.
+  3. `hwR_gt` : `lt_div_iff₀` attendait `(w * (...)) / (...)` → ajouté `mul_div_assoc'`.
+  4. `lovasz_ci8_scalar_sos` : `nlinarith` ne réduisait pas `s ^ 3 = 2 * s` → prouvé par `calc s ^ 3 = s ^ 2 * s := by ring _ = 2 * s := by rw [hs]`.
+  5. Avertissement linter `unused variable hw` dans `born_series_resistance_necessary` → renommé `_hw`.
+- Rebuild final : `lake build BornCHSH` → `Build completed successfully (3059 jobs)`, **0 erreur, 0 avertissement**, SHA-256 `9823ec8867ae59e960344120673abd06eb42a4b1619aa239e5817d5b4e2dda55`.
+- Mutants Parties 7–8 : **2/2 tués** (`M7_p7_weaken_iff_le`, `M8_p8_lovasz_tighter`), soit **8/8 tués** au total sur `BornCHSH.lean`.
+
+## 28 déc. 2026 — Audit `DoubleFieldTheory` et mini-checker Rust Arb 256 bits (`arb_checker/`)
+- Audit `Agora-LeanMaster/DoubleFieldTheory` : 13 fichiers, 173 théorèmes, 0 `sorry` après retrait des commentaires (20 occurrences brutes = docstrings). Compilation verbatim Lean `4.26.0` OK pour `OddMetricInvariance.lean` (`[propext, Quot.sound]`) et `RationalTDuality.lean`.
+- Build `arb_checker/` (`flint3-sys = "=3.6.1"`, `CARGO_TARGET_DIR` en scratch, `taskset -c 2,3 nice -n 10`) — **2 incidents d'infrastructure rencontrés et résolus** :
+  1. Première passe (`cargo test --release`) arrêtée par la limite de 600 s du runner après compilation complète de `gmp-mpfr-sys` et de 2 618 fichiers `.o` de FLINT.
+  2. Reprise incrémentale de `make -C .../flint -j2 libflint.a` : échec `ar: error reading build/fmpz_mpoly_merged.o: file truncated` (fichier en cours d'écriture lors de l'arrêt précédent). Suppression de `build/fmpz_mpoly_merged.o` et `libflint.a`, reconstruction de `libflint.a` en quelques secondes.
+- Exécution finale (`cargo test --release && cargo run --release`) : **5/5 tests passés en 0,01 s**, `ALL_ARB_TIER_B_CHECKS_PASSED` (0 warning, 0 erreur) ; `C2-GLOBAL` certifié sur 1 024 boîtes Arb 2D ; mutant fail-closed tué à $\delta = 1/5$.
+
+## 28 déc. 2026 — Phases 3, 4 et 5 (`BornDFTBridge.lean`, `BornCHSH_Phi.lean`, `lean_corpus_gate.py`, boucle ASH)
+- Préréglages figés avant codage : `prereg/P_BORN_DFT_BRIDGE.md` (`893da7ba…`), `prereg/P_BORN_PHI_P1_P2.md` (`7686c0c5…`).
+- Phase 3 (`BornDFTBridge.lean` + `OddMetricInvariance.lean` verbatim) : compilation du premier coup (`lake build OddMetricInvariance BornDFTBridge`, `EXIT=0`, 0 erreur, 0 warning, 15 théorèmes, axiomes `[propext, Classical.choice, Quot.sound]`).
+- Phase 4 (`BornCHSH_Phi.lean`, P1 + P2 + N1–N3) — **2 erreurs tactiques mineures au premier build** :
+  1. L. 273 (`born_phi_dimensional_collapse`) : `rw [H_J_invariant]` réécrivait `H (J v0) (J v1)` avant `H (J v0) (J v0)` → précisé `rw [H_J_invariant v0 v0, H_J_invariant v1 v1, ...]`.
+  2. L. 373 (`born_phi_pi_eq_bornWeighted`) : ordre des paramètres de `BornCHSH.bornWeighted` est `(w3, w1, w2, w4)` (terme `u` sur `eta u1 v0`) → aligné l'énoncé sur `bornWeighted w3 w1 w2 w4`.
+  - Rebuild : `lake build BornCHSH_Phi` → `Build completed successfully (3060 jobs)`, 0 erreur, 0 warning, 17 théorèmes, axiomes `[propext, Classical.choice, Quot.sound]`.
+- Suite de mutation (Phases 3 + 4) : **10/10 mutants tués** (`DFT_M1..M5` + `PHI_M1..M5`, tous `rc=1`).
+- Phase 5 (`tools/lean_corpus_gate.py`) : `--self-test` 5/5 PASS ; audit strict sur `experiments/EPR_born_chsh/lean/` (6 fichiers, 99 thms, 0 quarantaine) et multi-dépôts (198 fichiers, 814 thms, 0 quarantaine).
+- Incident ASH `egm-verify` sur VM distante : écriture par défaut vers le répertoire Disk-2 `agora_control/egm_goldfish_verifier` (`PermissionError`, disque T4 absent). Résolu en passant `AGORA_CONTROL_ROOT` et `--work-dir` vers `scratch/` (`status: pass`, `drift_clean: true`, `receipt_sha256: 9bd8f7b0…`).
+
+## 28 déc. 2026 — Phase 6 (`BornCyclesP4.lean`, Arb C5 6-cycle, `ash_goal_loop.py`)
+- Préréglage figé avant codage : `prereg/P_BORN_2N_CYCLES_P4.md` (`9d8f9889…`).
+- Premiers builds de `BornCyclesP4.lean` — **5 ajustements tactiques résolus** :
+  1. `six_cycle_scalar_sos` : `; ring` redondant après `rw [hs]` → factorisé via `have h := by ring; rw [h, hs]; ring`.
+  2. `born_six_cycle_le_three_sqrt_three` : `ring` puis `nlinarith` sur grand contexte atteignaient `maxHeartbeats` (`whnf`) → extrait `six_cycle_H_expand` (avec `s : ℝ` libre) et remplacé `nlinarith` par `linarith [h1, h2, h3, h4, hsum, h6]` + `calc` + `le_of_mul_le_mul_left`.
+  3. `born_six_cycle_one_fifth_gap` : `cases a0` sur un `set` → extrait `born_sub_telescope5`.
+  4. `born_general_cycle_phi_beats_all_signs` : `Finset.add_sum_erase` utilisé via `exact (...).symm`.
+- Rebuild final : `lake build BornCyclesP4` → `Build completed successfully (3061 jobs)` en 30 s, 0 erreur, 0 warning, 15 théorèmes, axiomes `[propext, Classical.choice, Quot.sound]`, **5/5 mutants tués** (`P4_M1..M5`).
+- Extension Arb C5 (`arb_checker/src/main.rs`) : `cargo test --release` **6/6 passés en 0,01 s**, `ALL_ARB_TIER_B_CHECKS_PASSED`, mutant `24/5 - d^2` tué à $\delta = 1/5$.
+- Incident `ash_goal_loop.py` au premier run : le mot-clé générique `"PR #12"` matchait d'anciens événements `DSW PR #12/#14/#16` sur AMCP → resserré le filtre sur les identifiants Born-CHSH/FrustratedMatter/rusty-SUNDIALS (`0` faux positif, `receipt_sha256: 97b6714c…`).
+
+## 28 déc. 2026 — Phase 7 (`BornCyclesP4.lean` Partie 5 `↔`, paquet Lake reproductible & `verify_all.sh`)
+- Préréglage figé avant codage : `prereg/P_BORN_GENERAL_IFF_REPRO.md` (`ca03c0fa…`).
+- Incidents rencontrés et corrigés :
+  1. `verify_all.sh` [1/5] : `prereg/EPR_CYCLE.md.sha256` (copie verbatim amont) référençait le nom `PREREG_CYCLE.md` → adapté le contrôle `awk '{print $1 "  EPR_CYCLE.md"}'`.
+  2. `BornCyclesP4.lean` Partie 5 : argument `simp` inutilisé `Fin.val_castSucc` retiré ; `hdiff` simplifié par `rw [← mul_sub, ← neg_sub, prefixR_succ_sub]; ring` ; `hlastR : prefixR w (Fin.last N) = R` introduit avant `rw` dans `hlast_dist`.
+- Exécution finale : `verify_all.sh` → `=== ALL_INDEPENDENT_V2_REPLAY_CHECKS_PASSED ===` (7 fichiers Lean / **122 théorèmes propres / 0 quarantaine**, 0 warning, 0 erreur, 6/6 tests Arb PASS en 0,01 s) ; **3/3 mutants de nécessité tués** (`P7_M1..M3`), soit **31/31 mutants tués** au total sur la piste.
+
+
+
+
