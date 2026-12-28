@@ -14,16 +14,17 @@ CPU_PIN="${CPU_PIN:-taskset -c 2,3 nice -n 10}"
 echo "=== [1/5] Preregistration SHA-256 verification ==="
 (cd "$ROOT_DIR/prereg" && \
   awk '{print $1 "  EPR_CYCLE.md"}' EPR_CYCLE.md.sha256 | sha256sum -c - && \
-  sha256sum -c P_BORN_DFT_BRIDGE.md.sha256 P_BORN_PHI_P1_P2.md.sha256 P_BORN_2N_CYCLES_P4.md.sha256 P_BORN_GENERAL_IFF_REPRO.md.sha256 P_BORN_TLM_ASYMMETRIC.md.sha256 P_BORN_RIGIDITY_COMPLEMENTARITY.md.sha256)
+  sha256sum -c P_BORN_DFT_BRIDGE.md.sha256 P_BORN_PHI_P1_P2.md.sha256 P_BORN_2N_CYCLES_P4.md.sha256 P_BORN_GENERAL_IFF_REPRO.md.sha256 P_BORN_TLM_ASYMMETRIC.md.sha256 P_BORN_RIGIDITY_COMPLEMENTARITY.md.sha256 P_BORN_UNIVERSAL_SYMPLECTIC_LIFT.md.sha256)
 
 echo "=== [2/5] Comment-stripped Lean 4 corpus hygiene gate (--self-test + --strict) ==="
 $CPU_PIN python3 "$EXP_DIR/tools/lean_corpus_gate.py" --self-test --strict "$EXP_DIR/lean/"
 
-echo "=== [3/5] ASH Goal-Loop & BornTLM/Rigidity Python cross-validation ==="
+echo "=== [3/5] ASH Goal-Loop & BornTLM/Rigidity/UniversalLift Python cross-validation ==="
 $CPU_PIN python3 "$EXP_DIR/tools/ash_goal_loop.py" --self-test
 $CPU_PIN python3 "$EXP_DIR/tools/born_tlm_rigidity_check.py"
+PYTHONPATH="$EXP_DIR/tools" $CPU_PIN python3 "$EXP_DIR/tools/born_universal_lift_check.py"
 
-echo "=== [4/5] Lean 4.26.0 + Mathlib kernel build (all 13 modular targets) ==="
+echo "=== [4/5] Lean 4.26.0 + Mathlib kernel build (all 14 modular targets) ==="
 if [ -n "${LEAN_WORK_DIR:-}" ]; then
   cp "$EXP_DIR/lean/"*.lean "$LEAN_WORK_DIR/"
   cp "$EXP_DIR/lean/lakefile.toml" "$LEAN_WORK_DIR/lakefile.toml"
