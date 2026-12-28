@@ -12,7 +12,8 @@ defaultTargets = [
   "BornSixCycle",
   "BornGeneralCycles",
   "BornCyclesPhi",
-  "BornTLM"
+  "BornTLM",
+  "BornRigidity"
 ]
 
 [[require]]
@@ -55,3 +56,6 @@ name = "BornCyclesPhi"
 
 [[lean_lib]]
 name = "BornTLM"
+
+[[lean_lib]]
+name = "BornRigidity"
