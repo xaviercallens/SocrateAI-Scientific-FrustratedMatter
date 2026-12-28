@@ -1,0 +1,57 @@
+name = "born_chsh"
+version = "0.1.0"
+defaultTargets = [
+  "FrustratedCycle",
+  "FrustratedCycleReal",
+  "OddMetricInvariance",
+  "BornCHSH",
+  "BornCHSH_Series",
+  "BornCHSH_Lovasz",
+  "BornDFTBridge",
+  "BornCHSH_Phi",
+  "BornSixCycle",
+  "BornGeneralCycles",
+  "BornCyclesPhi",
+  "BornTLM"
+]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.26.0"
+
+[[lean_lib]]
+name = "FrustratedCycle"
+
+[[lean_lib]]
+name = "FrustratedCycleReal"
+
+[[lean_lib]]
+name = "OddMetricInvariance"
+
+[[lean_lib]]
+name = "BornCHSH"
+
+[[lean_lib]]
+name = "BornCHSH_Series"
+
+[[lean_lib]]
+name = "BornCHSH_Lovasz"
+
+[[lean_lib]]
+name = "BornDFTBridge"
+
+[[lean_lib]]
+name = "BornCHSH_Phi"
+
+[[lean_lib]]
+name = "BornSixCycle"
+
+[[lean_lib]]
+name = "BornGeneralCycles"
+
+[[lean_lib]]
+name = "BornCyclesPhi"
+
+[[lean_lib]]
+name = "BornTLM"
