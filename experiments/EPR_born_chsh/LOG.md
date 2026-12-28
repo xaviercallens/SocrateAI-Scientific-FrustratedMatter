@@ -83,6 +83,16 @@ Enregistrement de toutes les erreurs rencontrées et corrigées (`AGENTS.md` rè
   2. `arb_checker/src/main.rs` C7 : `ball.rs` exposant `cos` mais pas `sin`, utilisé `half_pi.sub(&th).cos()` sans modifier `ball.rs` → **8/8 tests PASS en 0,03 s** (`main.rs` = 375 lignes).
   3. Validation croisée Python stdlib (`born_tlm_rigidity_check.py` + `tests/test_born_tlm_rigidity.py`) : 500 quadruples + témoins exacts, **4/4 tests verts**.
 
+## 28 déc. 2026 — Phase 10 (`BornUniversalLift.lean`, Arb C8, Python cross-val & `PAPER_DRAFT.md`)
+- Merges confirmés par le coach `AgoraSwarmHermes` sur `main` : `#20`, `#21`, `#22`, `#30` (Python TLM/Rigidity), `#31` (Docs Phase 9) — **5/5 PRs éligibles coach mergées**, plus `#137` sur `rusty-SUNDIALS`.
+- Préréglage Phase 10 figé avant codage : `prereg/P_BORN_UNIVERSAL_SYMPLECTIC_LIFT.md` (`eb20ac77…`).
+- Incidents rencontrés et corrigés :
+  1. `BornUniversalLift.lean` : 8/9 théorèmes principaux compilés du premier coup ; dans l'instanciation `born_weighted_series_symplectic_circle`, réaligné l'ordre des poids `M4` sur `BornCHSH.bornWeighted` (`v, t, u, -w`) et converti `w*(1/u + 1/v + 1/t) ≤ 1` vers la forme entière `w*(v*t + u*t + u*v) ≤ u*v*t` attendue par `born_weighted_le_signs` → 0 erreur, 0 warning, **5/5 mutants tués** (`U1..U5`, total **46/46**).
+  2. `tests/test_born_universal_lift.py` : aligné les angles du témoin 6-cycle sur le chemin `v0(0)-u0(π/6)-v1(π/3)-u1(π/2)-v2(2π/3)-u2(5π/6)` → **3/3 tests verts**.
+  3. Extension Arb C8 (`arb_checker/src/main.rs`, 395 l.) : **9/9 tests PASS en 0,01 s**, `ALL_ARB_TIER_B_CHECKS_PASSED`.
+  4. Rédaction de `experiments/EPR_born_chsh/PAPER_DRAFT.md` (manuscrit synthétique complet Phases 1–10).
+
+
 
 
 
