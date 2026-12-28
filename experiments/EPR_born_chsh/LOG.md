@@ -1,0 +1,30 @@
+# LOG — `experiments/EPR_born_chsh` (27–28 déc. 2026)
+
+Enregistrement de toutes les erreurs rencontrées et corrigées (`AGENTS.md` règle 8).
+
+## 27 déc. 2026 — Compilation et audit de `BornCHSH.lean` (Parties 1–6)
+- Toolchain installée en scratch : `elan 4.5.0`, `leanprover/lean4:v4.26.0`, Mathlib `v4.26.0` (cache précompilé 7 727 `.olean`).
+- Exécution verbatim de `BornCHSH.lean` (Parties 1–5) — **4 erreurs syntaxiques/tactiques** :
+  1. L. 51 (`omega_J_anti_invariant`) : `simp [omega, J, dot2]` fermait déjà le but, faisant échouer `; ring` (`No goals to be solved`). Corrigé en `simp only [omega, J, dot2]; ring`.
+  2. L. 81 (`chsh_graph_frustration`) : `decide` sur `∀ m : Fin 256` atteignait `maxRecDepth`. Corrigé par décomposition `m = 16 * (m / 16) + m % 16` (`∀ q r : Fin 16`, `decide`), conservant l'énoncé exact sans `native_decide` ni `Classical.choice` (`[propext, Quot.sound]`).
+  3. L. 260 (`bornWeightedOneThird`) : `1 / 3 : ℝ` non calculable (`Real.instDivInvMonoid`). Marqué `noncomputable def`.
+  4. L. 300 (`born_weighted_one_third_gap`, `hbw`) : `simp only [eta_eq_H_J, a, b, c]` laissait `... - 2 * 1 = ... - 2`. Ajouté `ring`.
+- Exécution verbatim de la Partie 6 (`born_symplectic_floor_non_vacuous`) — **1 erreur** :
+  - `v0_w`, `v1_w` dépendent de `Real.instDivInvMonoid`. Marqués `noncomputable def`. Preuve passée verbatim.
+- Mutants Parties 1–6 : **6/6 tués** (`M1_graph_alpha_le_2`, `M2_chsh_classical_le_1`, `M3_tsirelson_sq_le_7`, `M4_tsirelson_drop_unit`, `M5_p3_bound_delta_sq`, `M6_p3_drop_floor`).
+
+## 27 déc. 2026 — Vérification indépendante de `EPR_cycle_frustre.zip`
+- `FrustratedCycle.lean` (verbatim, Lean `4.26.0` sans Mathlib) : `EXIT=0`, 0 erreur, 5/5 mutants tués.
+- `FrustratedCycleReal.lean` (verbatim, Mathlib `v4.26.0`) — **1 erreur** :
+  - L. 17 : `open RealInnerProductSpace` entre en conflit avec la notation `⟪x, y⟫_ℝ` (`unexpected identifier`). Corrigé en `open scoped InnerProductSpace` (1 ligne ; énoncés et corps de preuves 100 % inchangés). Recompilation : `EXIT=0`, 0 erreur, 5/5 mutants tués.
+- Vérification numérique P2/P3 : `numpy` absent du Python par défaut de la VM ; ré-implémenté en Python stdlib pur (graine `2026122799`), 0 exception sur 500 4-cycles et 200 6-cycles, accord machine `≤ 1.11e-16` sur P3.
+
+## 28 déc. 2026 — Extensions Tier B (`BornCHSH.lean` Parties 7–8)
+- Première compilation des Parties 7–8 — **5 erreurs tactiques mineures** :
+  1. `H_self_nonneg` : `positivity` ne reconnaissait pas `a * a` (au lieu de `a ^ 2`) → `nlinarith [mul_self_nonneg ...]`.
+  2. `hR_eq` et `hsum` : `field_simp` refermait déjà le but (`No goals to be solved` sur `; ring`) → retiré `; ring`.
+  3. `hwR_gt` : `lt_div_iff₀` attendait `(w * (...)) / (...)` → ajouté `mul_div_assoc'`.
+  4. `lovasz_ci8_scalar_sos` : `nlinarith` ne réduisait pas `s ^ 3 = 2 * s` → prouvé par `calc s ^ 3 = s ^ 2 * s := by ring _ = 2 * s := by rw [hs]`.
+  5. Avertissement linter `unused variable hw` dans `born_series_resistance_necessary` → renommé `_hw`.
+- Rebuild final : `lake build BornCHSH` → `Build completed successfully (3059 jobs)`, **0 erreur, 0 avertissement**, SHA-256 `9823ec8867ae59e960344120673abd06eb42a4b1619aa239e5817d5b4e2dda55`.
+- Mutants Parties 7–8 : **2/2 tués** (`M7_p7_weaken_iff_le`, `M8_p8_lovasz_tighter`), soit **8/8 tués** au total sur `BornCHSH.lean`.
