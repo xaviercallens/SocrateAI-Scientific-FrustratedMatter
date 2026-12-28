@@ -508,6 +508,180 @@ theorem born_general_cycle_phi_beats_all_signs (N : ℕ) (hN : 1 ≤ N)
     linarith
   exact ⟨a, haU1, haUnit, fun s' => lt_of_le_of_lt (hs_max s') hstrict_s⟩
 
+/-!
+## Partie 5 : Nécessité et équivalence exacte `↔` du critère des résistances en série pour TOUT N ≥ 1
+(Phase 7, préréglage `prereg/P_BORN_GENERAL_IFF_REPRO.md` — projection stéréographique rationnelle,
+sans racine carrée ni trigonométrie).
+-/
+
+/-- Paramétrisation stéréographique rationnelle du cercle unité `S¹ ⊂ BornVec`. -/
+noncomputable def stereoVec (t : ℝ) : BornVec :=
+  ⟨((1 - t ^ 2) / (1 + t ^ 2), (2 * t) / (1 + t ^ 2)), (0, 0)⟩
+
+theorem stereoVec_unit (t : ℝ) : H (stereoVec t) (stereoVec t) = 1 := by
+  have hden : 1 + t ^ 2 ≠ 0 := by positivity
+  simp only [stereoVec, H, dot2]
+  field_simp [hden]
+  ring
+
+theorem stereoVec_dist_sq (u v : ℝ) :
+    H (sub (stereoVec u) (stereoVec v)) (sub (stereoVec u) (stereoVec v)) =
+      4 * (u - v) ^ 2 / ((1 + u ^ 2) * (1 + v ^ 2)) := by
+  have hu : 1 + u ^ 2 ≠ 0 := by positivity
+  have hv : 1 + v ^ 2 ≠ 0 := by positivity
+  simp only [stereoVec, H, sub, dot2]
+  field_simp [hu, hv]
+  ring
+
+theorem stereoVec_dist_sq_le (u v : ℝ) :
+    H (sub (stereoVec u) (stereoVec v)) (sub (stereoVec u) (stereoVec v)) ≤ 4 * (u - v) ^ 2 := by
+  rw [stereoVec_dist_sq]
+  have hge1 : (1 : ℝ) ≤ (1 + u ^ 2) * (1 + v ^ 2) := by
+    nlinarith [sq_nonneg u, sq_nonneg v]
+  have hpos : (0 : ℝ) < (1 + u ^ 2) * (1 + v ^ 2) := by linarith
+  rw [div_le_iff₀ hpos]
+  nlinarith [sq_nonneg (u - v)]
+
+/-- Somme partielle des résistances inverses `∑_{j < k} (w j)⁻¹`. -/
+noncomputable def prefixR {N : ℕ} (w : Fin N → ℝ) (k : Fin (N + 1)) : ℝ :=
+  ∑ j : Fin N, if j.val < k.val then (w j)⁻¹ else 0
+
+theorem prefixR_zero {N : ℕ} (w : Fin N → ℝ) : prefixR w 0 = 0 := by
+  simp [prefixR]
+
+theorem prefixR_last {N : ℕ} (w : Fin N → ℝ) :
+    prefixR w (Fin.last N) = ∑ j : Fin N, (w j)⁻¹ := by
+  simp [prefixR, Fin.is_lt]
+
+theorem prefixR_succ_sub {N : ℕ} (w : Fin N → ℝ) (i : Fin N) :
+    prefixR w i.succ - prefixR w i.castSucc = (w i)⁻¹ := by
+  rw [prefixR, prefixR, ← Finset.sum_sub_distrib]
+  have hpt : ∀ j : Fin N,
+      (if j.val < i.succ.val then (w j)⁻¹ else 0) -
+      (if j.val < i.castSucc.val then (w j)⁻¹ else 0) =
+      if j = i then (w j)⁻¹ else 0 := by
+    intro j
+    by_cases hji : j = i
+    · subst hji; simp
+    · have hne : j.val ≠ i.val := fun h => hji (Fin.ext h)
+      have hlt_iff : j.val < i.val + 1 ↔ j.val < i.val := by omega
+      simp [Fin.val_succ, hlt_iff, hji]
+  simp_rw [hpt]
+  simp
+
+/-- **Nécessité générale pour TOUT `N ≥ 1`** :
+    dès que `1 < w_last * (∑ i : Fin N, (w i)⁻¹)`, il existe un tuple `H`-unitaire dans `BornVec`
+    (construit rationnellement par projection stéréographique) qui bat strictement la borne classique
+    `(∑ i, w i) - w_last`. -/
+theorem born_general_cycle_series_resistance_necessary (N : ℕ) (hN : 1 ≤ N)
+    (w : Fin N → ℝ) (w_last : ℝ)
+    (hw : ∀ i : Fin N, 0 < w i) (_hwl : 0 < w_last)
+    (hgt : 1 < w_last * (∑ i : Fin N, (w i)⁻¹)) :
+    ∃ a : Fin (N + 1) → BornVec,
+      (∀ k : Fin (N + 1), H (a k) (a k) = 1) ∧
+      (∑ i : Fin N, w i) - w_last <
+        (∑ i : Fin N, w i * H (a i.castSucc) (a i.succ)) - w_last * H (a 0) (a (Fin.last N)) := by
+  set R : ℝ := ∑ i : Fin N, (w i)⁻¹
+  have hR_pos : 0 < R := by
+    let i0 : Fin N := ⟨0, by omega⟩
+    have hi0 : 0 < (w i0)⁻¹ := inv_pos.mpr (hw i0)
+    have hle : (w i0)⁻¹ ≤ R :=
+      Finset.single_le_sum (fun i _ => le_of_lt (inv_pos.mpr (hw i))) (Finset.mem_univ i0)
+    linarith
+  set Δ : ℝ := w_last * R - 1
+  have hΔ_pos : 0 < Δ := by linarith
+  set ε : ℝ := Δ / (2 * R * (1 + Δ))
+  have hε_pos : 0 < ε := by positivity
+  have hεR_eq : ε * R = Δ / (2 * (1 + Δ)) := by
+    dsimp only [ε]
+    have hR_ne : R ≠ 0 := ne_of_gt hR_pos
+    field_simp [hR_ne]
+  have h1_lt : 1 + (ε * R) ^ 2 < w_last * R := by
+    set x := ε * R
+    have hx_pos : 0 < x := by positivity
+    have hx_lt_one : x < 1 := by
+      rw [show x = Δ / (2 * (1 + Δ)) from hεR_eq, div_lt_one (by positivity)]
+      linarith
+    have hx_lt_Δ : x < Δ := by
+      rw [show x = Δ / (2 * (1 + Δ)) from hεR_eq, div_lt_iff₀ (by positivity)]
+      nlinarith
+    have hx_sq_lt : x ^ 2 < x := by nlinarith
+    linarith
+  let a : Fin (N + 1) → BornVec := fun k => stereoVec (ε * prefixR w k)
+  have ha : ∀ k : Fin (N + 1), H (a k) (a k) = 1 := fun k => stereoVec_unit (ε * prefixR w k)
+  have hsum_dist_le :
+      ∑ i : Fin N, w i * H (sub (a i.castSucc) (a i.succ)) (sub (a i.castSucc) (a i.succ)) ≤
+        4 * ε ^ 2 * R := by
+    have hterm : ∀ i : Fin N,
+        w i * H (sub (a i.castSucc) (a i.succ)) (sub (a i.castSucc) (a i.succ)) ≤
+          4 * ε ^ 2 * (w i)⁻¹ := by
+      intro i
+      have hd := stereoVec_dist_sq_le (ε * prefixR w i.castSucc) (ε * prefixR w i.succ)
+      have hdiff : ε * prefixR w i.castSucc - ε * prefixR w i.succ = -(ε * (w i)⁻¹) := by
+        rw [← mul_sub, ← neg_sub (prefixR w i.succ), prefixR_succ_sub]
+        ring
+      rw [hdiff] at hd
+      have hmul := mul_le_mul_of_nonneg_left hd (le_of_lt (hw i))
+      have hwi_ne : w i ≠ 0 := ne_of_gt (hw i)
+      have hrhs : w i * (4 * (-(ε * (w i)⁻¹)) ^ 2) = 4 * ε ^ 2 * (w i)⁻¹ := by
+        field_simp [hwi_ne]
+      linarith
+    calc ∑ i : Fin N, w i * H (sub (a i.castSucc) (a i.succ)) (sub (a i.castSucc) (a i.succ))
+        ≤ ∑ i : Fin N, (4 * ε ^ 2 * (w i)⁻¹) :=
+          Finset.sum_le_sum (fun i _ => hterm i)
+      _ = 4 * ε ^ 2 * R := by rw [← Finset.mul_sum]
+  have hlast_dist :
+      w_last * H (sub (a 0) (a (Fin.last N))) (sub (a 0) (a (Fin.last N))) =
+        4 * ε ^ 2 * w_last * R ^ 2 / (1 + (ε * R) ^ 2) := by
+    dsimp only [a]
+    have hlastR : prefixR w (Fin.last N) = R := prefixR_last w
+    rw [stereoVec_dist_sq, prefixR_zero, hlastR]
+    have hden : 1 + (ε * R) ^ 2 ≠ 0 := by positivity
+    field_simp [hden]
+    ring
+  have hdist_lt :
+      ∑ i : Fin N, w i * H (sub (a i.castSucc) (a i.succ)) (sub (a i.castSucc) (a i.succ)) <
+        w_last * H (sub (a 0) (a (Fin.last N))) (sub (a 0) (a (Fin.last N))) := by
+    rw [hlast_dist]
+    have hstrict : 4 * ε ^ 2 * R < 4 * ε ^ 2 * w_last * R ^ 2 / (1 + (ε * R) ^ 2) := by
+      have hden_pos : 0 < 1 + (ε * R) ^ 2 := by positivity
+      rw [lt_div_iff₀ hden_pos]
+      have hfac : 0 < 4 * ε ^ 2 * R := by positivity
+      nlinarith
+    linarith
+  have hstep_sum :
+      ∑ i : Fin N, w i * H (sub (a i.castSucc) (a i.succ)) (sub (a i.castSucc) (a i.succ)) =
+        2 * (∑ i : Fin N, w i) - 2 * (∑ i : Fin N, w i * H (a i.castSucc) (a i.succ)) := by
+    have hcongr : ∀ i : Fin N,
+        w i * H (sub (a i.castSucc) (a i.succ)) (sub (a i.castSucc) (a i.succ)) =
+          2 * w i - 2 * (w i * H (a i.castSucc) (a i.succ)) := by
+      intro i
+      rw [H_sub_unit (a i.castSucc) (a i.succ) (ha i.castSucc) (ha i.succ)]
+      ring
+    simp_rw [hcongr]
+    rw [Finset.sum_sub_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
+  rw [H_sub_unit (a 0) (a (Fin.last N)) (ha 0) (ha (Fin.last N)), hstep_sum] at hdist_lt
+  exact ⟨a, ha, by linarith⟩
+
+/-- **Équivalence exacte `↔` du critère des résistances en série pour TOUTE longueur de cycle `N ≥ 1`** :
+    un avantage vectoriel dans l'espace de Born existe ssi `1 < w_last * (∑ i : Fin N, (w i)⁻¹)`.
+    Unifie CHSH (`N = 3`), Braunstein–Caves (`N = 5`) et tous les `(N + 1)`-cycles frustrés. -/
+theorem born_general_cycle_series_resistance_iff (N : ℕ) (hN : 1 ≤ N)
+    (w : Fin N → ℝ) (w_last : ℝ)
+    (hw : ∀ i : Fin N, 0 < w i) (hwl : 0 < w_last) :
+    (∃ a : Fin (N + 1) → BornVec,
+      (∀ k : Fin (N + 1), H (a k) (a k) = 1) ∧
+      (∑ i : Fin N, w i) - w_last <
+        (∑ i : Fin N, w i * H (a i.castSucc) (a i.succ)) - w_last * H (a 0) (a (Fin.last N))) ↔
+    1 < w_last * (∑ i : Fin N, (w i)⁻¹) := by
+  constructor
+  · rintro ⟨a, ha, hgt⟩
+    by_contra hle
+    push_neg at hle
+    have hbd := born_general_cycle_series_resistance_le N a w w_last ha hw (le_of_lt hwl) hle
+    linarith
+  · exact born_general_cycle_series_resistance_necessary N hN w w_last hw hwl
+
 end BornCyclesP4
 
 #print axioms BornCyclesP4.born_general_cycle_series_resistance_le
@@ -518,3 +692,5 @@ end BornCyclesP4
 #print axioms BornCyclesP4.born_six_cycle_symplectic_floor_raises_threshold
 #print axioms BornCyclesP4.born_six_cycle_symplectic_floor_non_vacuous
 #print axioms BornCyclesP4.born_general_cycle_phi_beats_all_signs
+#print axioms BornCyclesP4.born_general_cycle_series_resistance_necessary
+#print axioms BornCyclesP4.born_general_cycle_series_resistance_iff

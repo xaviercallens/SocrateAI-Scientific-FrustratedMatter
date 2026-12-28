@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# One-command independent V2 verification harness for experiments/EPR_born_chsh/
+# Usage:
+#   CARGO_TARGET_DIR=/tmp/arb_v2_target bash experiments/EPR_born_chsh/tools/verify_all.sh
+# Optional:
+#   LEAN_WORK_DIR=/path/to/pre_cached_lake_dir (if Mathlib cache is pre-populated elsewhere)
+
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
+EXP_DIR="$ROOT_DIR/experiments/EPR_born_chsh"
+CPU_PIN="${CPU_PIN:-taskset -c 2,3 nice -n 10}"
+
+echo "=== [1/5] Preregistration SHA-256 verification ==="
+(cd "$ROOT_DIR/prereg" && \
+  awk '{print $1 "  EPR_CYCLE.md"}' EPR_CYCLE.md.sha256 | sha256sum -c - && \
+  sha256sum -c P_BORN_DFT_BRIDGE.md.sha256 P_BORN_PHI_P1_P2.md.sha256 P_BORN_2N_CYCLES_P4.md.sha256 P_BORN_GENERAL_IFF_REPRO.md.sha256)
+
+echo "=== [2/5] Comment-stripped Lean 4 corpus hygiene gate (--self-test + --strict) ==="
+$CPU_PIN python3 "$EXP_DIR/tools/lean_corpus_gate.py" --self-test --strict "$EXP_DIR/lean/"
+
+echo "=== [3/5] ASH Goal-Loop driver self-test ==="
+$CPU_PIN python3 "$EXP_DIR/tools/ash_goal_loop.py" --self-test
+
+echo "=== [4/5] Lean 4.26.0 + Mathlib kernel build (all 7 modules) ==="
+if [ -n "${LEAN_WORK_DIR:-}" ]; then
+  for f in FrustratedCycle.lean FrustratedCycleReal.lean OddMetricInvariance.lean BornCHSH.lean BornDFTBridge.lean BornCHSH_Phi.lean BornCyclesP4.lean; do
+    cp "$EXP_DIR/lean/$f" "$LEAN_WORK_DIR/$f"
+  done
+  (cd "$LEAN_WORK_DIR" && $CPU_PIN lake build BornCHSH OddMetricInvariance BornDFTBridge BornCHSH_Phi BornCyclesP4)
+else
+  (cd "$EXP_DIR/lean" && $CPU_PIN lake exe cache get && $CPU_PIN lake build)
+fi
+
+echo "=== [5/5] Veridials 256-bit Arb Tier [B] checker (cargo test + run) ==="
+export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-/tmp/epr_born_chsh_arb_target}"
+(cd "$EXP_DIR/arb_checker" && $CPU_PIN cargo test --release && $CPU_PIN cargo run --release)
+
+echo "=== ALL_INDEPENDENT_V2_REPLAY_CHECKS_PASSED ==="

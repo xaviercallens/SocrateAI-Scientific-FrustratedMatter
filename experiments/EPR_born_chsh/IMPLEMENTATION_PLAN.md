@@ -47,4 +47,10 @@ Ce plan précise la feuille de route opérationnelle de `ROADMAP.md` (Track II),
 - **Extension Arb C5 (`arb_checker/src/main.rs`)** : 6/6 tests `cargo test --release` PASS (`3\sqrt{3}`, témoin 6-cycle P3, mutant `24/5 - \delta^2` tué).
 - **Pilote Goal-Loop ASH (`tools/ash_goal_loop.py`)** : boucle locale autonome + lecture AMCP filtrée + coaching `agora-ctl route` + reçu SHA-256 (`H-TIER` et `H-GCP` préservés).
 
+## Phase 7 — Équivalence exacte `↔` pour tout $N \ge 1$ & Paquet Lake reproductible *(implémenté, proposed tier A — en attente V2)*
+- **Préréglage figé** : `prereg/P_BORN_GENERAL_IFF_REPRO.md` (`.sha256`).
+- **`lean/BornCyclesP4.lean` Partie 5** : `born_general_cycle_series_resistance_necessary` et `born_general_cycle_series_resistance_iff` (projection stéréographique rationnelle sans racine carrée, 3/3 mutants tués, axiomes standards), portant la piste à **7 fichiers / 122 théorèmes / 0 `sorry`**.
+- **Paquet Lake autonome & rejeu V2 en une commande** : `lean/lean-toolchain`, `lean/lakefile.toml`, `lean/.gitignore`, `tools/verify_all.sh` (`ALL_INDEPENDENT_V2_REPLAY_CHECKS_PASSED`).
+
+
 

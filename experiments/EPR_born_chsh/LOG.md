@@ -58,5 +58,13 @@ Enregistrement de toutes les erreurs rencontrées et corrigées (`AGENTS.md` rè
 - Extension Arb C5 (`arb_checker/src/main.rs`) : `cargo test --release` **6/6 passés en 0,01 s**, `ALL_ARB_TIER_B_CHECKS_PASSED`, mutant `24/5 - d^2` tué à $\delta = 1/5$.
 - Incident `ash_goal_loop.py` au premier run : le mot-clé générique `"PR #12"` matchait d'anciens événements `DSW PR #12/#14/#16` sur AMCP → resserré le filtre sur les identifiants Born-CHSH/FrustratedMatter/rusty-SUNDIALS (`0` faux positif, `receipt_sha256: 97b6714c…`).
 
+## 28 déc. 2026 — Phase 7 (`BornCyclesP4.lean` Partie 5 `↔`, paquet Lake reproductible & `verify_all.sh`)
+- Préréglage figé avant codage : `prereg/P_BORN_GENERAL_IFF_REPRO.md` (`ca03c0fa…`).
+- Incidents rencontrés et corrigés :
+  1. `verify_all.sh` [1/5] : `prereg/EPR_CYCLE.md.sha256` (copie verbatim amont) référençait le nom `PREREG_CYCLE.md` → adapté le contrôle `awk '{print $1 "  EPR_CYCLE.md"}'`.
+  2. `BornCyclesP4.lean` Partie 5 : argument `simp` inutilisé `Fin.val_castSucc` retiré ; `hdiff` simplifié par `rw [← mul_sub, ← neg_sub, prefixR_succ_sub]; ring` ; `hlastR : prefixR w (Fin.last N) = R` introduit avant `rw` dans `hlast_dist`.
+- Exécution finale : `verify_all.sh` → `=== ALL_INDEPENDENT_V2_REPLAY_CHECKS_PASSED ===` (7 fichiers Lean / **122 théorèmes propres / 0 quarantaine**, 0 warning, 0 erreur, 6/6 tests Arb PASS en 0,01 s) ; **3/3 mutants de nécessité tués** (`P7_M1..M3`), soit **31/31 mutants tués** au total sur la piste.
+
+
 
 
