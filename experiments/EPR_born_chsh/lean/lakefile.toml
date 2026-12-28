@@ -1,18 +1,23 @@
-name = "epr_born_chsh"
+name = "born_chsh"
 version = "0.1.0"
 defaultTargets = [
   "FrustratedCycle",
   "FrustratedCycleReal",
   "OddMetricInvariance",
   "BornCHSH",
+  "BornCHSH_Series",
+  "BornCHSH_Lovasz",
   "BornDFTBridge",
   "BornCHSH_Phi",
-  "BornCyclesP4",
+  "BornSixCycle",
+  "BornGeneralCycles",
+  "BornCyclesPhi",
+  "BornTLM"
 ]
 
 [[require]]
 name = "mathlib"
-git = "https://github.com/leanprover-community/mathlib4.git"
+scope = "leanprover-community"
 rev = "v4.26.0"
 
 [[lean_lib]]
@@ -28,10 +33,25 @@ name = "OddMetricInvariance"
 name = "BornCHSH"
 
 [[lean_lib]]
+name = "BornCHSH_Series"
+
+[[lean_lib]]
+name = "BornCHSH_Lovasz"
+
+[[lean_lib]]
 name = "BornDFTBridge"
 
 [[lean_lib]]
 name = "BornCHSH_Phi"
 
 [[lean_lib]]
-name = "BornCyclesP4"
+name = "BornSixCycle"
+
+[[lean_lib]]
+name = "BornGeneralCycles"
+
+[[lean_lib]]
+name = "BornCyclesPhi"
+
+[[lean_lib]]
+name = "BornTLM"

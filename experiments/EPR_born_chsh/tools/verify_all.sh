@@ -14,7 +14,7 @@ CPU_PIN="${CPU_PIN:-taskset -c 2,3 nice -n 10}"
 echo "=== [1/5] Preregistration SHA-256 verification ==="
 (cd "$ROOT_DIR/prereg" && \
   awk '{print $1 "  EPR_CYCLE.md"}' EPR_CYCLE.md.sha256 | sha256sum -c - && \
-  sha256sum -c P_BORN_DFT_BRIDGE.md.sha256 P_BORN_PHI_P1_P2.md.sha256 P_BORN_2N_CYCLES_P4.md.sha256 P_BORN_GENERAL_IFF_REPRO.md.sha256)
+  sha256sum -c P_BORN_DFT_BRIDGE.md.sha256 P_BORN_PHI_P1_P2.md.sha256 P_BORN_2N_CYCLES_P4.md.sha256 P_BORN_GENERAL_IFF_REPRO.md.sha256 P_BORN_TLM_ASYMMETRIC.md.sha256)
 
 echo "=== [2/5] Comment-stripped Lean 4 corpus hygiene gate (--self-test + --strict) ==="
 $CPU_PIN python3 "$EXP_DIR/tools/lean_corpus_gate.py" --self-test --strict "$EXP_DIR/lean/"
@@ -22,12 +22,11 @@ $CPU_PIN python3 "$EXP_DIR/tools/lean_corpus_gate.py" --self-test --strict "$EXP
 echo "=== [3/5] ASH Goal-Loop driver self-test ==="
 $CPU_PIN python3 "$EXP_DIR/tools/ash_goal_loop.py" --self-test
 
-echo "=== [4/5] Lean 4.26.0 + Mathlib kernel build (all 7 modules) ==="
+echo "=== [4/5] Lean 4.26.0 + Mathlib kernel build (all 12 modular targets) ==="
 if [ -n "${LEAN_WORK_DIR:-}" ]; then
-  for f in FrustratedCycle.lean FrustratedCycleReal.lean OddMetricInvariance.lean BornCHSH.lean BornDFTBridge.lean BornCHSH_Phi.lean BornCyclesP4.lean; do
-    cp "$EXP_DIR/lean/$f" "$LEAN_WORK_DIR/$f"
-  done
-  (cd "$LEAN_WORK_DIR" && $CPU_PIN lake build BornCHSH OddMetricInvariance BornDFTBridge BornCHSH_Phi BornCyclesP4)
+  cp "$EXP_DIR/lean/"*.lean "$LEAN_WORK_DIR/"
+  cp "$EXP_DIR/lean/lakefile.toml" "$LEAN_WORK_DIR/lakefile.toml"
+  (cd "$LEAN_WORK_DIR" && $CPU_PIN lake build)
 else
   (cd "$EXP_DIR/lean" && $CPU_PIN lake exe cache get && $CPU_PIN lake build)
 fi

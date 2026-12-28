@@ -73,9 +73,20 @@
   - `C5 6-cycle BC = [5.196152422706631880582339 +/- 2.46e-26]` ($4 < 3\sqrt{3} < 6$).
   - `C5 6-cycle P3 (delta=1/5)` : témoin exact `[4.7755917942265 +/- 4.25e-14] < B_Lean = [4.7998400000000 +/- 3e-18]` ; mutant `24/5 - d^2 = [4.7600000000000 +/- 3e-18]` **tué**.
 
-## 9. Limites et demande de vérification indépendante
-- `BornCHSH.lean`, `BornDFTBridge.lean`, `BornCHSH_Phi.lean`, `BornCyclesP4.lean` et `arb_checker/` ont uniquement subi l'auto-audit du producteur (`agy` / Gemini) : **une vérification indépendante par une autre famille de modèles (Claude Code / Hermes via AMCP + PRs #12, #14, #16, #18) est requise avant toute promotion officielle aux tiers `[A]` / `[B]` (`H-TIER`)**.
+## 9. Phase 8 : Triple para-quaternionique de Born `(I, J, K)`, frontière TLM symplectique & CHSH asymétrique (`BornTLM.lean` + Arb C6, **proposed tier A / B**)
+- Préréglage figé : `prereg/P_BORN_TLM_ASYMMETRIC.md` (SHA-256 `b0ad4407b11c1a76c8f574bb884e7c6b4760fac925c0fa1124d74cae2d66a181`), adossé à la revue de littérature enrichie (`docs/LITERATURE_2026-12-28_born_chsh_epr.md` : Tsirelson 1987, Landau 1988, Masanes 2003, Woodhead–Acín–Pironio *Quantum* 5, 443 (2021), Wooltorton–Brown–Colbeck PRL 132, 210802 (2024), PRA 109, 022408 (2024), Freidel–Leigh–Minic 2014–2026).
+- `lean/BornTLM.lean` (312 lignes, **22 théorèmes**, `0 sorry`, axiomes `[propext, Classical.choice, Quot.sound]`, **5/5 mutants tués**) :
+  - **Triple para-quaternionique de Born (`I_born`, `J`, `K_born`)** : `I_born_sq` (`I² = -1`), `K_born_sq` (`K² = +1`), anti-commutation par paires (`I_J_anticomm`, `K_J_anticomm`, `K_I_anticomm`), `H_I_born_eq_omega` (`H(I u, w) = ω(u, w)`), `H_self_I_born`, `I_born_isometry`.
+  - **Frontière TLM réelle (`born_TLM_real_bound`)** : pour tous vecteurs `H`-unitaires, `|c00·c01 - c10·c11| ≤ √((1 - c00²)(1 - c01²)) + √((1 - c10²)(1 - c11²))` (pas de nouveauté revendiquée ; art antérieur Tsirelson–Landau–Masanes).
+  - **Frontière TLM hermitienne / symplectique (`born_TLM_hermitian_bound`)** : projection orthogonale sur la droite complexe `span{u_i, I_born u_i}` donnant `|(c00·c01 + ω00·ω01) - (c10·c11 + ω10·ω11)| ≤ √((1 - c00² - ω00²)(1 - c01² - ω01²)) + √((1 - c10² - ω10²)(1 - c11² - ω11²))`, réduction exacte à TLM sur coupe lagrangienne (`born_TLM_hermitian_lagrangian_slice`, `ω = 0`), et témoin rationnel de non-vacuité à contraction stricte (`born_TLM_hermitian_non_vacuous`, `0 < 9/25`).
+  - **CHSH asymétrique (`Woodhead–Acín–Pironio 2021`)** : borne exacte `born_asymmetric_chsh_tsirelson_bound` (`|S_β| ≤ 2√(1 + β²)` pour tout `β ∈ ℝ`), atteinte exacte `born_asymmetric_chsh_attained`, borne classique `born_asymmetric_chsh_classical_bound` (`≤ 2 max(β, 1)`), et violation stricte pour tout `β > 0` (`born_asymmetric_chsh_violates_classical`).
+- **Extension Arb 256 bits C6** (`arb_checker/src/main.rs`, 329 lignes, `cargo test --release` : **7/7 passés en 0,01 s**, `ALL_ARB_TIER_B_CHECKS_PASSED`) : certifie `2 max(β, 1) < 2√(1 + β²)` pour `β ∈ {1/5, 1/2, 1, 2, 5}` et la contraction symplectique TLM `0 < 9/25`.
+- **Modularisation conforme au coach AgoraSwarmHermes (`≤ 400` lignes de code/PR)** : découpage propre en **12 modules Lean 4** (`FrustratedCycle`, `FrustratedCycleReal`, `OddMetricInvariance`, `BornCHSH`, `BornCHSH_Series`, `BornCHSH_Lovasz`, `BornDFTBridge`, `BornCHSH_Phi`, `BornSixCycle`, `BornGeneralCycles`, `BornCyclesPhi`, `BornTLM` ; **144 théorèmes propres, `0` quarantaine**).
+
+## 10. Limites et demande de vérification indépendante
+- Les modules `Born*` et `arb_checker/` ont uniquement subi l'auto-audit du producteur (`agy` / Gemini) : **une vérification indépendante par une autre famille de modèles (Claude Code / Hermes via AMCP + PRs V1) est requise avant toute promotion officielle aux tiers `[A]` / `[B]` (`H-TIER`)**.
 - L'exécution GPU effective sur la Tesla T4 (`socreateai-agora-hermes-node1`) relève de la souveraineté humaine (`H-GCP`, label `agora:t4` non posé automatiquement).
+
 
 
 

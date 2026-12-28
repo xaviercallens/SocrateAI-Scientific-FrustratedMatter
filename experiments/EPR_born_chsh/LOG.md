@@ -65,6 +65,16 @@ Enregistrement de toutes les erreurs rencontrées et corrigées (`AGENTS.md` rè
   2. `BornCyclesP4.lean` Partie 5 : argument `simp` inutilisé `Fin.val_castSucc` retiré ; `hdiff` simplifié par `rw [← mul_sub, ← neg_sub, prefixR_succ_sub]; ring` ; `hlastR : prefixR w (Fin.last N) = R` introduit avant `rw` dans `hlast_dist`.
 - Exécution finale : `verify_all.sh` → `=== ALL_INDEPENDENT_V2_REPLAY_CHECKS_PASSED ===` (7 fichiers Lean / **122 théorèmes propres / 0 quarantaine**, 0 warning, 0 erreur, 6/6 tests Arb PASS en 0,01 s) ; **3/3 mutants de nécessité tués** (`P7_M1..M3`), soit **31/31 mutants tués** au total sur la piste.
 
+## 28 déc. 2026 — Phase 8 (`BornTLM.lean`, Arb C6, revue de littérature & modularisation V1 `≤ 400` lignes)
+- Revue de littérature enrichie (`docs/LITERATURE_2026-12-28_born_chsh_epr.md`) : TLM (Tsirelson 1987, Landau 1988, Masanes 2003, PRA 109 022408 2024, Le et al. Quantum 7 947 2023, Barizien–Bancal PRL 133 2024), CHSH asymétrique (Woodhead–Acín–Pironio Quantum 5 443 2021, Wooltorton–Brown–Colbeck PRL 132 210802 2024), géométrie de Born (Freidel–Leigh–Minic 2014–2026).
+- Préréglage figé avant codage : `prereg/P_BORN_TLM_ASYMMETRIC.md` (`b0ad4407…`).
+- Incidents rencontrés et corrigés :
+  1. `BornTLM.lean` : compilé du premier coup (`0` erreur, `0` sorry) ; 1 warning `unreachableTactic` sur une branche de secours inutile dans `born_asymmetric_chsh_classical_bound` → retirée (`0` warning), **5/5 mutants tués** (`M1..M5`), soit **36/36 mutants tués** au total.
+  2. Modularisation conforme au coach AgoraSwarmHermes (`≤ 400` lignes/PR) : découpage de `BornCHSH.lean` en `BornCHSH` (367 l.) + `BornCHSH_Series` (221 l.) + `BornCHSH_Lovasz` (250 l.) et de `BornCyclesP4.lean` en `BornSixCycle` (260 l.) + `BornGeneralCycles` (309 l.) + `BornCyclesPhi` (127 l.) ; `BornCHSH_Phi.lean` compacté à 390 l. Au premier build modulaire, 10/12 ont compilé du premier coup ; 2 ajustements mineurs (`private theorem H_sub_unit` dans `BornSixCycle.lean`, `open BornCHSHPhi` dans `BornCyclesPhi.lean`) → 12/12 propres (`lean_corpus_gate --strict` : **144 théorèmes, 0 quarantaine**).
+  3. Extension Arb C6 (`arb_checker/src/main.rs`, 329 l.) : `cargo test --release` **7/7 passés en 0,01 s**, `ALL_ARB_TIER_B_CHECKS_PASSED`.
+  4. Règle coach `AgoraSwarmHermes@96b3c18` : les fichiers `prereg/*` sont désormais classés structurants (décision propriétaire), expliquant le retour sur la PR `#20` tandis que `#21`, `#22`, `#23` passent sans rejet.
+
+
 
 
 

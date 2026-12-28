@@ -1,4 +1,5 @@
 import BornCHSH
+import BornCHSH_Series
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 /-!
@@ -21,7 +22,6 @@ Certifie sans `sorry` et sous les seuls axiomes standards :
 namespace BornCHSHPhi
 
 open BornCHSH
-
 /-- Rotation symplectique `e^{iΦ}` agissant sur `V = ℝ² × ℝ² ≅ ℂ²` :
     `(x, xt) ↦ (cos Φ · x - sin Φ · xt, sin Φ · x + cos Φ · xt)`. -/
 noncomputable def rotPhi (Φ : ℝ) (w : BornVec) : BornVec :=
@@ -29,39 +29,31 @@ noncomputable def rotPhi (Φ : ℝ) (w : BornVec) : BornVec :=
     Real.cos Φ * w.x.2 - Real.sin Φ * w.xt.2),
    (Real.sin Φ * w.x.1 + Real.cos Φ * w.xt.1,
     Real.sin Φ * w.x.2 + Real.cos Φ * w.xt.2)⟩
-
 /-- Compatibilité hermitienne : `H(u, e^{iΦ} w) = cos Φ · H(u, w) - sin Φ · ω(u, w) = Re(e^{iΦ} h(u, w))`. -/
 theorem H_rotPhi_eq (Φ : ℝ) (u w : BornVec) :
     H u (rotPhi Φ w) = Real.cos Φ * H u w - Real.sin Φ * omega u w := by
   simp only [H, omega, rotPhi, dot2]
   ring
-
 /-- `rotPhi Φ` est une isométrie de la métrique généralisée `H`. -/
 theorem rotPhi_isometry (Φ : ℝ) (w : BornVec) :
     H (rotPhi Φ w) (rotPhi Φ w) = H w w := by
   have hcs : Real.cos Φ ^ 2 + Real.sin Φ ^ 2 = 1 := Real.cos_sq_add_sin_sq Φ
   simp only [H, rotPhi, dot2]
   linear_combination (w.x.1 ^ 2 + w.x.2 ^ 2 + w.xt.1 ^ 2 + w.xt.2 ^ 2) * hcs
-
 /-- Fonctionnelle Born avec holonomie symplectique `Φ` :
     `S_w(Φ) = Re(w1·h(u0, Jv0) + w2·h(u0, Jv1) + w3·h(u1, Jv0) + w4·e^{iΦ}·h(u1, Jv1))`. -/
 noncomputable def bornPhi (w1 w2 w3 w4 Φ : ℝ) (u0 u1 v0 v1 : BornVec) : ℝ :=
   w1 * eta u0 v0 + w2 * eta u0 v1 + w3 * eta u1 v0 + w4 * H u1 (rotPhi Φ (J v1))
-
 /-- Valeur réelle d'un spin booléen `∈ {-1, +1}`. -/
 def spinR (b : Bool) : ℝ := if b then 1 else -1
-
 theorem spinR_sq (b : Bool) : (spinR b) ^ 2 = 1 := by
   cases b <;> norm_num [spinR]
-
 /-- Fonctionnelle classique par signes réels `±1` à holonomie `Φ`. -/
 noncomputable def classicalPhi (w1 w2 w3 w4 Φ : ℝ) (a0 a1 b0 b1 : Bool) : ℝ :=
   w1 * (spinR a0 * spinR b0) + w2 * (spinR a0 * spinR b1) +
   w3 * (spinR a1 * spinR b0) + w4 * Real.cos Φ * (spinR a1 * spinR b1)
-
 /-- Secteur `U(1)` (`d = 1`) dans `BornVec` : deuxième coordonnée complexe nulle. -/
 def isU1 (u : BornVec) : Prop := u.x.2 = 0 ∧ u.xt.2 = 0
-
 /-- Lemmes linéaires sur `H`. -/
 theorem H_lincomb_right (a b : ℝ) (u v w : BornVec) :
     H u (add (smul a v) (smul b w)) = a * H u v + b * H u w := by
@@ -89,7 +81,6 @@ private theorem exists_max_bool (f : Bool → ℝ) : ∃ b : Bool, ∀ b' : Bool
   by_cases h : f false ≤ f true
   · refine ⟨true, fun b' => by cases b' <;> linarith⟩
   · refine ⟨false, fun b' => by cases b' <;> linarith⟩
-
 /-- L'optimum classique sur les 16 assignations de signes `Bool⁴` est atteint. -/
 theorem exists_opt_classical_sign (w1 w2 w3 w4 Φ : ℝ) :
     ∃ a0 a1 b0 b1 : Bool, ∀ a0' a1' b0' b1' : Bool,
@@ -123,7 +114,6 @@ theorem exists_opt_classical_sign (w1 w2 w3 w4 Φ : ℝ) :
     · exact max_le (hb1 false) (hb1 true)
     · cases b1 <;> simp [g3]
   linarith
-
 /-- Pour toute assignation de signes `(a0, a1, b0, b1)`, si `w4 > 0` et `sin Φ ≠ 0`,
     une rotation `U(1)` du seul vecteur `u1` bat strictement cette assignation classique. -/
 theorem born_phi_beats_given_sign (w1 w2 w3 w4 Φ : ℝ) (a0 a1 b0 b1 : Bool)
@@ -186,7 +176,6 @@ theorem born_phi_beats_given_sign (w1 w2 w3 w4 Φ : ℝ) (a0 a1 b0 b1 : Bool)
           _ = R ^ 2 := hR_sq.symm
       nlinarith
     linarith
-
 /-- **Théorème P1** : Pour tout `Φ ∈ (0, π)` et tous poids positifs `(w1, w2, w3, w4)`,
     le secteur `U(1)` de la géométrie de Born bat strictement TOUTES les assignations classiques `±1`.
     Il n'existe donc aucun seuil critique de disparition de l'avantage sur `(0, π)`. -/
@@ -208,7 +197,6 @@ theorem born_phi_strict_advantage_open_interval (w1 w2 w3 w4 Φ : ℝ)
 /-!
 ## Partie B : Preuve de P2 — Effondrement dimensionnel exact `S_w^B(Φ) = S_w^{U1}(Φ)`
 -/
-
 /-- Alignement unitaire d'un vecteur `W` (préservant `isU1` même au cas dégénéré `H W W = 0`). -/
 noncomputable def unitAlign (W : BornVec) : BornVec :=
   if H W W = 0 then ⟨(1, 0), (0, 0)⟩ else smul (1 / Real.sqrt (H W W)) W
@@ -251,7 +239,6 @@ theorem H_unitAlign_self (W : BornVec) : H (unitAlign W) W = Real.sqrt (H W W) :
     rw [hsm]
     field_simp [hr_ne]
     exact hsq.symm
-
 /-- **Théorème P2 (Effondrement dimensionnel)** : Pour tout `Φ` avec `0 ≤ sin Φ` (en particulier
     `Φ ∈ [0, π]`), tous poids positifs `(w1, w2, w3, w4)`, et TOUT quadruple `H`-unitaire 4D
     `(u0, u1, v0, v1 : BornVec)`, il existe un quadruple `H`-unitaire dans le secteur `U(1)` (`d = 1`)
@@ -342,7 +329,6 @@ theorem born_phi_dimensional_collapse (w1 w2 w3 w4 Φ : ℝ)
 /-!
 ## Partie C : Témoins négatifs N1–N3
 -/
-
 /-- Témoin négatif N1 : en `Φ = 0` (sans frustration), `bornPhi ≤ w1 + w2 + w3 + w4`,
     atteint classiquement par les signes tous égaux à `+1` (avantage nul). -/
 theorem born_phi_zero_le_sum (w1 w2 w3 w4 : ℝ)
@@ -367,7 +353,6 @@ theorem born_phi_zero_le_sum (w1 w2 w3 w4 : ℝ)
   have e4 := hle1 u1 v1 hu1 hv1
   simp only [bornPhi, hrot0, ← eta_eq_H_J]
   nlinarith
-
 /-- Témoin négatif N2 : en `Φ = π`, `bornPhi` coïncide identiquement avec `BornCHSH.bornWeighted`
     (à permutation des poids `(w3, w1, w2, w4)` près selon la convention de `BornCHSH.bornWeighted`). -/
 theorem born_phi_pi_eq_bornWeighted (w1 w2 w3 w4 : ℝ) (u0 u1 v0 v1 : BornVec) :
@@ -376,7 +361,6 @@ theorem born_phi_pi_eq_bornWeighted (w1 w2 w3 w4 : ℝ) (u0 u1 v0 v1 : BornVec) 
     rw [H_rotPhi_eq, Real.cos_pi, Real.sin_pi, ← eta_eq_H_J]; ring
   simp only [bornPhi, bornWeighted, hrot]
   ring
-
 /-- Témoin négatif N3 : sur l'arbre ouvert (`w4 = 0`), `bornPhi ≤ w1 + w2 + w3` pour tout `Φ`. -/
 theorem born_phi_tree_w4_zero (w1 w2 w3 Φ : ℝ)
     (hw1 : 0 ≤ w1) (hw2 : 0 ≤ w2) (hw3 : 0 ≤ w3)
@@ -395,9 +379,7 @@ theorem born_phi_tree_w4_zero (w1 w2 w3 Φ : ℝ)
   have e3 := hle1 u1 v0 hu1 hv0
   simp only [bornPhi, zero_mul, add_zero]
   nlinarith
-
 end BornCHSHPhi
-
 #print axioms BornCHSHPhi.H_rotPhi_eq
 #print axioms BornCHSHPhi.rotPhi_isometry
 #print axioms BornCHSHPhi.born_phi_beats_given_sign

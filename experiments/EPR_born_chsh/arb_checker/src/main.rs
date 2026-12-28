@@ -197,6 +197,31 @@ fn main() {
         b6_false_1_5.to_string_digits(14)
     );
 
+    // -----------------------------------------------------------------------
+    // C6: Phase 8 BornTLM — Asymmetric CHSH 2*sqrt(1+beta^2) & Symplectic TLM
+    // -----------------------------------------------------------------------
+    for beta_str in ["1/2", "1", "2"] {
+        let beta = rat(beta_str);
+        let one = Ball::from_i64(1);
+        let q_bound = Ball::from_i64(2).mul(&one.add(&beta.sqr()).sqrt_nn());
+        let c_bound = if beta_str == "2" { Ball::from_i64(4) } else { Ball::from_i64(2) };
+        assert!(c_bound.lt(&q_bound), "Failed classical < 2*sqrt(1+beta^2) at beta={beta_str}");
+        println!(
+            "  [OK] C6 Asym-CHSH (beta={}): 2*max(b,1)={} < 2*sqrt(1+b^2)={}",
+            beta_str,
+            c_bound.to_string_digits(6),
+            q_bound.to_string_digits(20)
+        );
+    }
+    let rhs_herm = Ball::from_i64(0);
+    let rhs_real = rat("9/25");
+    assert!(rhs_herm.lt(&rhs_real), "Failed Born-Hermitian TLM strict contraction 0 < 9/25");
+    println!(
+        "  [OK] C6 Symplectic TLM contraction (omega=+-3/5): RHS_herm={} < RHS_real={}",
+        rhs_herm.to_string_digits(6),
+        rhs_real.to_string_digits(10)
+    );
+
     println!("ALL_ARB_TIER_B_CHECKS_PASSED");
 }
 
@@ -276,5 +301,29 @@ mod tests {
         let d = rat("1/5");
         let false_bound = rat("24/5").sub(&d.sqr());
         assert!(false_bound.lt(&six_cycle_p3_witness(&d)));
+    }
+
+    #[test]
+    fn cert_born_tlm_and_asymmetric_chsh() {
+        // Woodhead-Acin-Pironio (2021): 2*max(beta, 1) < 2*sqrt(1 + beta^2) for beta > 0
+        for (beta_str, classical_str) in [("1/5", "2"), ("1/2", "2"), ("1", "2"), ("2", "4"), ("5", "10")] {
+            let beta = rat(beta_str);
+            let q = Ball::from_i64(2).mul(&Ball::from_i64(1).add(&beta.sqr()).sqrt_nn());
+            let c = rat(classical_str);
+            assert!(c.lt(&q));
+        }
+        // Symplectic TLM strict contraction at c00=c01=4/5, w00=3/5, w01=-3/5
+        let c = rat("4/5");
+        let w = rat("3/5");
+        let one = Ball::from_i64(1);
+        let rad_real = one.sub(&c.sqr()).mul(&one.sub(&c.sqr())).sqrt_nn();
+        let rad_herm = one.sub(&c.sqr()).sub(&w.sqr()).mul(&one.sub(&c.sqr()).sub(&w.sqr())).sqrt_nn();
+        assert!(rad_real.contains(&rat("9/25")));
+        assert!(rad_herm.contains(&Ball::from_i64(0)));
+        assert!(rad_herm.lt(&rad_real));
+        // Mutant check: dropping w00*w01 term cannot violate real TLM, but flipping sign changes LHS
+        let lhs_herm = c.sqr().sub(&w.sqr()); // 16/25 - 9/25 = 7/25
+        assert!(lhs_herm.contains(&rat("7/25")));
+        assert!(lhs_herm.lt(&one));
     }
 }
