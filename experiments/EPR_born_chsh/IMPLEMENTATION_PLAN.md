@@ -41,3 +41,10 @@ Ce plan précise la feuille de route opérationnelle de `ROADMAP.md` (Track II),
 3. **Quarantaine stricte** des ~595 lignes `sorry` (`NewDiscoveries`, `Lean-Verification`, `DualScale-Solver`, `rusty-SUNDIALS/*.lean`) via `lean_corpus_gate.py --strict`.
 4. **Pile T4 (`<= 4 800 MiB` VRAM, `>= 4 300 MiB` libres, `07:00–16:59 UTC`, `gpu_lease.py`, label `agora:t4` sur décision propriétaire `H-GCP`)** : index RAG CPU (`Goal G3`), `Pantograph` / `LeanREPL` sur cœurs `2-7`, prover local 7B/8B `Q4_K_M` sous `GWAYA-Lite` évalué en pass@k réel au noyau (Wilson 95 % CI) sur `lean_ramp` + `MiniF2F-Lean4`.
 
+## Phase 6 — Cycles généraux à $2n$ arêtes (P4), 6-cycle $3\sqrt{3}$, Arb C5 & pilote Goal-Loop ASH *(implémenté, proposed tier A / B — en attente V2)*
+- **Préréglage figé** : `prereg/P_BORN_2N_CYCLES_P4.md` (`.sha256`).
+- **Module livré `lean/BornCyclesP4.lean`** (15 théorèmes, `0 sorry`, 5/5 mutants tués, axiomes standards) : `born_general_cycle_series_resistance_le` (toute longueur $N$), 6-cycle Braunstein–Caves $3\sqrt{3}$ (`born_six_cycle_le_three_sqrt_three`, `born_six_cycle_attained`, `born_six_cycle_violates_classical`), seuil $w = 1/5$ et plancher symplectique P3 ($S \le 24/5 - \delta^4/10$ + non-vacuité), et révision P4 générale en $\Phi \in (0, \pi)$ (`born_general_cycle_phi_beats_all_signs`).
+- **Extension Arb C5 (`arb_checker/src/main.rs`)** : 6/6 tests `cargo test --release` PASS (`3\sqrt{3}`, témoin 6-cycle P3, mutant `24/5 - \delta^2` tué).
+- **Pilote Goal-Loop ASH (`tools/ash_goal_loop.py`)** : boucle locale autonome + lecture AMCP filtrée + coaching `agora-ctl route` + reçu SHA-256 (`H-TIER` et `H-GCP` préservés).
+
+

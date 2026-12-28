@@ -54,14 +54,27 @@
   - **P2 (`born_phi_dimensional_collapse`)** : pour tout `Φ` avec `0 ≤ sin Φ` et tout quadruple `H`-unitaire 4D `BornVec`, il existe un quadruple `H`-unitaire `U(1)` de valeur supérieure ou égale (`S_w^B(Φ) = S_w^{U1}(Φ)`).
   - **Témoins négatifs N1–N3** : `born_phi_zero_le_sum` (`Φ = 0`), `born_phi_pi_eq_bornWeighted` (`Φ = π`), `born_phi_tree_w4_zero` (`w4 = 0`).
 
-## 7. Porte d'hygiène corpus Lean 4 & boucle AgoraSwarmHermes (Phase 5)
+## 7. Porte d'hygiène corpus Lean 4 & boucle AgoraSwarmHermes (Phases 5–6)
 - `tools/lean_corpus_gate.py` (Python 3 stdlib, retrait des commentaires imbriqués `/- ... -/` et `-- ...`, `--self-test` : **5/5 PASS**) :
-  - Scan strict sur `experiments/EPR_born_chsh/lean/` : **6 fichiers propres, 99 théorèmes, `0 sorry` / `0 admit` / `0 native_decide` / `0 axiom`**.
-  - Scan multi-dépôts (`FrustratedMatter` + `SocrateAI-Numerica` + `Agora-LeanMaster/DoubleFieldTheory`) : **198 fichiers propres, 814 théorèmes, `0` quarantaine** (manifeste prêt pour RAG CPU / `Goal G3` sur `socreateai-agora-hermes-node1`).
-- Contrôles ASH (`AgoraSwarmHermes`) : Elenchus gate (`penalty_energy: 0.0`), `lean-verify` (`OddMetricInvariance.lean` PASS), EGM dry-run (`status: pass`, `drift_clean: true`, `receipt_sha256: 9bd8f7b03eff61ac32d53710046dde16df23807c0ed80059fb1a24b7eab84fda`), contrat PR `agora_task` validé (`agora_pr_loop.py check` + `agora-ctl loop plan` : `accepted: true`).
+  - Scan strict sur `experiments/EPR_born_chsh/lean/` : **7 fichiers propres, 114 théorèmes, `0 sorry` / `0 admit` / `0 native_decide` / `0 axiom`**.
+  - Scan multi-dépôts (`FrustratedMatter` + `SocrateAI-Numerica` + `Agora-LeanMaster/DoubleFieldTheory`) : **198+ fichiers propres, `0` quarantaine** (manifeste prêt pour RAG CPU / `Goal G3` sur `socreateai-agora-hermes-node1`).
+- `tools/ash_goal_loop.py` (SHA-256 `26f86304…`, `--self-test` : **PASS**) : pilote de boucle autonome intégrant AMCP inbox filtré par dépôt, `lean_corpus_gate --strict`, `arb_checker` (6/6), et `agora-ctl route` (`receipt_sha256: 97b6714ce7e71ed80b21460cad8ac71cafb068fc923e63659b8e41570c937f73`, `local_oracles_ok: true`, `next_action: AWAITING_CROSS_MODEL_V2_VERDICT`).
+- Contrôles ASH (`AgoraSwarmHermes`) : Elenchus gate (`penalty_energy: 0.0`), `lean-verify` (`OddMetricInvariance.lean` PASS), EGM dry-run (`status: pass`, `drift_clean: true`), contrats PR `agora_task` validés (`agora_pr_loop.py check` + `agora-ctl loop plan` : `accepted: true`).
 
-## 8. Limites et demande de vérification indépendante
-- `BornCHSH.lean`, `BornDFTBridge.lean`, `BornCHSH_Phi.lean` et `arb_checker/` ont uniquement subi l'auto-audit du producteur (`agy` / Gemini) : **une vérification indépendante par une autre famille de modèles (Claude Code / Hermes via AMCP + PR) est requise avant toute promotion officielle aux tiers `[A]` / `[B]` (`H-TIER`)**.
+## 8. Cycles généraux à $2n$ arêtes P4, 6-cycle $3\sqrt{3}$ et extension Arb C5 (Phase 6, **proposed tier A / B**)
+- Préréglage figé : `prereg/P_BORN_2N_CYCLES_P4.md` (SHA-256 `9d8f9889420a6ff196c77fc1cdc4040facf9cf20c6e09ae8895c49983798da61`).
+- `lean/BornCyclesP4.lean` (SHA-256 `c43de947036448b9e74b23d2bc9b6326225bbb7af9a5d0814da83fc966982b4b`, **15 théorèmes**, `0 sorry`, `lake build BornCyclesP4` : **0 erreur, 0 warning**, axiomes `[propext, Classical.choice, Quot.sound]`, **5/5 mutants tués**) :
+  - **P4 général en $\Phi = \pi$ (`born_general_cycle_series_resistance_le`)** : pour **tout** $N \in \mathbb{N}$ et tous poids $w_i > 0, w_{\text{last}} \ge 0$, si $w_{\text{last}} \sum_{i=0}^{N-1} w_i^{-1} \le 1$, aucun avantage vectoriel n'existe sur `BornVec`.
+  - **6-cycle Braunstein–Caves ($n = 3$)** : borne supérieure `born_six_cycle_le_three_sqrt_three` ($S_6 \le 3\sqrt{3}$, certificat SOS exact à 4 carrés), atteinte exacte `born_six_cycle_attained` ($= 3\sqrt{3}$) et violation stricte de la borne classique `4` (`born_six_cycle_violates_classical`).
+  - **Seuil exact $w = 1/5$ et plancher symplectique P3 sur le 6-cycle** : `born_six_cycle_symplectic_floor_raises_threshold` ($S_{(1,1,1,1,1,1/5)} \le 24/5 - \delta^4/10 < 24/5$) + témoin rationnel explicite de non-vacuité (`born_six_cycle_symplectic_floor_non_vacuous`, $\delta = 3/5$).
+  - **Révision P4 générale en $\Phi \in (0, \pi)$ (`born_general_cycle_phi_beats_all_signs`)** : pour tout $N \ge 1$, $w_{\text{last}} > 0$ et $\Phi \in (0, \pi)$, le secteur `U(1)` bat strictement toutes les $2^{N+1}$ assignations classiques $\pm 1$.
+- **Extension Arb 256 bits C5** (`arb_checker/src/main.rs`, SHA-256 `43a9a79a…`, `cargo test --release` : **6/6 passés en 0,01 s**, `ALL_ARB_TIER_B_CHECKS_PASSED`) :
+  - `C5 6-cycle BC = [5.196152422706631880582339 +/- 2.46e-26]` ($4 < 3\sqrt{3} < 6$).
+  - `C5 6-cycle P3 (delta=1/5)` : témoin exact `[4.7755917942265 +/- 4.25e-14] < B_Lean = [4.7998400000000 +/- 3e-18]` ; mutant `24/5 - d^2 = [4.7600000000000 +/- 3e-18]` **tué**.
+
+## 9. Limites et demande de vérification indépendante
+- `BornCHSH.lean`, `BornDFTBridge.lean`, `BornCHSH_Phi.lean`, `BornCyclesP4.lean` et `arb_checker/` ont uniquement subi l'auto-audit du producteur (`agy` / Gemini) : **une vérification indépendante par une autre famille de modèles (Claude Code / Hermes via AMCP + PRs #12, #14, #16) est requise avant toute promotion officielle aux tiers `[A]` / `[B]` (`H-TIER`)**.
 - L'exécution GPU effective sur la Tesla T4 (`socreateai-agora-hermes-node1`) relève de la souveraineté humaine (`H-GCP`, label `agora:t4` non posé automatiquement).
+
 
 

@@ -47,4 +47,16 @@ Enregistrement de toutes les erreurs rencontrées et corrigées (`AGENTS.md` rè
 - Phase 5 (`tools/lean_corpus_gate.py`) : `--self-test` 5/5 PASS ; audit strict sur `experiments/EPR_born_chsh/lean/` (6 fichiers, 99 thms, 0 quarantaine) et multi-dépôts (198 fichiers, 814 thms, 0 quarantaine).
 - Incident ASH `egm-verify` sur VM distante : écriture par défaut vers `/mnt/disks/disk-socrateai-local-1/agora_control/egm_goldfish_verifier` (`PermissionError`, disque T4 absent). Résolu en passant `AGORA_CONTROL_ROOT` et `--work-dir` vers `scratch/` (`status: pass`, `drift_clean: true`, `receipt_sha256: 9bd8f7b0…`).
 
+## 28 déc. 2026 — Phase 6 (`BornCyclesP4.lean`, Arb C5 6-cycle, `ash_goal_loop.py`)
+- Préréglage figé avant codage : `prereg/P_BORN_2N_CYCLES_P4.md` (`9d8f9889…`).
+- Premiers builds de `BornCyclesP4.lean` — **5 ajustements tactiques résolus** :
+  1. `six_cycle_scalar_sos` : `; ring` redondant après `rw [hs]` → factorisé via `have h := by ring; rw [h, hs]; ring`.
+  2. `born_six_cycle_le_three_sqrt_three` : `ring` puis `nlinarith` sur grand contexte atteignaient `maxHeartbeats` (`whnf`) → extrait `six_cycle_H_expand` (avec `s : ℝ` libre) et remplacé `nlinarith` par `linarith [h1, h2, h3, h4, hsum, h6]` + `calc` + `le_of_mul_le_mul_left`.
+  3. `born_six_cycle_one_fifth_gap` : `cases a0` sur un `set` → extrait `born_sub_telescope5`.
+  4. `born_general_cycle_phi_beats_all_signs` : `Finset.add_sum_erase` utilisé via `exact (...).symm`.
+- Rebuild final : `lake build BornCyclesP4` → `Build completed successfully (3061 jobs)` en 30 s, 0 erreur, 0 warning, 15 théorèmes, axiomes `[propext, Classical.choice, Quot.sound]`, **5/5 mutants tués** (`P4_M1..M5`).
+- Extension Arb C5 (`arb_checker/src/main.rs`) : `cargo test --release` **6/6 passés en 0,01 s**, `ALL_ARB_TIER_B_CHECKS_PASSED`, mutant `24/5 - d^2` tué à $\delta = 1/5$.
+- Incident `ash_goal_loop.py` au premier run : le mot-clé générique `"PR #12"` matchait d'anciens événements `DSW PR #12/#14/#16` sur AMCP → resserré le filtre sur les identifiants Born-CHSH/FrustratedMatter/rusty-SUNDIALS (`0` faux positif, `receipt_sha256: 97b6714c…`).
+
+
 

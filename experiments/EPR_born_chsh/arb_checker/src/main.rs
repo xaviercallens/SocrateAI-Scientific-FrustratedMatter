@@ -175,7 +175,45 @@ fn main() {
         s_mut.to_string_digits(14)
     );
 
+    // -----------------------------------------------------------------------
+    // C5: 6-cycle Braunstein-Caves (3*sqrt(3) > 4), P3 threshold 1/5 & mutant
+    // -----------------------------------------------------------------------
+    let s3 = Ball::from_i64(3).sqrt_nn();
+    let bc6 = Ball::from_i64(3).mul(&s3);
+    assert!(Ball::from_i64(4).lt(&bc6), "Failed 4 < 3*sqrt(3)");
+    assert!(bc6.lt(&Ball::from_i64(6)), "Failed 3*sqrt(3) < 6");
+    println!("  [OK] C5 6-cycle BC = {} (4 < 3*sqrt(3) < 6)", bc6.to_string_digits(25));
+
+    let d6_1_5 = rat("1/5");
+    let wit6_1_5 = six_cycle_p3_witness(&d6_1_5);
+    let b6_lean_1_5 = six_cycle_p3_lean_bound(&d6_1_5);
+    let b6_false_1_5 = rat("24/5").sub(&d6_1_5.sqr());
+    assert!(wit6_1_5.lt(&b6_lean_1_5), "Failed 6-cycle witness < Lean bound 24/5 - d^4/10");
+    assert!(b6_false_1_5.lt(&wit6_1_5), "6-cycle mutant check FAILED: false bound 24/5 - d^2 not rejected!");
+    println!(
+        "  [OK] C5 6-cycle P3 (delta=1/5): witness={} < B_Lean={} ; MUTANT 24/5-d^2={} KILLED",
+        wit6_1_5.to_string_digits(14),
+        b6_lean_1_5.to_string_digits(14),
+        b6_false_1_5.to_string_digits(14)
+    );
+
     println!("ALL_ARB_TIER_B_CHECKS_PASSED");
+}
+
+/// Exact achievable 6-cycle value at w = 1/5 under symplectic floor |omega(u0, Jv_j)| = delta:
+/// S_wit(delta) = 14/5 + 2*sqrt(1 - delta^2) + (2/5)*delta^2.
+fn six_cycle_p3_witness(delta: &Ball) -> Ball {
+    let one = Ball::from_i64(1);
+    let d2 = delta.sqr();
+    let term1 = Ball::from_i64(2).mul(&one.sub(&d2).sqrt_nn());
+    let term2 = rat("2/5").mul(&d2);
+    rat("14/5").add(&term1).add(&term2)
+}
+
+/// Lean 4 certified upper bound for 6-cycle P3 at w = 1/5: 24/5 - delta^4 / 10.
+fn six_cycle_p3_lean_bound(delta: &Ball) -> Ball {
+    let d4 = delta.sqr().sqr();
+    rat("24/5").sub(&d4.div(&Ball::from_i64(10)))
 }
 
 #[cfg(test)]
@@ -219,5 +257,24 @@ mod tests {
         let d = rat("1/5");
         let false_bound = rat("8/3").sub(&d.sqr());
         assert!(false_bound.lt(&p3_closed_form(&d)));
+    }
+
+    #[test]
+    fn cert_six_cycle_p4_and_mutant() {
+        let s3 = Ball::from_i64(3).sqrt_nn();
+        let bc6 = Ball::from_i64(3).mul(&s3);
+        assert!(Ball::from_i64(4).lt(&bc6));
+        assert!(bc6.lt(&Ball::from_i64(6)));
+
+        let d0 = Ball::from_i64(0);
+        assert!(six_cycle_p3_witness(&d0).contains(&rat("24/5")));
+
+        for d_str in ["1/5", "2/5", "3/5", "4/5", "1"] {
+            let d = rat(d_str);
+            assert!(six_cycle_p3_witness(&d).lt(&six_cycle_p3_lean_bound(&d)));
+        }
+        let d = rat("1/5");
+        let false_bound = rat("24/5").sub(&d.sqr());
+        assert!(false_bound.lt(&six_cycle_p3_witness(&d)));
     }
 }
