@@ -1,0 +1,48 @@
+=== Suite: ALL words over {A,B,C}, periods L = 2..8 (total words = 510, cutoff K = 70) ===
+Counts by period L: {2: 6, 3: 6, 4: 18, 5: 30, 6: 66, 7: 126, 8: 258}
+Worst-case tail bound at x=19/20, K=70: 5.069646E-113
+Elapsed: 0.693 s (distinct autocorrelation patterns = 20)
+Total (word, x) pairs checked: 9690
+Violations in inequality 1 (cubic lower bound): 0 -> []
+Violations in inequality 2 (hex upper bound):   0 -> []
+Cubic equality words (12): ['ABC', 'ACB', 'BAC', 'BCA', 'CAB', 'CBA', 'ABCABC', 'ACBACB', 'BACBAC', 'BCABCA', 'CABCAB', 'CBACBA']
+Hex equality words (24): ['AB', 'AC', 'BA', 'BC', 'CA', 'CB', 'ABAB', 'ACAC', 'BABA', 'BCBC', 'CACA', 'CBCB', 'ABABAB', 'ACACAC', 'BABABA', 'BCBCBC', 'CACACA', 'CBCBCB', 'ABABABAB', 'ACACACAC', 'BABABABA', 'BCBCBCBC', 'CACACACA', 'CBCBCBCB']
+Least (sum1 / x^4): certified in [0.002547608392, 0.002547608392] across 18 symmetry-equivalent (word, j) pairs: [('ABACBC', 19), ('ABCACB', 19), ('ABCBAC', 19), ('ACABCB', 19), ('ACBABC', 19), ('ACBCAB', 19), ('BABCAC', 19), ('BACABC', 19), ('BACBCA', 19), ('BCABAC', 19), ('BCACBA', 19), ('BCBACA', 19)]
+Least (-sum2 / x^4): certified in [0.250000000000, 0.250000000000] across 48 symmetry-equivalent (word, j) pairs: [('ABABABAC', 1), ('ABABABCB', 1), ('ABABACAB', 1), ('ABABCBAB', 1), ('ABACABAB', 1), ('ABACACAC', 1), ('ABCBABAB', 1), ('ABCBCBCB', 1), ('ACABABAB', 1), ('ACABACAC', 1), ('ACACABAC', 1), ('ACACACAB', 1)]
+Smallest 5 (word, x) for sum1 / x^4:
+  L= 6 word=ABACBC       x=19/20  sum1/x^4 = 0.0025476084
+  L= 8 word=ABACBABC     x=19/20  sum1/x^4 = 0.0525973312
+  L= 8 word=ABABCABC     x=19/20  sum1/x^4 = 0.0569457343
+  L= 7 word=ABACABC      x=19/20  sum1/x^4 = 0.0680840790
+  L= 8 word=ABABCBAC     x=19/20  sum1/x^4 = 0.0692499602
+Smallest 5 (word, x) for (-sum2) / x^4:
+  L= 8 word=ABABABAC     x= 1/20 -sum2/x^4 = 0.2500000000
+  L= 6 word=ABABAC       x= 1/20 -sum2/x^4 = 0.3333333333
+  L= 7 word=ABABABC      x=16/20 -sum2/x^4 = 0.3795136523
+  L= 7 word=ABABCAC      x=14/20 -sum2/x^4 = 0.4161171577
+  L= 8 word=ABABACBC     x=15/20 -sum2/x^4 = 0.4638867161
+
+=== Suite: Canonical 'AB...' words, periods L = 2..12 (comparison with producer) (total words = 1365, cutoff K = 70) ===
+Counts by period L: {2: 1, 3: 1, 4: 3, 5: 5, 6: 11, 7: 21, 8: 43, 9: 85, 10: 171, 11: 341, 12: 683}
+Worst-case tail bound at x=19/20, K=70: 5.069646E-113
+Elapsed: 2.075 s (distinct autocorrelation patterns = 115)
+Total (word, x) pairs checked: 25935
+Violations in inequality 1 (cubic lower bound): 0 -> []
+Violations in inequality 2 (hex upper bound):   0 -> []
+Cubic equality words (4): ['ABC', 'ABCABC', 'ABCABCABC', 'ABCABCABCABC']
+Hex equality words (6): ['AB', 'ABAB', 'ABABAB', 'ABABABAB', 'ABABABABAB', 'ABABABABABAB']
+Least (sum1 / x^4): certified in [0.002547608392, 0.002547608392] across 6 symmetry-equivalent (word, j) pairs: [('ABACBC', 19), ('ABCACB', 19), ('ABCBAC', 19), ('ABACBCABACBC', 19), ('ABCACBABCACB', 19), ('ABCBACABCBAC', 19)]
+Least (-sum2 / x^4): certified in [0.166666666667, 0.166666666667] across 12 symmetry-equivalent (word, j) pairs: [('ABABABABABAC', 1), ('ABABABABABCB', 1), ('ABABABABACAB', 1), ('ABABABABCBAB', 1), ('ABABABACABAB', 1), ('ABABABCBABAB', 1), ('ABABACABABAB', 1), ('ABABCBABABAB', 1), ('ABACABABABAB', 1), ('ABACACACACAC', 1), ('ABCBABABABAB', 1), ('ABCBCBCBCBCB', 1)]
+Smallest 5 (word, x) for sum1 / x^4:
+  L= 6 word=ABACBC       x=19/20  sum1/x^4 = 0.0025476084
+  L=12 word=ABACBCABACBC x=19/20  sum1/x^4 = 0.0025476084
+  L=12 word=ABACBACBACBC x=19/20  sum1/x^4 = 0.0100370083
+  L= 9 word=ABACBACBC    x=19/20  sum1/x^4 = 0.0103496337
+  L=12 word=ABACBACBCABC x=19/20  sum1/x^4 = 0.0188002124
+Smallest 5 (word, x) for (-sum2) / x^4:
+  L=12 word=ABABABABABAC x= 1/20 -sum2/x^4 = 0.1666666667
+  L=10 word=ABABABABAC   x= 1/20 -sum2/x^4 = 0.2000000000
+  L=11 word=ABABABABABC  x=16/20 -sum2/x^4 = 0.2415129138
+  L= 8 word=ABABABAC     x= 1/20 -sum2/x^4 = 0.2500000000
+  L=11 word=ABABABABCAC  x=14/20 -sum2/x^4 = 0.2648536282
+
