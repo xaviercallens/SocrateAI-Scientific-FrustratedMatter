@@ -242,6 +242,14 @@ fn main() {
         ov2.to_string_digits(12)
     );
 
+    // C8: Phase 10 BornUniversalLift — 6-Cycle Complementarity Circle 27 & Monogamy
+    let s6_eta = bc6.mul(&rat("3/5"));
+    let s6_omg = bc6.mul(&rat("4/5"));
+    let c6_sq = s6_eta.sqr().add(&s6_omg.sqr());
+    assert!(c6_sq.contains(&Ball::from_i64(27)) && Ball::from_i64(26).lt(&c6_sq));
+    assert!(Ball::from_i64(4).lt(&s6_omg) && s6_eta.lt(&Ball::from_i64(4)));
+    println!("  [OK] C8 6-cycle circle: S_eta^2+S_omega^2={} (contains 27, monogamy |S_w|>4 => |S_e|<4)", c6_sq.to_string_digits(18));
+
     println!("ALL_ARB_TIER_B_CHECKS_PASSED");
 }
 
@@ -371,5 +379,17 @@ mod tests {
             let ov = b2.sub(&Ball::from_i64(1)).div(&b2.add(&Ball::from_i64(1)));
             assert!(ov.contains(&rat(ov_str)));
         }
+    }
+
+    #[test]
+    fn cert_six_cycle_universal_lift_circle_and_monogamy() {
+        let bc6 = Ball::from_i64(3).mul(&Ball::from_i64(3).sqrt_nn());
+        let s_e = bc6.mul(&rat("3/5"));
+        let s_w = bc6.mul(&rat("4/5"));
+        let sq = s_e.sqr().add(&s_w.sqr());
+        assert!(sq.contains(&Ball::from_i64(27)) && Ball::from_i64(26).lt(&sq));
+        assert!(Ball::from_i64(4).lt(&s_w) && s_e.lt(&Ball::from_i64(4)));
+        let w13_sq = rat("8/3").mul(&rat("3/5")).sqr().add(&rat("8/3").mul(&rat("4/5")).sqr());
+        assert!(w13_sq.contains(&rat("64/9")));
     }
 }
