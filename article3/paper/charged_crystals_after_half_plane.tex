@@ -240,11 +240,11 @@ for $h=10$ ($11.524475+3210.0862\,i$), $h=12$ ($11.621285+143713.306\,i$) and $h
 the same real certificate; if this stands, $M_h$ changes sign infinitely often for these three heights as well. A second
 model family recomputed the three zeros and the real certificates with its own code, but its review was interrupted
 before any report was written, so the claim is \emph{provisional}. Nothing was found for $h\ge14$ up to $10^6$:
-undecided. A proof for all eighteen heights (Voronin's universality theorem with Rouch\'e's and Landau's) has been
+undecided. (A floating-point scan up to height $10^7$, added on 28 December 2026, still finds nothing for $h\ge14$; not verified.) A proof for all eighteen heights (Voronin's universality theorem with Rouch\'e's and Landau's) has been
 written by the producer and is \emph{unverified}; it is not used anywhere in this paper. The frozen prediction for
 this round was missed in part (it also named $h=14,16,18$). Files: experiments \texttt{L4\_high\_h} and
 \texttt{L5\_all\_heights} of the companion repository. Landau's argument is the classical one for the Mertens
-function; no novelty is claimed beyond the computation for these series. \emph{Review.} The idea of using Landau's
+function; no novelty is claimed beyond the computation for these series. \emph{Literature found afterwards (29 December 2026).} That such sums have infinitely many zeros in any strip to the right of the critical line, with a number up to height $T$ asymptotic to $cT$ and $c$ given by a random Euler product, is classical: Borchsenius and Jessen proved it for the values of $\zeta$ in 1948 \cite{BJ}, and Voronin and Lee for Epstein zeta functions \cite{Le}. The producer's proof for all eighteen heights is therefore not new in its method; a reduction of our sums to the general theorem of \cite{BJ} has been written and is \emph{unverified} (folder \texttt{experiments/L6\_rarity\_law} of the first article's repository). Our numerical counts at finite height are below that law for $h\ge12$, by a factor that shrinks as the height grows; this is floating point and is not used here. \emph{Review.} The idea of using Landau's
 theorem came from the second model family while it checked the count; we then wrote the certificate, and it re-derived
 the argument, certified the eight complex zeros again directly on $Z_h$ with its own code, recomputed the real zeros, and
 found two mutants that our controls missed (since fixed). Repository of the first article, folder
@@ -292,5 +292,9 @@ ch.~8 (Bohr's equivalence theorem).
 (read in the Russian original).
 \bibitem{BM} E.~Bombieri, J.~Mueller, \emph{On the zeros of certain Epstein zeta functions}, Forum Math. 20 (2008) 359
 (not obtained; known second-hand).
+\bibitem{BJ} V.~Borchsenius, B.~Jessen, \emph{Mean motions and values of the Riemann zeta function}, Acta Math. 80 (1948) 97--166.
+
+\bibitem{Le} Y.~Lee, \emph{On the zeros of Epstein zeta functions}, Forum Math. 26 (2014) 1807--1836 (not read; known through Y.~Lamzouri, arXiv:1907.06387, which also cites Voronin 1976).
+
 \end{thebibliography}
 \end{document}
