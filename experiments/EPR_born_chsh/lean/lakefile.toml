@@ -15,7 +15,8 @@ defaultTargets = [
   "BornTLM",
   "BornRigidity",
   "BornUniversalLift",
-  "BornQuantumPhysics"
+  "BornQuantumPhysics",
+  "BornTiltedCHSH"
 ]
 
 [[require]]
@@ -67,3 +68,6 @@ name = "BornUniversalLift"
 
 [[lean_lib]]
 name = "BornQuantumPhysics"
+
+[[lean_lib]]
+name = "BornTiltedCHSH"
