@@ -115,3 +115,18 @@ Ce que notre formalisation démontre rigoureusement sur ce programme :
    - Relèvement quartique du seuil critique $S_{(1,1,1,1/3)} \le 8/3 - \delta^4/6$ (et $24/5 - \delta^4/10$ sur le 6-cycle),
    - Respect universel du cercle de complémentarité $B_\eta^2 + B_\omega^2 \le C^2$ pour toute matrice de Bell $(m, n)$.
 4. **Conclusion honnête** : la géométrie de Born fournit un **cadre mathématique unifié et certifié** qui relie T-dualité $O(2,2)$, inégalités de Bell/TLM, rigidité d'auto-test, thermodynamique de spin à $T > 0$ et anneaux Josephson $\pi$. L'existence éventuelle d'un plancher symplectique fondamental $\delta > 0$ dans la nature demeure une **hypothèse physique falsifiable (`Tier [C]`)**, dont nous avons fixé les deux sondes expérimentales exactes : $\delta \le (6\varepsilon)^{1/4}$ sur le jeu pondéré critique et mesure linéaire directe de la quadrature conjuguée $S_\omega$.
+
+---
+
+## 5. Démonstration Physique V : États partiellement intriqués $|\psi_\theta\rangle$, CHSH incliné et coupure de bruit SPDC (`[A] + [L] + [X]`)
+
+Pour dépasser le cadre des états maximalement intriqués et inclure des **marginales non nulles**, le module `experiments/EPR_born_chsh/lean/BornTiltedCHSH.lean` (16e module Lean 4, `prereg/P_BORN_TILTED_CHSH.md`) formalise l'inégalité **CHSH inclinée** (**Acín–Massar–Pironio**, *PRL* 108, 100402, 2012 ; **Yang–Navascués**, *PRA* 87, 050102(R), 2013 ; **Bamps–Pironio**, *PRA* 91, 052111, 2015) :
+$$I_{\alpha,\eta} = \alpha\,H(u_0, e_0) + \eta(u_0, v_0) + \eta(u_0, v_1) + \eta(u_1, v_0) - \eta(u_1, v_1).$$
+
+Nos résultats certifiés (`[A]`, sans racine carrée ni trigonométrie) et vérifiés par traces `4×4` (`tools/born_tilted_chsh_demo.py`, `[X]`) établissent :
+1. **Cercle de complémentarité incliné & monogamie inconditionnelle** : pour tout $\alpha \in \mathbb{R}$,
+   $$I_{\alpha,\eta}^2 + I_{\alpha,\omega}^2 \le 8 + 2\alpha^2, \qquad |I_{\alpha,\omega}| > 2 + |\alpha| \implies |I_{\alpha,\eta}| < 2 + |\alpha|.$$
+2. **Auto-test exact de tout état partiellement intriqué $|\psi_\theta\rangle = \cos\theta|00\rangle + \sin\theta|11\rangle$** (`born_tilted_chsh_exact_rigidity`) : saturer $I_{\alpha,\eta}^2 = 8 + 2\alpha^2$ impose simultanément $I_{\alpha,\omega} = 0$, $H(v_0, v_1) = -\alpha^2/4$, $H(u_0, u_1) = 0$ et le paramètre de Schmidt exact :
+   $$H(u_0, e_0)^2 = \frac{2\alpha^2}{4 + \alpha^2} = \cos^2(2\theta).$$
+3. **Confrontation expérimentale SPDC (Gómez et al., *PRA* 99, 032108, 2019, $V = 0{,}997$)** (`tools/born_tilted_chsh_demo.py`) : sur le banc quantique `4×4` ($A_0 = \sigma_z$, $A_1 = \sigma_x$, quadrature conjuguée $A_i^\perp = \sigma_y$, résidu $< 10^{-14}$), la visibilité critique $V_{\text{crit}}(\alpha) = (2 + \alpha)/\sqrt{8 + 2\alpha^2}$ vaut $0{,}9487$ à $\alpha = 1{,}0$ (`VIOL`), $0{,}9900$ à $\alpha = 1{,}5$ (`VIOL`), mais atteint $0{,}99967 > 0{,}997$ dès $\alpha = 1{,}9$ ($\theta = 6{,}54^\circ$, `LOCAL`), reproduisant quantitativement la fragilité expérimentale au bruit observée pour les états faiblement intriqués, et s'annulant exactement sur l'état produit $|\psi_0\rangle = |00\rangle$ à $\alpha = 2$ (témoin négatif).
+
