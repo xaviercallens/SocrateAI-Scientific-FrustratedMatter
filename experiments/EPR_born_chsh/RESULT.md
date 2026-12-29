@@ -104,9 +104,32 @@
 - **Validation croisée Python stdlib** (`tools/born_universal_lift_check.py` + `tests/test_born_universal_lift.py`) : 500 tirages aléatoires + orbites exactes 6-cycle & `(1,1,1,1/3)`, **3/3 tests pytest verts**.
 - **Manuscrit synthétique** : `experiments/EPR_born_chsh/PAPER_DRAFT.md` (index complet des **14 modules Lean 4**, **172 théorèmes propres**, 0 quarantaine, frontières bibliographiques et épistémologiques explicites).
 
-## 12. Limites et demande de vérification indépendante
+## 12. Phase 11 : Démonstration physique appuyée sur la littérature (`BornQuantumPhysics.lean`, trace `4×4` & `PHYSICS_DEMONSTRATION.md`, **proposed tier A / X / L / C**)
+- Préréglage figé : `prereg/P_BORN_QUANTUM_PHYSICS_BRIDGE.md` (SHA-256 `c492f1d0dc980c7d4292b1d9c0799a21546d4076b01f8fae95b3356e84070762`).
+- Revue de littérature enrichie (`docs/LITERATURE_2026-12-28_born_chsh_epr.md`) : Storz et al. (*Nature* 617, 265, 2023 : $S = 2{,}0747 \pm 0{,}0033$ sur qubits supraconducteurs), Hensen (*Nature* 2015), Giustina/Shalm (*PRL* 2015), Feofanov (*Nat. Phys.* 2010), Arnesen–Bose–Vedral (*PRL* 87, 017901, 2001), Wang (`quant-ph/0202108`), `arXiv:2606.07051`.
+- `lean/BornQuantumPhysics.lean` (208 lignes, **10 théorèmes**, `0 sorry`, 0 warning, axiomes `[propext, Classical.choice, Quot.sound]`, **5/5 mutants tués** → **51/51 mutants tués** au total) :
+  - États de Werner (`werner_chsh_symplectic_circle`, `werner_bell_threshold_iff`, `werner_entangled_but_bell_local_window`).
+  - Thermodynamique finie $T > 0$ du dimère de Heisenberg antiferromagnétique (`AGENTS.md` Règle 5) : `thermalVis_entanglement_iff` ($x < 1/3$, $T_{\text{ent}} = 4J/(k_B \ln 3)$), `thermalVis_bell_iff` ($x < (4\sqrt{2}-5)/7$, $T_{\text{Bell}} = 4J/(k_B \ln(5+4\sqrt{2}))$), `thermal_strict_phase_hierarchy` ($0 < T_{\text{Bell}} < T_{\text{ent}}$), et `thermal_entangled_but_bell_local_phase` (phase intermédiaire intriquée mais Bell-locale sur toutes les quadratures $S_\eta^2 + S_\omega^2 \le 4$).
+  - Anneau Josephson $\pi$ critique (`josephson_bias_current_raises_energy` : $+\delta^4/6$) et borne expérimentale de falsification (`born_floor_experimental_upper_bound` : $\delta^4 \le 6\varepsilon$).
+- Démonstration numérique exacte par matrices densité `4×4` (`tools/born_physics_demo.py` + `tests/test_born_physics_demo.py`, **3/3 tests pytest verts**) et synthèse physique complète : `experiments/EPR_born_chsh/PHYSICS_DEMONSTRATION.md`.
+- **Inventaire global** : **15 modules Lean 4** tous `≤ 390` lignes (**188 théorèmes propres, 0 quarantaine**).
+
+## 13. Phase 12 : CHSH incliné (marginales non nulles), cercle symplectique, monogamie inconditionnelle & auto-test d'états partiellement intriqués (`BornTiltedCHSH.lean`, **proposed tier A / X / L**)
+- Préréglage figé : `prereg/P_BORN_TILTED_CHSH.md` (SHA-256 `9b80d5a43312665037ea30893d33ab59523f4c13f8eb8520f25333cf44082a97`).
+- Revue de littérature enrichie (`docs/LITERATURE_2026-12-28_born_chsh_epr.md`, `AGENTS.md` Règle 7) : Acín–Massar–Pironio (*PRL* 108, 100402, 2012), Yang–Navascués (*PRA* 87, 050102(R), 2013), Bamps–Pironio (*PRA* 91, 052111, 2015), Gómez et al. (*PRA* 99, 032108, 2019, SPDC $V \approx 0{,}997$), Mehta–Paddock–Wooltorton (*TQC* 2025, `arXiv:2406.04986`), et **T. Zhao & N. Yu (`arXiv:2604.03884`, avr. 2026, *Formalizing CHSH Rigidity in Lean 4*)** — aucune nouveauté revendiquée pour la rigidité CHSH standard sans marginale en Lean 4.
+- `lean/BornTiltedCHSH.lean` (356 lignes, **16 théorèmes**, `0 sorry`, 0 warning, axiomes `[propext, Classical.choice, Quot.sound]`, **5/5 mutants tués** `T1`–`T5` → **56/56 mutants tués** au total) :
+  - Borne locale classique (`tilted_classical_bound` : $|I_\alpha^{\text{cl}}| \le 2 + |\alpha|$), violation stricte pour tout $|\alpha| < 2$ (`tilted_quantum_beats_classical`, écart exact $(2 - |\alpha|)^2 > 0$) et annulation exacte en $|\alpha| = 2$ (`tilted_advantage_vanishes_at_two`).
+  - **Cercle de complémentarité Born–Symplectique incliné** (`born_tilted_chsh_symplectic_circle`) : $I_{\alpha,\eta}^2 + I_{\alpha,\omega}^2 \le 8 + 2\alpha^2$ (sans racine carrée ni trigonométrie).
+  - **Monogamie inconditionnelle** (`born_tilted_chsh_monogamy`) : pour TOUT $\alpha \in \mathbb{R}$, $|I_{\alpha,\omega}| > 2 + |\alpha| \implies |I_{\alpha,\eta}| < 2 + |\alpha|$.
+  - **Atteinte exacte et orbite $SO(2)$ complète** (`born_tilted_chsh_circle_attained`) pour tout $|\alpha| \le 2$ et $c^2 + s^2 = 1$.
+  - **Rigidité exacte d'auto-test d'états partiellement intriqués** (`born_tilted_chsh_exact_rigidity`) : $I_{\alpha,\eta}^2 = 8 + 2\alpha^2 \implies I_{\alpha,\omega} = 0 \land H(v_0, v_1) = -\alpha^2/4 \land H(u_0, u_1) = 0 \land (4 + \alpha^2) H(u_0, e_0)^2 = 2\alpha^2$ (`cos²(2θ)` de $|\psi_\theta\rangle$).
+- Validation numérique quantique exacte `4×4` (`tools/born_tilted_chsh_demo.py` + `tests/test_born_tilted_chsh_demo.py`, **3/3 tests pytest verts**) : traces Pauli sur $|\psi_\theta\rangle$ (`max_q_err = 4.44e-16`, `max_orbit_err = 5.33e-15`), 1 000 tirages aléatoires `BornVec` (0 violation), et reproduction quantitative de la coupure de bruit SPDC $V = 0{,}997$ (Gómez et al. 2019 : violation à $\alpha = 1{,}5$, local à $\alpha = 1{,}9$ où $V_{\text{crit}} = 0{,}99967 > 0{,}997$).
+- Manuscrit `PAPER_DRAFT.md` et `PHYSICS_DEMONSTRATION.md` mis à niveau sur l'ensemble des **16 modules Lean 4** tous `≤ 390` lignes (**204 théorèmes propres, 0 quarantaine**).
+
+## 14. Limites et demande de vérification indépendante
 - Les modules `Born*` et `arb_checker/` ont uniquement subi l'auto-audit du producteur (`agy` / Gemini) : **une vérification indépendante par une autre famille de modèles (Claude Code / Hermes via AMCP + PRs V1) est requise avant toute promotion officielle aux tiers `[A]` / `[B]` (`H-TIER`)**.
 - L'exécution GPU effective sur la Tesla T4 (`socreateai-agora-hermes-node1`) relève de la souveraineté humaine (`H-GCP`, label `agora:t4` non posé automatiquement).
+
 
 
 
