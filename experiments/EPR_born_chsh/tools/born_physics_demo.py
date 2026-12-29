@@ -54,7 +54,7 @@ def pauli_eq(angle: float) -> Mat:
 
 
 def pauli_eq_perp(angle: float) -> Mat:
-    """Conjugate anticommuting quadrature A^perp = (i/2)[SZ, A(alpha)] = A(alpha + pi/2)."""
+    """Conjugate anticommuting quadrature A^perp = (i/2)[A(alpha), SZ] = (-i/2)[SZ, A(alpha)] = A(alpha + pi/2)."""
     return pauli_eq(angle + 0.5 * math.pi)
 
 
