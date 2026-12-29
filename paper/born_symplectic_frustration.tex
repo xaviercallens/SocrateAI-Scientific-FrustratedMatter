@@ -25,7 +25,7 @@
 
 \title{\textbf{Symplectic Contraction, Complementarity Circles, Finite-Temperature Hierarchies, and Partial-Entanglement Rigidity of Frustrated Bell Inequalities in Discrete Born Geometry}}
 \author{Xavier Callens\\ \small SocrateAI Lab}
-\date{29 December 2026 --- Foundational Preprint (Release \texttt{v1.0.0-epr-born-chsh}, not peer reviewed)}
+\date{29 December 2026 --- Foundational Preprint (Release \texttt{v1.0.0-epr-born-chsh}; perspective section~\ref{sec:convergence} added after the release; not peer reviewed)}
 
 \begin{document}
 \maketitle
@@ -349,6 +349,35 @@ Module & Lines & Headline Certified Results & Mutants & Status \\ \midrule
 \texttt{BornTiltedCHSH.lean} & 356 & Tilted circle $8+2\alpha^2$, uncond.\ monogamy, exact $\cos^2(2\theta)$ rigidity & 5/5 & Prop.\ \tier{A} \\ \bottomrule
 \end{tabularx}\end{center}
 
+\section{Perspective: the same certificate in optimisation, and a keystone}\label{sec:convergence}
+
+\emph{Added after release \texttt{v1.0.0}. This section states no new result. Literature carries \tier{L}; items from
+the companion repositories are \emph{proposed} and await verification by a second model family.}
+
+\paragraph{CHSH is a Max-Cut \tier{L}.} Put $A_0,A_1,B_0,B_1$ at the vertices of a signed $4$-cycle ($+1$ on three
+bonds, $-1$ on $A_1B_1$). Maximising CHSH over $\pm1$ values is the Max-Cut of this cycle (value $2$); maximising over
+unit vectors is its Goemans--Williamson relaxation (value $2\sqrt2$) \cite{GW95,CHTW04}. Exactness of that relaxation at
+a sign vector $x$ is equivalent to the dual certificate $Z_x=\mathrm{Diag}(x\circ Jx)-J$ being positive semidefinite,
+because complementary slackness fixes the dual \cite{Ban15}. The series-resistance criterion of
+Theorem~\ref{thm:series} is therefore the exactness criterion of Max-Cut on a frustrated cycle.
+
+\paragraph{Prior art for all cycle lengths.} In the Max-Cut language, the criterion
+$1/w_{\min}\ge\sum_{j\ne\min}1/w_j$ is known in both directions and for every cycle length: Hong, Lee and Wei
+\cite{HLW21}, Theorem~2. We therefore claim no novelty for the criterion itself at any length, only for its
+formalisation inside discrete Born geometry. A Lean formalisation of the dual side (the certificate form is positive
+$\Leftrightarrow$ the criterion holds, for every length) is proposed in the companion repository
+\texttt{SocrateAI-Scientific-FrustratedOptimality} (\texttt{experiments/CV1\_certificats\_duaux}); with
+\texttt{born\_general\_cycle\_series\_resistance\_iff} it gives both faces of the same duality. The formal bridge
+between the two files is still to be written.
+
+\paragraph{The keystone.} The same certificate is the core of two descendant projects. In the work package WP5 of the
+\texttt{DualScale-OptDL} hub, it is tested on frustrated Max-Cut at scale. Equal weights make the cycle criterion fail,
+which predicts rare exactness on sparse $\pm J$ instances; that prediction is pre-registered there, not shown here. In the
+KEPA project (\texttt{SocrateAI-Scientific-Kepa}), a JEPA world model plans over binary actions. Once the predictor is
+linearised, planning is a Max-Cut, and KEPA tests $Z_{\hat x}\succeq0$ in exact rational arithmetic to decide whether a
+search is still needed, measuring the joules saved. KEPA's programme article describes this arch; it reports no result
+yet.
+
 \section{Limitations, Open Directions, and AI Disclosure}\label{sec:limits}
 
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
@@ -386,6 +415,10 @@ Module & Lines & Headline Certified Results & Mutants & Status \\ \midrule
 \bibitem{Storz23} S.~Storz et al., \emph{Loophole-free Bell inequality violation with superconducting circuits}, Nature \textbf{617}, 265--270 (2023).
 \bibitem{Hensen15} B.~Hensen et al., Nature \textbf{526}, 682--686 (2015).
 \bibitem{Giustina15} M.~Giustina et al., Phys.\ Rev.\ Lett.\ \textbf{115}, 250401 (2015).
+\bibitem{GW95} M.~X.~Goemans, D.~P.~Williamson, \emph{Improved approximation algorithms for maximum cut and satisfiability problems using semidefinite programming}, J.~ACM 42 (1995) 1115--1145.
+\bibitem{CHTW04} R.~Cleve, P.~H{\o}yer, B.~Toner, J.~Watrous, \emph{Consequences and limits of nonlocal strategies}, Proc.\ 19th IEEE CCC (2004) 236--249; \texttt{arXiv:quant-ph/0404076}.
+\bibitem{Ban15} A.~S.~Bandeira, \emph{Random Laplacian matrices and convex relaxations}, Found.\ Comput.\ Math.\ 18 (2018) 345--379; \texttt{arXiv:1504.03987}.
+\bibitem{HLW21} D.~Hong, H.~Lee, A.~Wei, \emph{Optimal solutions and ranks in the max-cut SDP}, \texttt{arXiv:2109.02238} (2021).
 \end{thebibliography}
 
 \end{document}
