@@ -29,13 +29,13 @@
     ],
     "related_identifiers": [
       {
-        "identifier": "https://github.com/xaviercallens/SocrateAI-Scientific-FrustratedMatter/releases/tag/v1.0.0-epr-born-chsh",
+        "identifier": "https://github.com/xaviercallens/SocrateAI-Scientific-FrustratedMatter/releases/tag/v1.0.2-epr-born-chsh",
         "relation": "isSupplementedBy",
         "scheme": "url"
       }
     ],
     "language": "eng",
-    "version": "1.0.0",
+    "version": "1.0.2",
     "publication_date": "2026-12-29"
   }
 }
