@@ -100,6 +100,13 @@ Enregistrement de toutes les erreurs rencontrées et corrigées (`AGENTS.md` rè
   2. `tests/test_born_physics_demo.py` : aligné la comparaison d'énergie Josephson sur l'état colinéaire au même couplage `1.5 * alpha_c` (`-(n_arms - 1.5 * alpha_c)`) → **3/3 tests verts**.
   3. Rédaction complète de `experiments/EPR_born_chsh/PHYSICS_DEMONSTRATION.md` avec séparation stricte des tiers `[A]` / `[B]` / `[L]` / `[X]` / `[C]` et frontières expérimentales (Storz 2023, Hensen 2015, Heisenberg $T > 0$, anneaux Josephson $\pi$).
 
+## 29 déc. 2026 — Phase 12 (`BornTiltedCHSH.lean`, états partiellement intriqués `4×4` & mise à niveau `PAPER_DRAFT.md`)
+- Préréglage figé avant codage : `prereg/P_BORN_TILTED_CHSH.md` (`9b80d5a4…`) après revue bibliographique ciblée (Acín–Massar–Pironio 2012, Yang–Navascués 2013, Bamps–Pironio 2015, Gómez et al. 2019, Mehta–Paddock–Wooltorton TQC 2025, et **Zhao–Yu `arXiv:2604.03884` avr. 2026** sur la rigidité CHSH standard en Lean 4).
+- Incidents rencontrés et corrigés :
+  1. `BornTiltedCHSH.lean` (356 lignes) : 6/8 théorèmes principaux compilés du premier coup ; ajusté `rw [tiltedClassical]` sur le but seul dans `tilted_classical_bound` et remplacé un `nlinarith` trop lourd (dépassement `maxHeartbeats`) par un `calc` direct dans `born_tilted_chsh_exact_rigidity` → 0 erreur, 0 warning, 0 `sorry`, axiomes `[propext, Classical.choice, Quot.sound]`, **5/5 mutants tués** (`T1`–`T5`, total **56/56**).
+  2. `tools/born_tilted_chsh_demo.py` + `tests/test_born_tilted_chsh_demo.py` : 3/3 tests pytest verts (`max_q_err = 4.44e-16`, `max_orbit_err = 5.33e-15`, 1 000 tirages `BornVec`, coupure SPDC $V = 0{,}997$ conforme à Gómez et al. 2019).
+  3. Porte Elenchus (`agora-ctl gate` sur 7 fichiers Phase 12) : `status: pass`, `penalty_energy: 0.0`, `findings: []` ; `lean_corpus_gate --strict` : **16 fichiers propres, 204 théorèmes, 0 quarantaine**.
+
 
 
 
