@@ -104,9 +104,20 @@
 - **Validation croisée Python stdlib** (`tools/born_universal_lift_check.py` + `tests/test_born_universal_lift.py`) : 500 tirages aléatoires + orbites exactes 6-cycle & `(1,1,1,1/3)`, **3/3 tests pytest verts**.
 - **Manuscrit synthétique** : `experiments/EPR_born_chsh/PAPER_DRAFT.md` (index complet des **14 modules Lean 4**, **172 théorèmes propres**, 0 quarantaine, frontières bibliographiques et épistémologiques explicites).
 
-## 12. Limites et demande de vérification indépendante
+## 12. Phase 11 : Démonstration physique appuyée sur la littérature (`BornQuantumPhysics.lean`, trace `4×4` & `PHYSICS_DEMONSTRATION.md`, **proposed tier A / X / L / C**)
+- Préréglage figé : `prereg/P_BORN_QUANTUM_PHYSICS_BRIDGE.md` (SHA-256 `c492f1d0dc980c7d4292b1d9c0799a21546d4076b01f8fae95b3356e84070762`).
+- Revue de littérature enrichie (`docs/LITERATURE_2026-12-28_born_chsh_epr.md`) : Storz et al. (*Nature* 617, 265, 2023 : $S = 2{,}0747 \pm 0{,}0033$ sur qubits supraconducteurs), Hensen (*Nature* 2015), Giustina/Shalm (*PRL* 2015), Feofanov (*Nat. Phys.* 2010), Arnesen–Bose–Vedral (*PRL* 87, 017901, 2001), Wang (`quant-ph/0202108`), `arXiv:2606.07051`.
+- `lean/BornQuantumPhysics.lean` (208 lignes, **10 théorèmes**, `0 sorry`, 0 warning, axiomes `[propext, Classical.choice, Quot.sound]`, **5/5 mutants tués** → **51/51 mutants tués** au total) :
+  - États de Werner (`werner_chsh_symplectic_circle`, `werner_bell_threshold_iff`, `werner_entangled_but_bell_local_window`).
+  - Thermodynamique finie $T > 0$ du dimère de Heisenberg antiferromagnétique (`AGENTS.md` Règle 5) : `thermalVis_entanglement_iff` ($x < 1/3$, $T_{\text{ent}} = 4J/(k_B \ln 3)$), `thermalVis_bell_iff` ($x < (4\sqrt{2}-5)/7$, $T_{\text{Bell}} = 4J/(k_B \ln(5+4\sqrt{2}))$), `thermal_strict_phase_hierarchy` ($0 < T_{\text{Bell}} < T_{\text{ent}}$), et `thermal_entangled_but_bell_local_phase` (phase intermédiaire intriquée mais Bell-locale sur toutes les quadratures $S_\eta^2 + S_\omega^2 \le 4$).
+  - Anneau Josephson $\pi$ critique (`josephson_bias_current_raises_energy` : $+\delta^4/6$) et borne expérimentale de falsification (`born_floor_experimental_upper_bound` : $\delta^4 \le 6\varepsilon$).
+- Démonstration numérique exacte par matrices densité `4×4` (`tools/born_physics_demo.py` + `tests/test_born_physics_demo.py`, **3/3 tests pytest verts**) et synthèse physique complète : `experiments/EPR_born_chsh/PHYSICS_DEMONSTRATION.md`.
+- **Inventaire global** : **15 modules Lean 4** tous `≤ 390` lignes (**182 théorèmes propres, 0 quarantaine**).
+
+## 13. Limites et demande de vérification indépendante
 - Les modules `Born*` et `arb_checker/` ont uniquement subi l'auto-audit du producteur (`agy` / Gemini) : **une vérification indépendante par une autre famille de modèles (Claude Code / Hermes via AMCP + PRs V1) est requise avant toute promotion officielle aux tiers `[A]` / `[B]` (`H-TIER`)**.
 - L'exécution GPU effective sur la Tesla T4 (`socreateai-agora-hermes-node1`) relève de la souveraineté humaine (`H-GCP`, label `agora:t4` non posé automatiquement).
+
 
 
 

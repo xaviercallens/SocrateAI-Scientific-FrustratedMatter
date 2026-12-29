@@ -92,6 +92,15 @@ Enregistrement de toutes les erreurs rencontrées et corrigées (`AGENTS.md` rè
   3. Extension Arb C8 (`arb_checker/src/main.rs`, 395 l.) : **9/9 tests PASS en 0,01 s**, `ALL_ARB_TIER_B_CHECKS_PASSED`.
   4. Rédaction de `experiments/EPR_born_chsh/PAPER_DRAFT.md` (manuscrit synthétique complet Phases 1–10).
 
+## 29 déc. 2026 — Phase 11 (`BornQuantumPhysics.lean`, trace `4×4` & `PHYSICS_DEMONSTRATION.md`)
+- PR `#39` (`PAPER_DRAFT.md`) mergée par le coach (`21:30 UTC`, 6e PR coach mergée sur `main`).
+- Préréglage figé avant codage : `prereg/P_BORN_QUANTUM_PHYSICS_BRIDGE.md` (`c492f1d0…`).
+- Incidents rencontrés et corrigés :
+  1. `BornQuantumPhysics.lean` : 2 définitions sur `ℝ` marquées `noncomputable` (`thermalVis`, `josephsonEnergyOneThird`) et `one_mul` ajouté dans `thermalVis_bell_iff` → 0 erreur, 0 warning, **5/5 mutants tués** (`Q1..Q5`, total **51/51**).
+  2. `tests/test_born_physics_demo.py` : aligné la comparaison d'énergie Josephson sur l'état colinéaire au même couplage `1.5 * alpha_c` (`-(n_arms - 1.5 * alpha_c)`) → **3/3 tests verts**.
+  3. Rédaction complète de `experiments/EPR_born_chsh/PHYSICS_DEMONSTRATION.md` avec séparation stricte des tiers `[A]` / `[B]` / `[L]` / `[X]` / `[C]` et frontières expérimentales (Storz 2023, Hensen 2015, Heisenberg $T > 0$, anneaux Josephson $\pi$).
+
+
 
 
 
