@@ -106,6 +106,7 @@ Enregistrement de toutes les erreurs rencontrées et corrigées (`AGENTS.md` rè
   1. `BornTiltedCHSH.lean` (356 lignes) : 6/8 théorèmes principaux compilés du premier coup ; ajusté `rw [tiltedClassical]` sur le but seul dans `tilted_classical_bound` et remplacé un `nlinarith` trop lourd (dépassement `maxHeartbeats`) par un `calc` direct dans `born_tilted_chsh_exact_rigidity` → 0 erreur, 0 warning, 0 `sorry`, axiomes `[propext, Classical.choice, Quot.sound]`, **5/5 mutants tués** (`T1`–`T5`, total **56/56**).
   2. `tools/born_tilted_chsh_demo.py` + `tests/test_born_tilted_chsh_demo.py` : 3/3 tests pytest verts (`max_q_err = 4.44e-16`, `max_orbit_err = 5.33e-15`, 1 000 tirages `BornVec`, coupure SPDC $V = 0{,}997$ conforme à Gómez et al. 2019).
   3. Porte Elenchus (`agora-ctl gate` sur 7 fichiers Phase 12) : `status: pass`, `penalty_energy: 0.0`, `findings: []` ; `lean_corpus_gate --strict` : **16 fichiers propres, 204 théorèmes, 0 quarantaine**.
+  4. **Audit de validation physique depuis les premiers principes** : exponentielle matricielle directe `exp(-H_Heis/T)/Z` (`< 1e-13` vs état de Werner), valeur propre PPT de Peres–Horodecki explicite, conservation de Kirchhoff (`I_arm = I_weak` à `0.0e+00`) et stabilité `d²E > 0` sur anneaux Josephson 3/4/6 jonctions, et non-signalisation à `< 1e-14`. **Erreur détectée et corrigée** : le signe du commutateur de Pauli pour `A^perp = A(α + π/2)` est `(i/2)[A, σ_z] = (-i/2)[σ_z, A]` (et non `+(i/2)[σ_z, A]`) ; corrigé dans `born_physics_demo.py`, `PHYSICS_DEMONSTRATION.md` et `PAPER_DRAFT.md`.
 
 
 

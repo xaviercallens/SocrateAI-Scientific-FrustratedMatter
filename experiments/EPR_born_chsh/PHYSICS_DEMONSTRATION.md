@@ -28,7 +28,7 @@ Considérons une paire de qubits intriqués dans l'état singulet EPR-Bohm $|\Ps
 Soient les observables dichotomiques équatoriales d'Alice et Bob :
 $$A_i = \cos\alpha_i\,\sigma_x + \sin\alpha_i\,\sigma_y, \qquad B_j = \cos\beta_j\,\sigma_x + \sin\beta_j\,\sigma_y,$$
 et définissons pour Alice l'**observable en quadrature conjuguée** (rotation de phase de $\pi/2$ générée par le commutateur de Heisenberg) :
-$$A_i^\perp := \frac{i}{2}[\sigma_z, A_i] = -\sin\alpha_i\,\sigma_x + \cos\alpha_i\,\sigma_y = A_i(\alpha_i + \pi/2).$$
+$$A_i^\perp := \frac{i}{2}[A_i, \sigma_z] = -\frac{i}{2}[\sigma_z, A_i] = -\sin\alpha_i\,\sigma_x + \cos\alpha_i\,\sigma_y = A_i(\alpha_i + \pi/2).$$
 
 On vérifie directement par algèbre matricielle `2×2` (`born_physics_demo.py`, `[X]`) que $A_i^2 = (A_i^\perp)^2 = I$ et $\{A_i, A_i^\perp\} = A_i A_i^\perp + A_i^\perp A_i = 0$. Par conséquent, pour **tout** $(c, s) \in \mathbb{R}^2$ tel que $c^2 + s^2 = 1$, la combinaison :
 $$A_i(c, s) := c\,A_i + s\,A_i^\perp$$
