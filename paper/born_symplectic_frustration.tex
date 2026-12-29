@@ -1,0 +1,391 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem,tabularx,array,xcolor,microtype}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{xurl}
+\emergencystretch=3em
+\usepackage[colorlinks=true,linkcolor=blue!70!black,urlcolor=blue!70!black,citecolor=blue!70!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\tier}[1]{\textsf{[#1]}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\title{\textbf{Symplectic Contraction, Complementarity Circles, Finite-Temperature Hierarchies, and Partial-Entanglement Rigidity of Frustrated Bell Inequalities in Discrete Born Geometry}}
+\author{Xavier Callens\\ \small SocrateAI Lab}
+\date{29 December 2026 --- Foundational Preprint (Release \texttt{v1.0.0-epr-born-chsh}, not peer reviewed)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent We present a foundational, machine-checked mathematical and physical study of how the \emph{symplectic 2-form} $\omega$ of discrete Born geometry $(I, J, K;\, \eta, \omega, H)$ constrains frustrated bipartite Bell inequalities, finite-temperature quantum spin phases, superconducting Josephson $\pi$-rings, and partially entangled self-testing boundaries. Our formalization comprises \textbf{16 modular Lean~4.26.0 + Mathlib files} (all $\le 390$ lines, \textbf{204 clean theorems}, $0$~\texttt{sorry}, standard axioms only $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$, \textbf{56/56 fail-closed mutants killed}), cross-checked by a \textbf{256-bit Arb ball-arithmetic checker} (\texttt{flint3-sys}, checks \texttt{C1}--\texttt{C8}, 9/9 release unit tests) and \textbf{first-principles $4\times 4$ complex Pauli density-matrix verifications} (17/17 \texttt{pytest} tests).
+
+On Lagrangian slices ($\omega = 0$), the neutral $O(2,2)$ pairing $\eta(u,v) = H(u,Jv)$ reproduces established Euclidean and quantum optima---unweighted CHSH ($2\sqrt{2}$), Lov\'asz $\vartheta(Ci_8[1,4]) = 2+\sqrt{2}$, the Lawson--Linden--Popescu weighted 4-cycle series-resistance criterion ($1/w \ge \sum 1/w_j$), the Tsirelson--Landau--Masanes (TLM) $(2,2,2)$ boundary, Woodhead--Ac\'in--Pironio asymmetric CHSH ($2\sqrt{1+\beta^2}$), and Ac\'in--Massar--Pironio tilted CHSH ($\sqrt{8+2\alpha^2}$). Whenever $\omega$ is active, we establish five structural results: (i)~\textbf{quartic symplectic-floor elevation} of critical frustration thresholds ($S_{(1,1,1,1/3)} \le 8/3 - \delta^4/6$ and 6-cycle $24/5 - \delta^4/10$, dynamically activated by $O(2,2)$ $B$-field shear) \tier{proposed A+B}; (ii)~\textbf{singularity of the $\Phi = \pi$ threshold} and exact \textbf{dimensional collapse} $S_w^B(\Phi) = S_w^{U(1)}(\Phi)$ for all $\Phi \in (0,\pi)$ and all $(N+1)$-cycles ($N \ge 1$) \tier{proposed A}; (iii)~a global \textbf{Born--Hermitian / Symplectic TLM boundary} strictly tightening real TLM whenever $\omega \ne 0$ \tier{proposed A+B}; (iv)~a \textbf{Universal Born--Symplectic Complementarity Lifting Theorem} via algebraic $SO(2)$ rotation lifting any finite $(m,n)$ bipartite Bell bound $C$ to $B_\eta^2 + B_\omega^2 \le C^2$ with Bell--Symplectic monogamy, extended to \textbf{non-zero marginals (tilted CHSH)} with $I_{\alpha,\eta}^2 + I_{\alpha,\omega}^2 \le 8 + 2\alpha^2$, unconditional monogamy for all $\alpha \in \R$, and zero-square-root exact partial-entanglement rigidity certifying $\cos^2(2\theta) = 2\alpha^2/(4+\alpha^2)$ \tier{proposed A+X}; and (v)~\textbf{exact physical realizations} via anticommuting Pauli quadratures $A_i^\perp = \frac{i}{2}[A_i,\sigma_z]$ ($\{A_i,A_i^\perp\}=0$), the finite-temperature antiferromagnetic Heisenberg dimer hierarchy $0 < T_{\mathrm{Bell}} < T_{\mathrm{ent}}$, superconducting Josephson $\pi$-rings ($\omega = I/I_c$), and quantitative falsification bounds ($\delta^4 \le 6\varepsilon$ vs.\ linear $S_\omega$ sensitivity) confronted with published loophole-free Bell and SPDC experiments \tier{proposed A+L+X}.
+\end{abstract}
+
+\noindent\fbox{\parbox{0.97\linewidth}{\small\textbf{Scope and Epistemological Governance (\texttt{AGENTS.md} Rules 1--8).}
+(1)~\textbf{Not peer reviewed; Producer $\ne$ Verifier}: \texttt{FrustratedCycle.lean} and \texttt{FrustratedCycleReal.lean} passed independent cross-family V2 verification \tier{A}, and \texttt{OddMetricInvariance.lean} passed ASH \texttt{lean-verify} \tier{A}; all \texttt{Born*} Lean~4 modules and \texttt{arb\_checker/} carry \textbf{proposed tier \tier{A}/\tier{B}} pending independent cross-family V2 replay (\texttt{tools/verify\_all.sh}) via AgoraSwarmHermes / AMCP.
+(2)~\textbf{Mathematics before physics}: Lean~4 certifies mathematical truth inside \texttt{BornVec} and inner-product spaces; whether spacetime enforces a symplectic floor $\delta > 0$ or T-duality physically explains EPR correlations remains a falsifiable modeling hypothesis \tier{C}.
+(3)~\textbf{Zero vs.\ finite temperature}: $T = 0$ bounds are strictly separated from the finite-$T$ thermal Gibbs state $\rho(T) = e^{-H_{\mathrm{Heis}}/(k_B T)}/Z$ (Section~\ref{sec:physics}).
+(4)~\textbf{Honest prior art}: no novelty is claimed for unweighted CHSH (\texttt{Mathlib}), standard zero-marginal CHSH Lean~4 rigidity (Zhao \& Yu, \texttt{arXiv:2604.03884}, Apr 2026), weighted 4-cycle thresholds (Lawson--Linden--Popescu 2010), Josephson $\pi$-ring critical inductances (Bulaevskii 1977; Orlando/Mooij 1999; Feofanov 2010), real TLM (Tsirelson/Landau/Masanes), asymmetric/tilted CHSH bounds (Ac\'in--Massar--Pironio 2012; Bamps--Pironio 2015; Woodhead--Ac\'in--Pironio 2021), or Heisenberg thermal entanglement $T_{\mathrm{ent}}$ (Arnesen--Bose--Vedral 2001).}}
+
+\tableofcontents
+
+\section{Introduction and Scientific Positioning}\label{sec:intro}
+
+The Einstein--Podolsky--Rosen (EPR) paradox \cite{EPR35} and Bell's theorem \cite{Bell64,CHSH69} establish a sharp mathematical separation between local hidden-variable models and quantum correlations. Over the last decade, four active research directions have illuminated distinct facets of this boundary without yet being unified in a single machine-checked formal framework:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Exclusivity graphs and combinatorial frustration}: Cabello, Severini, and Winter (CSW) \cite{CSW14} encode Bell inequalities in exclusivity graphs $G$ where classical, quantum, and no-signaling optima equal $\alpha(G)$, the Lov\'asz theta number $\vartheta(G)$, and $\alpha^*(G)$; for CHSH, $G \cong Ci_8[1,4]$ has $\alpha = 3$ and $\vartheta = 2 + \sqrt{2}$.
+  \item \emph{Weighted, asymmetric, and tilted Bell boundaries}: Lawson, Linden, and Popescu \cite{LLP10} proved that quantum advantage in biased 4-cycle CHSH disappears precisely when $1/w \ge 1/u + 1/v + 1/t$; Tsirelson, Landau, and Masanes \cite{Tsirelson87,Landau88,Masanes03} characterized the exact $(2,2,2)$ correlator body (TLM); Ac\'in, Massar, and Pironio \cite{AMP12}, Yang and Navascu\'es \cite{YN13}, Bamps and Pironio \cite{BP15}, Woodhead, Ac\'in, and Pironio \cite{WAP21}, and Wooltorton, Brown, and Colbeck \cite{WBC24} established asymmetric and tilted CHSH self-testing of maximally and partially entangled states.
+  \item \emph{Frustrated superconducting rings and finite-temperature spin dimers}: the $U(1)$ frustrated $m$-junction Josephson loop pierced by magnetic flux $\Phi$ \cite{Bulaevskii77,Mooij99,Orlando99,Ryazanov01,Feofanov10} shares the exact critical inductance criterion $\sum_{j \ne m} L_j > L_m$ at $\Phi = \pi$, while the finite-temperature antiferromagnetic Heisenberg dimer \cite{ABV01,Wang02} yields an exact thermal Werner state separating Bell nonlocality from entanglement.
+  \item \emph{Born geometry and $O(d,d)$ T-duality}: Freidel, Leigh, and Minic \cite{FLM14,CMP25} unify the neutral $O(d,d)$ metric $\eta$, symplectic 2-form $\omega$, and positive-definite generalized metric $H$ via an anti-commuting para-quaternionic triple $(I, J, K)$ on a doubled target space $(x, \tilde{x})$.
+\end{enumerate}
+
+In formal verification, \texttt{Mathlib} already contains unweighted CHSH and Tsirelson's bound $2\sqrt{2}$ (\texttt{Mathlib/Algebra/Star/CHSH.lean}), and Zhao and Yu recently formalized standard (zero-marginal) CHSH rigidity in Lean~4 \cite{ZY26}. What remained absent was a unified, zero-\texttt{sorry} Lean~4 library connecting $O(2,2)$ Double Field Theory, discrete Born geometry $(I,J,K;\,\eta,\omega,H)$, exact $\iff$ series-resistance thresholds for all $N \ge 1$, CSW Lov\'asz duality, \emph{symplectic} TLM, \emph{universal} $(m,n)$ complementarity lifting, \emph{tilted} CHSH with non-zero marginals, finite-temperature thermal hierarchies, and rigorous 256-bit Arb ball-arithmetic certification.
+
+\section{Epistemological Method and Proof Tiers}\label{sec:method}
+
+Every claim in this article carries an explicit proof tier (\texttt{AGENTS.md} Rule~2), inheriting the weakest tier of its logical chain:
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lL@{}}\toprule
+\tier{A} & Lean~4.26.0 + Mathlib kernel proof, $0$~\texttt{sorry}, standard axioms only $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$, comment-stripped hygiene gate, and 100\% fail-closed mutation rejection. \\
+\tier{B} & 256-bit Arb ball-arithmetic enclosure in Rust (\texttt{flint3-sys = "=3.6.1"}), exact rational inputs, outward-safe rounding, global domain box subdivision, and killed false-bound mutants. \\
+\tier{C} & Hand proof or physical modeling hypothesis (not mechanized by Lean~4). \\
+\tier{L} & Peer-reviewed theoretical or experimental literature, cited with status in \texttt{docs/LITERATURE\_2026-12-28\_born\_chsh\_epr.md}. \\
+\tier{X} & Exact $4\times 4$ complex floating-point Python stdlib computation (matrix traces, exponentials, seeded stress tests); numerical validation, not proof. \\ \bottomrule
+\end{tabularx}\end{center}
+Every phase (Phases~1--12) was preregistered and SHA-256 frozen in \texttt{prereg/*.md} prior to code generation (\texttt{AGENTS.md} Rule~1). All 16 Lean~4 modules, 10 preregistration digests, 9 Arb release unit tests, and 4 Python verification suites replay end-to-end via a single command:
+\begin{center}\small
+\texttt{bash experiments/EPR\_born\_chsh/tools/verify\_all.sh}\\
+$\longrightarrow\;\texttt{ALL\_INDEPENDENT\_V2\_REPLAY\_CHECKS\_PASSED}$.
+\end{center}
+
+\section{Discrete Born Geometry and $O(2,2)$ Double Field Theory}\label{sec:born}
+
+On the doubled space $V = \R^2 \times \R^2 \cong \C^2$ (\texttt{BornVec}), write $u = (u_x, u_{\tilde{x}})$ with Euclidean inner product $a \cdot b$ on $\R^2$. We define:
+\begin{align}
+  \eta(u, v) &:= u_x \cdot v_{\tilde{x}} + u_{\tilde{x}} \cdot v_x, &
+  \omega(u, v) &:= u_x \cdot v_{\tilde{x}} - u_{\tilde{x}} \cdot v_x, &
+  H(u, v) &:= u_x \cdot v_x + u_{\tilde{x}} \cdot v_{\tilde{x}},
+\end{align}
+together with the para-quaternionic Born triple (\texttt{BornCHSH.lean}, \texttt{BornTLM.lean}) \tier{proposed A}:
+\begin{equation}
+  J(x, \tilde{x}) = (\tilde{x}, x), \qquad
+  I(x, \tilde{x}) = (-\tilde{x}, x), \qquad
+  K = I \circ J,
+\end{equation}
+satisfying $J^2 = K^2 = +\mathrm{id}$, $I^2 = -\mathrm{id}$, pairwise anti-commutation $IJ = -JI$, $KJ = -JK$, $KI = -IK$, $\eta(u, v) = H(u, Jv)$, $\omega(u, w) = H(Iu, w)$, and the Hermitian Cauchy--Schwarz identity via complex 2D Lagrange (\texttt{H\_omega\_cauchy\_schwarz\_sq}, \texttt{eta\_omega\_bound}):
+\begin{equation}\label{eq:herm_cs}
+  \eta(u, v)^2 + \omega(u, Jv)^2 \le H(u, u)\,H(v, v).
+\end{equation}
+
+\begin{theorem}[$O(2,2)$ DFT Embedding and Dynamical $B$-Field Activation; \texttt{BornDFTBridge.lean}]\label{thm:dft}
+Let $\mathrm{embed}(x_1, x_2, p_1, p_2) := ((x_1, x_2), (p_1, p_2))$ embed \texttt{Agora-LeanMaster/DoubleFieldTheory} (\texttt{OddMetricInvariance.lean}) into \texttt{BornVec}. Then \tier{proposed A}:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item $\eta_2(u, v) = \eta(\mathrm{embed}\,u, \mathrm{embed}\,v)$ and $\mathrm{embed}(T_1(T_2 u)) = J(\mathrm{embed}\,u)$.
+  \item The $O(2,2;\Z)$ antisymmetric $B$-field shear $\mathrm{bShear}\,b$ leaves $\eta$ invariant while shifting $\omega$ by
+  \begin{equation}
+    \omega(\mathrm{embed}(\mathrm{bShear}\,b\,u), \mathrm{embed}(\mathrm{bShear}\,b\,v)) = \omega(\mathrm{embed}\,u, \mathrm{embed}\,v) + 2b\,(u_{x_1} v_{x_2} - u_{x_2} v_{x_1}),
+  \end{equation}
+  dynamically activating a non-zero symplectic floor $\delta > 0$ (\texttt{bShear\_activates\_symplectic\_floor\_P3}).
+\end{enumerate}
+\end{theorem}
+
+\section{Main Certified Mathematical Theorems}\label{sec:theorems}
+
+\subsection{General $N$-Cycle Frustration Thresholds, $\Phi = \pi$ Singularity, and Quartic Symplectic Floors}
+
+Consider the $(N+1)$-cycle functional with positive edge weights $w_0, \dots, w_{N-1}, w_{\mathrm{last}} > 0$ and symplectic holonomy $\Phi \in [0, \pi]$,
+\begin{equation}
+  S_w(\Phi) = \mathrm{Re}\!\left(\sum_{j=0}^{N-1} w_j\,h(u_j, v_j) + w_{\mathrm{last}}\,e^{i\Phi}\,h(u_N, v_N)\right), \qquad h(u, w) := H(u, w) + i\,\omega(u, w).
+\end{equation}
+
+\begin{theorem}[Exact Series-Resistance Criterion $\forall N \ge 1$ and $\Phi = \pi$ Singularity; \texttt{BornGeneralCycles.lean}, \texttt{BornCHSH\_Phi.lean}, \texttt{BornCyclesPhi.lean}]\label{thm:series}
+Let $N \ge 1$ and $w_0, \dots, w_{N-1}, w_{\mathrm{last}} > 0$ \tier{proposed A}:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{Exact $\iff$ threshold at $\Phi = \pi$ (\texttt{born\_general\_cycle\_series\_resistance\_iff})}: there exist $H$-unit vectors in \texttt{BornVec} strictly beating all $2^{N+1}$ classical sign assignments $\pm 1$ if and only if
+  \begin{equation}\label{eq:series}
+    \frac{1}{w_{\mathrm{last}}} < \sum_{j=0}^{N-1} \frac{1}{w_j}.
+  \end{equation}
+  Necessity is proved algebraically without trigonometry or square roots via rational stereographic vectors \texttt{stereoVec} and prefix resistances \texttt{prefixR}.
+  \item \textbf{Singularity at $\Phi = \pi$ and Dimensional Collapse}: for every $\Phi \in (0, \pi)$, the $U(1)$ sector beats every classical sign assignment for \emph{all} positive weights on every $(N+1)$-cycle (\texttt{born\_general\_cycle\_phi\_beats\_all\_signs}), and the full 4D Born optimum collapses identically to $d=1$: $S_w^B(\Phi) = S_w^{U(1)}(\Phi)$ (\texttt{born\_phi\_dimensional\_collapse}).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Quartic Symplectic-Floor Elevation; \texttt{BornCHSH.lean}, \texttt{BornSixCycle.lean}]\label{thm:floor}
+At the critical threshold $w = 1/3$ on the 4-cycle (respectively $w = 1/5$ on the 6-cycle), if $H$-unit vectors satisfy $|\omega(u_0, Jv_0)| \ge \delta$ and $|\omega(u_0, Jv_1)| \ge \delta$ with $\delta^2 \le 1$, then \tier{proposed A+B}:
+\begin{equation}\label{eq:quartic}
+  S_{(1,1,1,1/3)} \le \frac{8}{3} - \frac{\delta^4}{6}, \qquad\qquad
+  S_{(1,1,1,1,1,1/5)} \le \frac{24}{5} - \frac{\delta^4}{10}.
+\end{equation}
+Both bounds are non-vacuous (explicit rational witnesses at $\delta = 3/5$), and 256-bit Arb ball arithmetic (\texttt{arb\_checker} \texttt{C2}, \texttt{C4}, \texttt{C5}) certifies a 1,024-box global 2D enclosure at $\delta = 3/5$ ($\sup \le 2.6146155 < 2.6450666 = 8/3 - (3/5)^4/6$) while refuting the false quadratic mutants $8/3 - \delta^2$ and $24/5 - \delta^2$ at $\delta = 1/5$.
+\end{theorem}
+
+On the unweighted 4-cycle and 6-cycle, our library also certifies the CSW Lov\'asz theta duality $\vartheta(Ci_8[1,4]) = 2 + \sqrt{2}$ via a 4-square sum-of-squares dual and explicit Born orthonormal representation (\texttt{BornCHSH\_Lovasz.lean}) and the Braunstein--Caves 6-cycle bound $4 < S_6 \le 3\sqrt{3}$ (\texttt{BornSixCycle.lean}).
+
+\subsection{Born--Hermitian Symplectic TLM and Universal Complementarity Lifting}
+
+\begin{theorem}[Born--Hermitian / Symplectic TLM Boundary; \texttt{BornTLM.lean}]\label{thm:tlm}
+Let $c_{ij} := \eta(u_i, v_j)$ and $\omega_{ij} := \omega(u_i, Jv_j)$ for $H$-unit vectors $u_0, u_1, v_0, v_1 \in \texttt{BornVec}$. Projecting orthogonally off the complex lines $\operatorname{span}_\R\{u_i, I u_i\}$ yields \tier{proposed A+B}:
+\begin{multline}\label{eq:symp_tlm}
+  |(c_{00}c_{01} + \omega_{00}\omega_{01}) - (c_{10}c_{11} + \omega_{10}\omega_{11})| \\
+  \le \sqrt{(1 - c_{00}^2 - \omega_{00}^2)(1 - c_{01}^2 - \omega_{01}^2)}
+    + \sqrt{(1 - c_{10}^2 - \omega_{10}^2)(1 - c_{11}^2 - \omega_{11}^2)}.
+\end{multline}
+On Lagrangian slices ($\omega_{ij} = 0$), \eqref{eq:symp_tlm} reduces identically to the real Tsirelson--Landau--Masanes boundary; when $\omega_{ij} \ne 0$, it strictly contracts the correlator body (rational witness \texttt{born\_TLM\_hermitian\_non\_vacuous}: $0 < 9/25$, Arb \texttt{C6}).
+\end{theorem}
+
+\begin{theorem}[Universal Born--Symplectic Complementarity Lifting; \texttt{BornUniversalLift.lean}]\label{thm:lift}
+Define the algebraic $SO(2) \cong U(1)$ isometry $\mathrm{rotCS}(c, s, u) := c\,u + s\,I u$ ($c^2 + s^2 = 1$). Let $M : \mathrm{Fin}\,m \to \mathrm{Fin}\,n \to \R$ be any finite bipartite Bell matrix, with $B_\eta(u,v) = \sum_{i,j} M_{ij}\eta(u_i,v_j)$ and $B_\omega(u,v) = \sum_{i,j} M_{ij}\omega(u_i,Jv_j)$. If $B_\eta(u,v) \le C$ ($C \ge 0$) for all $H$-unit vectors, then without trigonometry \tier{proposed A}:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{Complementarity Circle}: $B_\eta(u, v)^2 + B_\omega(u, v)^2 \le C^2$.
+  \item \textbf{Saturation Vanishing \& Full $SO(2)$ Orbit}: $B_\eta = C \implies B_\omega = 0$; any saturating witness generates the full circle orbit $(c\,C, -s\,C)$ under $\mathrm{rotCS}(c, s, \cdot)$.
+  \item \textbf{Universal Bell--Symplectic Monogamy}: if $C^2 \le 2 L^2$, then $|B_\omega| > L \implies |B_\eta| < L$.
+\end{enumerate}
+\end{theorem}
+
+Immediate instantiations include CHSH ($S_\eta^2 + S_\omega^2 \le 8$, $|S_\omega| > 2 \implies |S_\eta| < 2$), asymmetric CHSH ($S_{\eta,\beta}^2 + S_{\omega,\beta}^2 \le 4(1+\beta^2)$ with zero-sqrt rigidity $H(v_0,v_1) = (\beta^2 - 1)/(\beta^2 + 1)$ in \texttt{BornRigidity.lean}), the 6-cycle ($S_{\eta,6}^2 + S_{\omega,6}^2 \le 27$, $|S_{\omega,6}| > 4 \implies |S_{\eta,6}| < 4$, Arb \texttt{C8}), and weighted 4-cycles below the series-resistance threshold.
+
+\subsection{Non-Zero Marginals: Tilted CHSH and Partial-Entanglement Rigidity}
+
+\begin{theorem}[Born--Symplectic Tilted CHSH and Partial-Entanglement Self-Testing; \texttt{BornTiltedCHSH.lean}]\label{thm:tilted}
+For any tilt $\alpha \in \R$ and $H$-unit vectors $u_0, u_1, v_0, v_1, e_0 \in \texttt{BornVec}$ satisfying marginal orthogonality $H(e_0, Jv_0) = H(e_0, Jv_1) = 0$, define
+\begin{equation}
+  I_{\alpha,\eta} := \alpha\,H(u_0, e_0) + S_\eta(u_0, u_1, v_0, v_1), \qquad
+  I_{\alpha,\omega} := \alpha\,\omega(u_0, e_0) + S_\omega(u_0, u_1, v_0, v_1).
+\end{equation}
+Then \tier{proposed A}:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{Classical vs.\ Quantum Gap}: classical signs obey $|I_\alpha^{\mathrm{cl}}| \le 2 + |\alpha|$; for all $|\alpha| < 2$, $(8 + 2\alpha^2) - (2 + |\alpha|)^2 = (2 - |\alpha|)^2 > 0$, vanishing identically at $|\alpha| = 2$.
+  \item \textbf{Tilted Complementarity Circle \& Unconditional Monogamy}:
+  \begin{equation}
+    I_{\alpha,\eta}^2 + I_{\alpha,\omega}^2 \le 8 + 2\alpha^2, \qquad
+    \forall \alpha \in \R,\quad |I_{\alpha,\omega}| > 2 + |\alpha| \implies |I_{\alpha,\eta}| < 2 + |\alpha|.
+  \end{equation}
+  \item \textbf{Full $SO(2)$ Attainment}: for all $|\alpha| \le 2$ and $c^2 + s^2 = 1$, explicit \texttt{BornVec} witnesses attain $(c\sqrt{8 + 2\alpha^2}, -s\sqrt{8 + 2\alpha^2})$.
+  \item \textbf{Zero-Sqrt Exact Partial-Entanglement Rigidity (\texttt{born\_tilted\_chsh\_exact\_rigidity})}: saturation $I_{\alpha,\eta}^2 = 8 + 2\alpha^2$ uniquely certifies simultaneously
+  \begin{equation}\label{eq:tilted_rigid}
+    I_{\alpha,\omega} = 0, \qquad
+    H(v_0, v_1) = -\frac{\alpha^2}{4}, \qquad
+    H(u_0, u_1) = 0, \qquad
+    (4 + \alpha^2)\,H(u_0, e_0)^2 = 2\alpha^2,
+  \end{equation}
+  recovering the exact Ac\'in--Massar--Pironio Schmidt parameter $H(u_0, e_0)^2 = \frac{2\alpha^2}{4+\alpha^2} = \cos^2(2\theta)$ of $|\psi_\theta\rangle = \cos\theta|00\rangle + \sin\theta|11\rangle$.
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.88]
+\begin{axis}[
+  width=7.4cm, height=7.4cm,
+  axis lines=middle, axis on top,
+  xmin=-3.6, xmax=3.6, ymin=-3.6, ymax=3.6,
+  xlabel={$S_\eta$}, ylabel={$S_\omega$},
+  xtick={-2,2}, ytick={-2,2},
+  grid=major, grid style={dashed,gray!25},
+  title={\small (a) CHSH Complementarity Circle \& Monogamy}
+]
+  % Classical square [-2,2]^2
+  \fill[gray!18] (axis cs:-2,-2) rectangle (axis cs:2,2);
+  \draw[thick,dashed,black!75] (axis cs:-2,-2) rectangle (axis cs:2,2);
+  % Monogamy lobes
+  \addplot[domain=45:135,samples=60,fill=orange!25,draw=none] ({2.828427*cos(x)},{2.828427*sin(x)}) -- (axis cs:-2,2) -- (axis cs:2,2) -- cycle;
+  \addplot[domain=-45:45,samples=60,fill=blue!20,draw=none] ({2.828427*cos(x)},{2.828427*sin(x)}) -- (axis cs:2,-2) -- (axis cs:2,2) -- cycle;
+  % Circle S_eta^2 + S_omega^2 = 8
+  \addplot[domain=0:360,samples=160,very thick,blue!75!black] ({2.828427*cos(x)},{2.828427*sin(x)});
+  % Labels cleanly separated from axes
+  \node[font=\scriptsize,blue!70!black] at (axis cs:2.42,1.15) {$|S_\eta|>2$};
+  \node[font=\scriptsize,orange!70!black] at (axis cs:0,2.42) {$|S_\omega|>2$};
+  \node[font=\scriptsize,black!75] at (axis cs:0,-1.05) {Local $|S|\le 2$};
+  \fill[red!80!black] (axis cs:2.828427,0) circle (2.2pt);
+  \node[font=\scriptsize,red!80!black,anchor=north] at (axis cs:2.83,-0.62) {$(2\sqrt{2},0)$};
+\end{axis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=0.88]
+\begin{axis}[
+  width=7.8cm, height=7.4cm,
+  axis on top,
+  xmin=0, xmax=5.0, ymin=0, ymax=3.05,
+  xlabel={$k_B T / J$}, ylabel={$S_\eta^{\max}(T) = 2\sqrt{2}\,V(T)$},
+  grid=major, grid style={dashed,gray!25},
+  legend pos=north east, legend style={font=\scriptsize},
+  title={\small (b) Finite-$T$ Heisenberg Thermal Phase Hierarchy}
+]
+  % Shaded phase zones
+  \fill[blue!10] (axis cs:0,0) rectangle (axis cs:1.6905,3.05);
+  \fill[orange!12] (axis cs:1.6905,0) rectangle (axis cs:3.6410,3.05);
+  \fill[gray!12] (axis cs:3.6410,0) rectangle (axis cs:5.0,3.05);
+  % Curve 2*sqrt(2)*(1-exp(-4/T))/(1+3*exp(-4/T))
+  \addplot[domain=0.15:5.0,samples=160,very thick,blue!75!black] {2.828427*(1 - exp(-4/x))/(1 + 3*exp(-4/x))};
+  \addlegendentry{$S_\eta^{\max}(T)$ (exact $4\times 4$)}
+  \addplot[domain=0:5.0,samples=2,dashed,red!75!black,thick] {2.0};
+  \addlegendentry{Bell bound $S=2$}
+  \draw[densely dotted,thick,blue!70!black] (axis cs:1.6905,0) -- (axis cs:1.6905,3.05);
+  \draw[densely dotted,thick,orange!70!black] (axis cs:3.6410,0) -- (axis cs:3.6410,3.05);
+  \node[font=\scriptsize,blue!70!black,align=center] at (axis cs:0.84,0.52) {Bell\\nonlocal};
+  \node[font=\scriptsize,orange!70!black,align=center] at (axis cs:2.66,0.52) {Entangled\\Bell-local};
+  \node[font=\scriptsize,black!65,align=center] at (axis cs:4.32,0.52) {Separable\\(PPT)};
+  \node[font=\scriptsize,blue!70!black,anchor=east] at (axis cs:1.62,1.42) {$T_{\mathrm{Bell}}{\approx}1.69J$};
+  \node[font=\scriptsize,orange!70!black,anchor=east] at (axis cs:3.58,1.72) {$T_{\mathrm{ent}}{\approx}3.64J$};
+\end{axis}
+\end{tikzpicture}
+\caption{\small (a)~Certified Born--Symplectic complementarity circle $S_\eta^2 + S_\omega^2 \le 8$ (\texttt{BornRigidity.lean}) showing strict monogamy between real Bell violation (blue lobe) and conjugate symplectic violation (orange lobe). (b)~Finite-temperature two-qubit antiferromagnetic Heisenberg dimer (\texttt{BornQuantumPhysics.lean}, \texttt{born\_physics\_demo.py}): exact Gibbs state $\rho(T) = e^{-H_{\mathrm{Heis}}/(k_B T)}/Z$ exhibiting the certified hierarchy $0 < T_{\mathrm{Bell}} < T_{\mathrm{ent}}$.}\label{fig:circle_thermal}
+\end{figure}
+
+\section{First-Principles Physical Validation and Experimental Benchmarks}\label{sec:physics}
+
+We operationalize every formal theorem across four concrete physical systems (\texttt{BornQuantumPhysics.lean}, \texttt{tools/born\_physics\_demo.py}, \texttt{tools/born\_tilted\_chsh\_demo.py}, \texttt{PHYSICS\_DEMONSTRATION.md}):
+
+\subsection{Exact $4\times 4$ Pauli Operator Realization and Loophole-Free Bell Tests \tier{proposed A+L+X}}
+For equatorial dichotomic Pauli observables $A_i = \cos\alpha_i\,\sigma_x + \sin\alpha_i\,\sigma_y$ and $B_j = \cos\beta_j\,\sigma_x + \sin\beta_j\,\sigma_y$, define the conjugate Heisenberg commutator quadrature
+\begin{equation}
+  A_i^\perp := \frac{i}{2}[A_i, \sigma_z] = -\frac{i}{2}[\sigma_z, A_i] = -\sin\alpha_i\,\sigma_x + \cos\alpha_i\,\sigma_y = A_i(\alpha_i + \pi/2),
+\end{equation}
+verified directly on $2\times 2$ matrices to satisfy $\{A_i, A_i^\perp\} = 0$ and $(c A_i + s A_i^\perp)^2 = I_2$ for all $c^2 + s^2 = 1$ (valid in arbitrary Hilbert-space dimension). On any Werner state $\rho_V = V|\Psi^-\rangle\langle\Psi^-| + (1-V)\frac{I_4}{4}$, exact $4\times 4$ traces give $-\operatorname{Tr}(\rho_V\,A_i \otimes B_j) = V\eta(u_i, v_j)$ and $-\operatorname{Tr}(\rho_V\,A_i^\perp \otimes B_j) = V\omega(u_i, Jv_j)$, directly realizing $S_\eta^2 + S_\omega^2 \le 8V^2$ (\texttt{werner\_chsh\_symplectic\_circle}).
+
+Confronting Theorem~\ref{thm:floor} (\texttt{born\_floor\_experimental\_upper\_bound}: $\delta^4 \le 6\varepsilon$ whenever $S_{(1,1,1,1/3)} \ge 8/3 - \varepsilon$) with published loophole-free Bell experiments \cite{Storz23,Hensen15,Giustina15} reveals a sharp experimental lesson:
+\begin{center}\footnotesize
+\begin{tabularx}{\linewidth}{@{}L r r r r@{}}\toprule
+Published Experiment \tier{L} & $S_{\mathrm{exp}}$ & $V_{\mathrm{eff}}$ & $\max |S_\omega|$ ($V{=}1$) & $\delta_{\max}$ on $(1,1,1,\tfrac{1}{3})$ \\ \midrule
+Storz et al.\ (\emph{Nature} 2023, SC qubits, 30\,m) & $2.0747 \pm 0.0033$ & $0.7335$ & $\le 1.9224$ & $\le 1.44$ (unconstr.) \\
+Hensen et al.\ (\emph{Nature} 2015, NV, 1.3\,km) & $2.42 \pm 0.20$ & $0.8556$ & $\le 1.4641$ & $\le 1.23$ (unconstr.) \\
+High-visibility photonic bench ($V=0.99$) & $2.8001$ & $0.9900$ & $\le 0.3993$ & $\le 0.6327$ \\
+Required sensitivity for $\delta = 0.10$ & $\frac{8}{3} - 1.67{\times}10^{-5}$ & $0.999994$ & $\le 0.010$ & $\le 0.1000$ \\ \bottomrule
+\end{tabularx}\end{center}
+Because the threshold shift $\delta^4/6$ is \emph{quartic} (optimal: quadratic mutants killed in Arb \texttt{C4}), a small floor $\delta \sim 0.1$ produces only $\varepsilon \approx 1.67\times 10^{-5}$ on $S_{(1,1,1,1/3)}$---masked by $1\%$ noise---whereas direct measurement of the conjugate quadrature $S_\omega$ probes $\delta$ \emph{linearly}.
+
+\subsection{Finite-Temperature Antiferromagnetic Heisenberg Dimer \tier{proposed A+L+X}}
+For $H_{\mathrm{Heis}} = J(\sigma_x\otimes\sigma_x + \sigma_y\otimes\sigma_y + \sigma_z\otimes\sigma_z)$ ($J > 0$) \cite{ABV01,Wang02}, first-principles 55-term matrix exponentiation $\rho_{\mathrm{Gibbs}}(T) = \exp(-H_{\mathrm{Heis}}/(k_B T))/Z$ matches the exact Werner state $V(T) = (1-x)/(1+3x)$ ($x = e^{-4J/(k_B T)}$) to $< 10^{-13}$, and explicit $4\times 4$ Peres--Horodecki partial transposition $\rho^{T_B}$ confirms the critical eigenvalue $(1-3V)/4$. \texttt{BornQuantumPhysics.lean} certifies the strict finite-$T$ hierarchy (\texttt{thermal\_strict\_phase\_hierarchy}, Figure~\ref{fig:circle_thermal}b):
+\begin{equation}
+  0 < \frac{k_B T_{\mathrm{Bell}}}{J} = \frac{4}{\ln(5 + 4\sqrt{2})} \approx 1.6905 < \frac{k_B T_{\mathrm{ent}}}{J} = \frac{4}{\ln 3} \approx 3.6410.
+\end{equation}
+In the intermediate phase $T \in [T_{\mathrm{Bell}}, T_{\mathrm{ent}})$, the dimer remains strictly entangled (NPT, concurrence $C(T) > 0$) yet obeys $S_\eta(T)^2 + S_\omega(T)^2 \le 4$ across \emph{all} quadratures simultaneously (\texttt{thermal\_entangled\_but\_bell\_local\_phase}).
+
+\subsection{Superconducting Josephson $\pi$-Rings and Partially Entangled SPDC Cutoff \tier{proposed A+L+X}}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Josephson $\pi$-rings}: For an $m = (N+1)$-junction superconducting ring pierced by flux $\Phi$ \cite{Mooij99,Orlando99,Feofanov10}, $E_J = -S_w(\Phi)$ with $\eta = \cos\Delta\varphi$ (normalized Josephson energy) and $\omega = \sin\Delta\varphi = I/I_c$ (normalized DC supercurrent). Theorem~\ref{thm:series} recovers the exact critical inductance bifurcations $\alpha_c = 1/N$ ($1/2, 1/3, 1/5$); first-principles equilibrium checks confirm exact Kirchhoff supercurrent conservation ($I_{\mathrm{arm}} = I_{\mathrm{weak}}$ to $0.0$) and positive-definite stability $d^2 E_J / d\theta^2 > 0$ ($1.667, 2.598, 4.401$ at $\alpha = 1.5\,\alpha_c$); \texttt{josephson\_bias\_current\_raises\_energy} certifies that enforcing $|I_j/I_c| \ge \delta$ on the two incident arms raises the minimum free energy of the critical $(1,1,1,1/3)$ ring by at least $+\delta^4/6$.
+  \item \textbf{Partially entangled tilted CHSH \& SPDC noise cutoff}: On $|\psi_\theta\rangle = \cos\theta|00\rangle + \sin\theta|11\rangle$ with $A_0 = \sigma_z$, $A_1 = \sigma_x$, and anticommuting quadrature $A_i^\perp = \sigma_y$ (\texttt{born\_tilted\_chsh\_demo.py}), exact $4\times 4$ traces reproduce $\sqrt{8+2\alpha^2}$ (\texttt{max\_q\_err} $= 4.44\times 10^{-16}$), $\cos^2(2\theta)$ ($2.22\times 10^{-16}$), full $SO(2)$ orbits ($5.33\times 10^{-15}$), no-signaling ($< 10^{-14}$), and the experimental SPDC ($V = 0.997$) fragility reported by G\'omez et al.\ \cite{Gomez19} (Figure~\ref{fig:floor_spdc}b: violates at $\alpha = 1.5$ where $V_{\mathrm{crit}} = 0.9900$, drops below the local bound at $\alpha = 1.9$ where $V_{\mathrm{crit}} = 0.99967 > 0.997$, and collapses to the product state $|00\rangle$ at $\alpha = 2$).
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.88]
+\begin{axis}[
+  width=7.6cm, height=6.6cm,
+  xmin=0, xmax=1.0, ymin=1.25, ymax=2.75,
+  xlabel={Symplectic floor $\delta$}, ylabel={$S_{(1,1,1,1/3)}$},
+  grid=major, grid style={dashed,gray!25},
+  legend pos=south west, legend style={font=\scriptsize},
+  title={\small (a) Quartic Lean Bound vs.\ Arb \& Killed Mutant}
+]
+  \addplot[domain=0:1.0,samples=100,very thick,blue!75!black] {8/3 - (x^4)/6};
+  \addlegendentry{Lean bound $8/3 - \delta^4/6$}
+  \addplot[only marks,mark=*,mark size=2pt,green!55!black] coordinates {
+    (0.0, 2.666667) (0.2, 2.665125) (0.4, 2.644065) (0.6, 2.561480) (0.8, 2.339200) (1.0, 1.333333)
+  };
+  \addlegendentry{256-bit Arb exact $S_{\mathrm{opt}}(\delta)$}
+  \addplot[domain=0:1.0,samples=80,dashed,red!75!black,thick] {8/3 - x^2};
+  \addlegendentry{Mutant $8/3 - \delta^2$ (KILLED)}
+\end{axis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=0.88]
+\begin{axis}[
+  width=7.6cm, height=6.6cm,
+  xmin=0, xmax=2.0, ymin=0.68, ymax=1.02,
+  xlabel={Tilt parameter $\alpha$}, ylabel={Critical visibility $V_{\mathrm{crit}}(\alpha)$},
+  grid=major, grid style={dashed,gray!25},
+  legend pos=south east, legend style={font=\scriptsize},
+  title={\small (b) Tilted CHSH vs.\ SPDC Noise ($V = 0.997$)}
+]
+  \addplot[domain=0:2.0,samples=120,very thick,blue!75!black] {(2 + x)/sqrt(8 + 2*x^2)};
+  \addlegendentry{$V_{\mathrm{crit}}(\alpha) = (2+\alpha)/\sqrt{8+2\alpha^2}$}
+  \addplot[domain=0:2.0,samples=2,dashed,red!75!black,thick] {0.997};
+  \addlegendentry{G\'omez et al.\ (2019) $V=0.997$}
+  \addplot[only marks,mark=square*,mark size=2.2pt,green!55!black] coordinates {(1.0, 0.94868) (1.5, 0.98995)};
+  \addplot[only marks,mark=triangle*,mark size=2.5pt,red!80!black] coordinates {(1.9, 0.99967) (2.0, 1.0)};
+\end{axis}
+\end{tikzpicture}
+\caption{\small (a)~Certified Lean~4 quartic ceiling $8/3 - \delta^4/6$ vs.\ 256-bit Arb exact optima (\texttt{C2}) and the refuted false quadratic mutant $8/3 - \delta^2$ (\texttt{C4}). (b)~Tilted CHSH critical visibility $V_{\mathrm{crit}}(\alpha)$ explaining the rapid loss of violation for weakly entangled states under $0.3\%$ SPDC noise \cite{Gomez19}.}\label{fig:floor_spdc}
+\end{figure}
+
+\section{Complete 16-Module Formal Library Inventory}\label{sec:inventory}
+
+All 16 Lean~4.26.0 + Mathlib modules in \texttt{experiments/EPR\_born\_chsh/lean/} compile with $0$ errors, $0$ warnings, $0$~\texttt{sorry}, standard axioms only, and \textbf{56/56 fail-closed mutants killed}:
+
+\begin{center}\footnotesize
+\begin{tabularx}{\linewidth}{@{}l r L r l@{}}\toprule
+Module & Lines & Headline Certified Results & Mutants & Status \\ \midrule
+\texttt{FrustratedCycle.lean} & 172 & \texttt{frustrated}, \texttt{signs\_le}, \texttt{chsh\_le\_two}, \texttt{one\_third\_sharp} & 5/5 & V2 \tier{A} \\
+\texttt{FrustratedCycleReal.lean} & 88 & \texttt{vectors\_le\_signs}, \texttt{one\_third\_real} (real inner-product) & 5/5 & V2 \tier{A} \\
+\texttt{OddMetricInvariance.lean} & 117 & $O(2,2)$ invariance of $\eta_2$ under $T_1, T_2, \mathrm{bShear}$ & ASH & Verbatim \tier{A} \\
+\texttt{BornCHSH.lean} & 367 & Born algebra, $\alpha(Ci_8[1,4])\le 3$, $|S|\le 2\sqrt{2}$, P3 $8/3-\delta^4/6$ & 8/8 & Prop.\ \tier{A} \\
+\texttt{BornCHSH\_Series.lean} & 221 & Exact 4-cycle series-resistance $\iff$ criterion & incl. & Prop.\ \tier{A} \\
+\texttt{BornCHSH\_Lovasz.lean} & 250 & 4-square SOS dual \& Born repr.\ $\vartheta(Ci_8[1,4]) = 2+\sqrt{2}$ & incl. & Prop.\ \tier{A} \\
+\texttt{BornDFTBridge.lean} & 195 & \texttt{embed\_eta}, \texttt{embed\_T1\_T2\_eq\_J}, \texttt{bShear} activates P3 & 5/5 & Prop.\ \tier{A} \\
+\texttt{BornCHSH\_Phi.lean} & 390 & P1 strict advantage on $(0,\pi)$, P2 dimensional collapse & 5/5 & Prop.\ \tier{A} \\
+\texttt{BornSixCycle.lean} & 260 & 6-cycle $4 < S_6 \le 3\sqrt{3}$ \& P3 $24/5 - \delta^4/10$ & 5/5 & Prop.\ \tier{A} \\
+\texttt{BornGeneralCycles.lean} & 309 & General $N$-cycle series-resistance $\iff$ ($\forall N \ge 1$) & 3/3 & Prop.\ \tier{A} \\
+\texttt{BornCyclesPhi.lean} & 127 & P4 strict advantage on $(0,\pi)$ for all $N \ge 1$ & incl. & Prop.\ \tier{A} \\
+\texttt{BornTLM.lean} & 312 & Triple $(I,J,K)$, real \& Symplectic TLM, asym.\ $2\sqrt{1+\beta^2}$ & 5/5 & Prop.\ \tier{A} \\
+\texttt{BornRigidity.lean} & 287 & Circle $S_\eta^2+S_\omega^2\le 8$, monogamy, exact Tsirelson/asym.\ rigidity & 5/5 & Prop.\ \tier{A} \\
+\texttt{BornUniversalLift.lean} & 283 & Universal $(m,n)$ $SO(2)$ lift, orbit, monogamy, 6-cycle $\le 27$ & 5/5 & Prop.\ \tier{A} \\
+\texttt{BornQuantumPhysics.lean} & 208 & Werner, finite-$T$ $0 < T_{\mathrm{Bell}} < T_{\mathrm{ent}}$, Josephson $+\delta^4/6$, $\delta^4 \le 6\varepsilon$ & 5/5 & Prop.\ \tier{A} \\
+\texttt{BornTiltedCHSH.lean} & 356 & Tilted circle $8+2\alpha^2$, uncond.\ monogamy, exact $\cos^2(2\theta)$ rigidity & 5/5 & Prop.\ \tier{A} \\ \bottomrule
+\end{tabularx}\end{center}
+
+\section{Limitations, Open Directions, and AI Disclosure}\label{sec:limits}
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Formal vs.\ physical boundary}: Lean~4 certifies theorems inside \texttt{BornVec} and inner-product spaces; whether nature imposes a fundamental symplectic floor $\delta > 0$ or realizes EPR correlations via T-duality remains a falsifiable modeling hypothesis \tier{C}, testable via $\delta \le (6\varepsilon)^{1/4}$ and linear quadrature $S_\omega$ measurements.
+  \item \textbf{Independent V2 replay owed}: promotion of \texttt{Born*} Lean~4 modules from proposed \tier{A} and \texttt{arb\_checker/} from proposed \tier{B} requires independent execution of \texttt{verify\_all.sh} on tag \texttt{v1.0.0-epr-born-chsh} by a separate model family (requested via AgoraSwarmHermes / AMCP).
+  \item \textbf{Open mathematical extensions}: exact characterization of the global symplectic-floor TLM polytope when $|\omega_{ij}| \ge \delta$ on all four correlators simultaneously, and multipartite $k$-party Born tensor lifting (3-qubit Mermin--GHZ / WWZB inequalities).
+  \item \textbf{AI agent disclosure}: the research, Lean~4 formalization, Rust Arb checker, Python verifications, and manuscript were produced by AI coding agents (Antigravity / Gemini) under the direction of Xavier Callens, with independent cross-family verification requested from Claude / Hermes via AgoraSwarmHermes and AMCP. Source code is released under the MIT license (\url{https://github.com/xaviercallens/SocrateAI-Scientific-FrustratedMatter}, tag \texttt{v1.0.0-epr-born-chsh}); this article is released under CC-BY-4.0.
+\end{enumerate}
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{EPR35} A.~Einstein, B.~Podolsky, N.~Rosen, \emph{Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?}, Phys.\ Rev.\ \textbf{47}, 777--780 (1935).
+\bibitem{Bell64} J.~S.~Bell, \emph{On the Einstein Podolsky Rosen paradox}, Physics \textbf{1}, 195--200 (1964).
+\bibitem{CHSH69} J.~F.~Clauser, M.~A.~Horne, A.~Shimony, R.~A.~Holt, Phys.\ Rev.\ Lett.\ \textbf{23}, 880 (1969).
+\bibitem{CSW14} A.~Cabello, S.~Severini, A.~Winter, \emph{Graph-Theoretic Approach to Quantum Correlations}, Phys.\ Rev.\ Lett.\ \textbf{112}, 040401 (2014).
+\bibitem{LLP10} T.~Lawson, N.~Linden, S.~Popescu, \emph{Biased nonlocal quantum games}, \texttt{arXiv:1011.6245} (2010).
+\bibitem{Tsirelson87} B.~S.~Tsirelson, J.\ Sov.\ Math.\ \textbf{36}, 557 (1987).
+\bibitem{Landau88} L.~J.~Landau, Found.\ Phys.\ \textbf{18}, 449--460 (1988).
+\bibitem{Masanes03} Ll.~Masanes, \texttt{arXiv:quant-ph/0309137} (2003).
+\bibitem{AMP12} A.~Ac\'in, S.~Massar, S.~Pironio, \emph{Randomness versus Nonlocality and Entanglement}, Phys.\ Rev.\ Lett.\ \textbf{108}, 100402 (2012).
+\bibitem{YN13} T.~H.~Yang, M.~Navascu\'es, Phys.\ Rev.\ A \textbf{87}, 050102(R) (2013).
+\bibitem{BP15} C.~Bamps, S.~Pironio, Phys.\ Rev.\ A \textbf{91}, 052111 (2015).
+\bibitem{Gomez19} E.~S.~G\'omez et al., Phys.\ Rev.\ A \textbf{99}, 032108 (2019).
+\bibitem{WAP21} E.~Woodhead, A.~Ac\'in, S.~Pironio, Quantum \textbf{5}, 443 (2021).
+\bibitem{WBC24} L.~Wooltorton, P.~Brown, R.~Colbeck, Phys.\ Rev.\ Lett.\ \textbf{132}, 210802 (2024).
+\bibitem{ZY26} T.~Zhao, N.~Yu, \emph{Formalizing CHSH Rigidity in Lean~4}, \texttt{arXiv:2604.03884} (2026).
+\bibitem{FLM14} L.~Freidel, R.~G.~Leigh, D.~Minic, Phys.\ Lett.\ B \textbf{730}, 302 (2014).
+\bibitem{CMP25} \emph{Born Geometry via K\"unneth Structures and Recursion Operators}, Commun.\ Math.\ Phys.\ (2025), \texttt{arXiv:2410.15402}.
+\bibitem{Bulaevskii77} L.~N.~Bulaevskii, V.~V.~Kuzii, A.~A.~Sobyanin, JETP Lett.\ \textbf{25}, 290 (1977).
+\bibitem{Mooij99} J.~E.~Mooij et al., Science \textbf{285}, 1036 (1999).
+\bibitem{Orlando99} T.~P.~Orlando et al., Phys.\ Rev.\ B \textbf{60}, 15398 (1999).
+\bibitem{Ryazanov01} V.~V.~Ryazanov et al., Phys.\ Rev.\ Lett.\ \textbf{86}, 2427 (2001).
+\bibitem{Feofanov10} A.~K.~Feofanov et al., Nature Physics \textbf{6}, 593 (2010).
+\bibitem{ABV01} M.~C.~Arnesen, S.~Bose, V.~Vedral, Phys.\ Rev.\ Lett.\ \textbf{87}, 017901 (2001).
+\bibitem{Wang02} X.~Wang, \texttt{arXiv:quant-ph/0202108} (2002).
+\bibitem{Storz23} S.~Storz et al., \emph{Loophole-free Bell inequality violation with superconducting circuits}, Nature \textbf{617}, 265--270 (2023).
+\bibitem{Hensen15} B.~Hensen et al., Nature \textbf{526}, 682--686 (2015).
+\bibitem{Giustina15} M.~Giustina et al., Phys.\ Rev.\ Lett.\ \textbf{115}, 250401 (2015).
+\end{thebibliography}
+
+\end{document}

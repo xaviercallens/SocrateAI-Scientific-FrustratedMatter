@@ -1,0 +1,41 @@
+{
+  "metadata": {
+    "title": "Symplectic Contraction, Complementarity Circles, Finite-Temperature Hierarchies, and Partial-Entanglement Rigidity of Frustrated Bell Inequalities in Discrete Born Geometry",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "prereserve_doi": true,
+    "description": "<p><strong>Preprint, not peer reviewed (Release v1.0.0-epr-born-chsh).</strong></p><p>We present a machine-checked mathematical and physical study of how the symplectic 2-form &omega; of discrete Born geometry (I, J, K; &eta;, &omega;, H) constrains frustrated bipartite Bell inequalities, finite-temperature quantum spin phases, superconducting Josephson &pi;-rings, and partially entangled self-testing boundaries. The companion library comprises 16 modular Lean 4.26.0 + Mathlib files (204 clean theorems, 0 sorry, standard axioms only, 56/56 fail-closed mutants killed), a 256-bit Arb ball-arithmetic checker (flint3-sys, C1-C8, 9/9 tests), and first-principles 4x4 complex Pauli density-matrix verifications (17/17 pytest tests).</p><p><strong>Resume (FR):</strong> Etude fondatrice formalisee en Lean 4 (16 modules, 204 theoremes sans sorry, 56/56 mutants tues) et certifiee en arithmetique par boules Arb 256 bits, unifiant geometrie de Born O(2,2), frustration CHSH/2n-cycles, frontiere TLM symplectique, relevement universel de complementarite, CHSH incline a marginales non nulles (auto-test exact d'etats partiellement intriques), thermodynamique finie T &gt; 0 du dimere de Heisenberg (0 &lt; T_Bell &lt; T_ent) et anneaux supraconducteurs Josephson &pi;.</p><p><strong>Epistemological status:</strong> FrustratedCycle.lean and FrustratedCycleReal.lean passed independent cross-family V2 verification [A]; OddMetricInvariance.lean passed ASH lean-verify [A]; all Born* Lean modules and arb_checker carry proposed tiers [A]/[B] pending independent cross-family V2 replay (verify_all.sh) via AgoraSwarmHermes/AMCP. Physical interpretations linking Born geometry to EPR/T-duality remain falsifiable modeling hypotheses [C]. No novelty is claimed for prior art documented in docs/LITERATURE_2026-12-28_born_chsh_epr.md (including Mathlib CHSH.lean and Zhao &amp; Yu arXiv:2604.03884 for standard zero-marginal CHSH Lean 4 rigidity).</p><p>The research, formalization, and manuscript were produced by AI agents (Antigravity / Gemini) under the direction of Xavier Callens, with independent verification requested via AgoraSwarmHermes / AMCP. Article under CC-BY-4.0; source code under MIT.</p>",
+    "creators": [
+      {
+        "name": "Callens, Xavier",
+        "affiliation": "SocrateAI Lab"
+      }
+    ],
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "Born geometry",
+      "Bell inequalities",
+      "CHSH",
+      "tilted CHSH",
+      "Tsirelson bound",
+      "symplectic geometry",
+      "Lean 4",
+      "formal verification",
+      "Arb ball arithmetic",
+      "Josephson pi-junction",
+      "finite-temperature entanglement",
+      "self-testing"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/xaviercallens/SocrateAI-Scientific-FrustratedMatter/releases/tag/v1.0.0-epr-born-chsh",
+        "relation": "isSupplementedBy",
+        "scheme": "url"
+      }
+    ],
+    "language": "eng",
+    "version": "1.0.0",
+    "publication_date": "2026-12-29"
+  }
+}
