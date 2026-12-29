@@ -358,7 +358,8 @@ the companion repositories are \emph{proposed} and await verification by a secon
 bonds, $-1$ on $A_1B_1$). Maximising CHSH over $\pm1$ values is the Max-Cut of this cycle (value $2$); maximising over
 unit vectors is its Goemans--Williamson relaxation (value $2\sqrt2$) \cite{GW95,CHTW04}. Exactness of that relaxation at
 a sign vector $x$ is equivalent to the dual certificate $Z_x=\mathrm{Diag}(x\circ Jx)-J$ being positive semidefinite,
-because complementary slackness fixes the dual \cite{Ban15}. The series-resistance criterion of
+because complementary slackness fixes the dual (\cite{HLW21}, \S5.1; the strict version, which gives
+uniqueness, is Lemma~2.2 of \cite{Ban15}). The series-resistance criterion of
 Theorem~\ref{thm:series} is therefore the exactness criterion of Max-Cut on a frustrated cycle.
 
 \paragraph{Prior art for all cycle lengths.} In the Max-Cut language, the criterion
@@ -372,7 +373,7 @@ between the two files is still to be written.
 
 \paragraph{The keystone.} The same certificate is the core of two descendant projects. In the work package WP5 of the
 \texttt{DualScale-OptDL} hub, it is tested on frustrated Max-Cut at scale. Equal weights make the cycle criterion fail,
-which predicts rare exactness on sparse $\pm J$ instances; that prediction is pre-registered there, not shown here. In the
+which predicts rare exactness on its pre-registered $\pm J$ family (Erd\H{o}s--R\'enyi, $p=0.3$); that prediction is pre-registered there, not shown here. In the
 KEPA project (\texttt{SocrateAI-Scientific-Kepa}), a JEPA world model plans over binary actions. Once the predictor is
 linearised, planning is a Max-Cut, and KEPA tests $Z_{\hat x}\succeq0$ in exact rational arithmetic to decide whether a
 search is still needed, measuring the joules saved. KEPA's programme article describes this arch; it reports no result
