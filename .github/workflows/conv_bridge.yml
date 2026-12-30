@@ -1,0 +1,35 @@
+# Compiles the bridge between the dual certificate (FrustratedOptimality) and the Born-space
+# vectors (EPR_born_chsh), prints its axioms, and requires three false variants to be refused.
+name: conv-bridge
+on:
+  pull_request:
+    paths:
+      - 'experiments/CONV_bridge/**'
+      - 'experiments/EPR_born_chsh/lean/**'
+      - '.github/workflows/conv_bridge.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/CONV_bridge/**'
+      - 'experiments/EPR_born_chsh/lean/**'
+      - '.github/workflows/conv_bridge.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Provenance of the copied file
+        run: python3 experiments/CONV_bridge/check_bridge.py --source
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib's build cache
+        working-directory: experiments/CONV_bridge/lean
+        run: lake exe cache get
+      - name: Build, axioms, mutants
+        run: python3 experiments/CONV_bridge/check_bridge.py
