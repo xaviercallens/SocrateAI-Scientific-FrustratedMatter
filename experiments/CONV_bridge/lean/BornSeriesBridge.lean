@@ -21,7 +21,8 @@ violated closing bond of weight `a`. -/
 noncomputable def bornValue (N : ℕ) (w : ℕ → ℝ) (a : ℝ) (u : Fin (N + 1) → BornVec) : ℝ :=
   (∑ i : Fin N, w i * H (u i.castSucc) (u i.succ)) - a * H (u 0) (u (Fin.last N))
 
-/-- Best value with signs when the closing bond is the sacrificed one. -/
+/-- Value of the signs that sacrifice the closing bond. It is the best sign value when that bond is
+the weakest; no theorem below assumes it. -/
 noncomputable def signValue (N : ℕ) (w : ℕ → ℝ) (a : ℝ) : ℝ :=
   (∑ i : Fin N, w i) - a
 
