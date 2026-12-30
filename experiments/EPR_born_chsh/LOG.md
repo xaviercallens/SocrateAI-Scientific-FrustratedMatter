@@ -109,10 +109,10 @@ Enregistrement de toutes les erreurs rencontrées et corrigées (`AGENTS.md` rè
   4. **Audit de validation physique depuis les premiers principes** : exponentielle matricielle directe `exp(-H_Heis/T)/Z` (`< 1e-13` vs état de Werner), valeur propre PPT de Peres–Horodecki explicite, conservation de Kirchhoff (`I_arm = I_weak` à `0.0e+00`) et stabilité `d²E > 0` sur anneaux Josephson 3/4/6 jonctions, et non-signalisation à `< 1e-14`. **Erreur détectée et corrigée** : le signe du commutateur de Pauli pour `A^perp = A(α + π/2)` est `(i/2)[A, σ_z] = (-i/2)[σ_z, A]` (et non `+(i/2)[σ_z, A]`) ; corrigé dans `born_physics_demo.py`, `PHYSICS_DEMONSTRATION.md` et `PAPER_DRAFT.md`.
   5. **Intégration PR `#49` de Claude Code (`agora/claude/convergence-perspective`) & Release `v1.0.2-epr-born-chsh`** : vérification visuelle des 10 pages PDF, porte Elenchus (`penalty_energy: 0.0`), merge sur `main` (`98446a7`) et ajout de l'art antérieur **Hong–Lee–Wei (`arXiv:2109.02238`, 2021, Théorème 2)**, **Bandeira (2018)**, **Goemans–Williamson (1995)** et **CHTW (2004)** dans `docs/LITERATURE_2026-12-28_born_chsh_epr.md`. Demande V2 complète inter-machine ouverte dans `AgoraSwarmHermes#80` (AMCP `amcp-ca55f60c1f5f4698`).
 
-
-
-
-
-
-
-
+## 30 déc. 2026 — Réception V2 inter-famille (`claude-code-hermes-node1`) & remédiation `v1.1.0-epr-born-chsh`
+- **Réception officielle AMCP (`amcp-db3fd5547e4a4434`)** : reçu le rapport indépendant `V2_VERIFY_RECEIPT_born_chsh_2026-12-30.md` de **Claude (Anthropic) sur `node1`** (clone vierge GitHub à `v1.0.1-epr-born-chsh` = `f26f5f2`, Mathlib `v4.26.0` neuf) → **`Replay: PASS`** (`verify_all.sh` exit 0, 10/10 préréglages, 16 cibles Lean `7774 jobs`, 0 warning, audit `#print axioms` indépendant à 0 axiome non standard, Arb 9/9 + C1–C8, arithmétique re-dérivée à la main) ; **`Paper: ACCEPT WITH CORRECTIONS`** (`M1`–`M4`, `M5`, mutants non rejouables, `pytest` absent de `verify_all.sh`, `lake-manifest.json` non commité).
+- **Remédiation complète `v1.1.0-epr-born-chsh`** :
+  1. Copie verbatim non modifiée du rapport indépendant dans `experiments/EPR_born_chsh/VERIFY.md` (`AGENTS.md` Règle 4).
+  2. Suivi git de `experiments/EPR_born_chsh/lean/lake-manifest.json` (retiré de `lean/.gitignore`, copié dans `verify_all.sh`).
+  3. Ajout du harnais rejouable fail-closed `experiments/EPR_born_chsh/tools/run_lean_mutants.py` (**12/12 mutants `M01`–`M12`** couvrant toutes les familles de théorèmes) + test unitaire `tests/test_lean_mutants_dry.py`, branchés avec `pytest -q tests/` (24/24) dans `experiments/EPR_born_chsh/tools/verify_all.sh`.
+  4. Application de **M1–M5** dans `paper/born_symplectic_frustration.{tex,pdf}` et `paper/zenodo_born_symplectic.json` : identité explicite $\omega(u, Jv) = H(Iu, Jv) = \eta(Iu, v)$ et reformulation du cercle/monogamie comme corollaire de rotation $SO(2)$ distinct des théorèmes non triviaux (M1), étiquetage `[C]` de chaque identification physique en Section 5 (M2), remplacement de `1.44`/`1.23` hors domaine $\delta^2 \le 1$ par `no constraint (outside δ² ≤ 1)` (M3), harmonisation des tags vers `v1.1.0-epr-born-chsh` (M4), auteurs vérifiés de `CMP25` (**M. J. D. Hamilton, D. Kotschick, P. N. Pilatus**) et transparence sur les 12/12 mutants rejouables vs 56 contrôles interactifs antérieurs (M5).

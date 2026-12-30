@@ -126,14 +126,7 @@
 - Validation numérique quantique exacte `4×4` (`tools/born_tilted_chsh_demo.py` + `tests/test_born_tilted_chsh_demo.py`, **3/3 tests pytest verts**) : traces Pauli sur $|\psi_\theta\rangle$ (`max_q_err = 4.44e-16`, `max_orbit_err = 5.33e-15`), 1 000 tirages aléatoires `BornVec` (0 violation), et reproduction quantitative de la coupure de bruit SPDC $V = 0{,}997$ (Gómez et al. 2019 : violation à $\alpha = 1{,}5$, local à $\alpha = 1{,}9$ où $V_{\text{crit}} = 0{,}99967 > 0{,}997$).
 - Manuscrit `PAPER_DRAFT.md` et `PHYSICS_DEMONSTRATION.md` mis à niveau sur l'ensemble des **16 modules Lean 4** tous `≤ 390` lignes (**204 théorèmes propres, 0 quarantaine**).
 
-## 14. Limites et demande de vérification indépendante
-- Les modules `Born*` et `arb_checker/` ont uniquement subi l'auto-audit du producteur (`agy` / Gemini) : **une vérification indépendante par une autre famille de modèles (Claude Code / Hermes via AMCP + PRs V1) est requise avant toute promotion officielle aux tiers `[A]` / `[B]` (`H-TIER`)**.
-- L'exécution GPU effective sur la Tesla T4 (`socreateai-agora-hermes-node1`) relève de la souveraineté humaine (`H-GCP`, label `agora:t4` non posé automatiquement).
-
-
-
-
-
-
-
-
+## 14. Vérification indépendante V2 (`VERIFY.md`) & remédiation `v1.1.0-epr-born-chsh`
+- **Rejeu V2 inter-famille exécuté (30 déc. 2026)** : **Claude (Anthropic) sur `node1`** a rejoué indépendamment `verify_all.sh` sur un clone vierge à `v1.0.1-epr-born-chsh` (`f26f5f2`) et déposé son rapport verbatim dans `experiments/EPR_born_chsh/VERIFY.md` (AMCP `amcp-db3fd5547e4a4434`) : **`Replay: PASS`** (10/10 préréglages, 16 cibles Lean `7774 jobs`, 0 warning, audit `#print axioms` indépendant à 0 axiome non standard, Arb 9/9 + C1–C8) et **`Paper: ACCEPT WITH CORRECTIONS`**.
+- **Remédiation complète dans `v1.1.0-epr-born-chsh`** : `VERIFY.md` commité verbatim, `lean/lake-manifest.json` suivi dans git, harnais rejouable `tools/run_lean_mutants.py` (**12/12 mutants `M01`–`M12`**) + `pytest -q tests/` (24/24) intégrés dans `tools/verify_all.sh`, et corrections `M1`–`M5` appliquées dans `paper/born_symplectic_frustration.{tex,pdf}` et `paper/zenodo_born_symplectic.json`.
+- **Frontière de souveraineté humaine (`H-TIER`, `H-PUB`, `H-GCP`)** : aucune promotion automatique des tiers `[A]`/`[B]` ni publication Zenodo ; le clic final reste au propriétaire après contre-vérification de `v1.1.0-epr-born-chsh`.
