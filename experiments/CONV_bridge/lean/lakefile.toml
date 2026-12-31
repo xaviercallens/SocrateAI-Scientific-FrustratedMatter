@@ -1,0 +1,14 @@
+name = "conv_bridge"
+version = "0.1.0"
+defaultTargets = ["SeriesCriterion", "BornSeriesBridge"]
+
+# Mathlib v4.26.0 comes through this package, with the pins of its lake-manifest.json.
+[[require]]
+name = "born_chsh"
+path = "../../EPR_born_chsh/lean"
+
+[[lean_lib]]
+name = "SeriesCriterion"
+
+[[lean_lib]]
+name = "BornSeriesBridge"

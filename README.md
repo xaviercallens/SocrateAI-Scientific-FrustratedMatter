@@ -56,6 +56,13 @@ reviewed by a human.
 **Prediction.** Take a narrow, strong core plus a corona more than 10.75 times wider, with the matching amplitude ratio.
 Its lattice ground state at that density is m.c.c., neither FCC nor BCC.
 
+## Shared with the other repositories
+
+The frustrated-cycle threshold is proved here with vectors ([experiments/EPR_born_chsh](experiments/EPR_born_chsh)) and in
+FrustratedOptimality with a dual certificate. One Lean theorem joins the two, proposed and not yet verified independently:
+[experiments/CONV_bridge](experiments/CONV_bridge/RESULT.md). The list of what the repositories really reuse from each other
+is proposed in DualScale-OptDL, file `docs/CONVERGENCE.md`.
+
 ## What is open
 
 - Non-lattice competitors: periodic configurations with several particles per cell. This is the first prerequisite.
