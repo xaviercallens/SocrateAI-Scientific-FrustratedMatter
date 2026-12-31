@@ -1,0 +1,8 @@
+'FrustratedMatter.Honeycomb.coset_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedMatter.Honeycomb.charged_coefficients_of_r_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FrustratedMatter.Honeycomb.r_formula_upto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedMatter.Honeycomb.charged_coefficients_upto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedMatter.Honeycomb.mutant_refused' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrustratedMatter.Honeycomb.first_shells' depends on axioms: [propext, Classical.choice, Quot.sound]
