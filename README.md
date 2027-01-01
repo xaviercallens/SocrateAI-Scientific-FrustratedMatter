@@ -2,6 +2,10 @@
 
 Article (EN, FR): [10.5281/zenodo.25293463](https://doi.org/10.5281/zenodo.25293463), preprint, not peer reviewed.
 
+Born geometry and frustrated CHSH (`paper/born_symplectic_frustration.tex`, release `v1.1.0-epr-born-chsh`): [10.5281/zenodo.25753771](https://doi.org/10.5281/zenodo.25753771), preprint, not peer reviewed, reviewed by a second model family.
+
+Articles 3 and 4: [10.5281/zenodo.25684611](https://doi.org/10.5281/zenodo.25684611) (charged crystals after the half-plane, v1.2), [10.5281/zenodo.25684612](https://doi.org/10.5281/zenodo.25684612) (isotropic baseline, v1.3).
+
 **From certified lattice theorems to soft-matter physics.**
 Physics side of the *frustrated optimality* research programme of SocrateAI Lab.
 
